@@ -16,6 +16,53 @@ libraries, campus services, events, and other points of interest.
 
 ---
 
+## Quick start (Docker Compose)
+
+Requires Docker Desktop (or Docker Engine + Compose v2).
+
+```bash
+git clone <repo-url> && cd <repo>
+docker compose up --build
+```
+
+| Service | URL | Notes |
+| --- | --- | --- |
+| Frontend (Vite dev server) | http://localhost:5173 | Shows backend/database status |
+| Backend API | http://localhost:8000/api/v1/health | FastAPI; interactive docs at http://localhost:8000/docs |
+| PostgreSQL + PostGIS | `localhost:5433` | user/pass `postgres`/`postgres`, db `brockportai` |
+
+The database is published on host port **5433** (not 5432) so it does not
+clash with a locally installed PostgreSQL. Override with
+`DB_HOST_PORT=5432 docker compose up`.
+
+Source folders are bind-mounted, so backend and frontend code changes
+reload automatically. The backend runs `alembic upgrade head` on start.
+
+Common commands:
+
+```bash
+docker compose exec backend pytest            # run backend tests
+docker compose exec backend alembic revision --autogenerate -m "msg"
+docker compose down                           # stop
+docker compose down -v                        # stop and delete database data
+```
+
+To pass an OpenAI key later (Phase 4), set `OPENAI_API_KEY` /
+`OPENAI_MODEL` in a root `.env` file (git-ignored); Compose forwards them to
+the backend only.
+
+### Running without Docker (optional)
+
+```bash
+docker compose up -d db                       # still need PostGIS
+cd backend && python -m venv .venv && .venv/Scripts/activate   # macOS/Linux: source .venv/bin/activate
+pip install -r requirements.txt && cp .env.example .env
+alembic upgrade head && uvicorn app.main:app --reload
+cd ../frontend && npm install && npm run dev
+```
+
+---
+
 ## Table of contents
 
 1. [Product goals](#1-product-goals)
@@ -302,7 +349,7 @@ flowchart LR
 BrockportAI/
 ├── README.md
 ├── .gitignore
-├── docker-compose.yml              # Local PostgreSQL + PostGIS
+├── docker-compose.yml              # PostGIS + backend + frontend
 ├── frontend/                       # React + TypeScript + Vite
 │   ├── .env.example
 │   ├── index.html
@@ -875,10 +922,10 @@ flowchart LR
 
 - [ ] Create GitHub repository.
 - [x] Create frontend and backend directories.
-- [ ] Add `.gitignore`, `.env.example`, and README.
-- [ ] Add Docker Compose for local PostgreSQL/PostGIS.
-- [ ] Add basic frontend and FastAPI health endpoint.
-- [ ] Document how to run the project locally.
+- [x] Add `.gitignore`, `.env.example`, and README.
+- [x] Add Docker Compose for local PostgreSQL/PostGIS (plus backend and frontend services).
+- [x] Add basic frontend and FastAPI health endpoint.
+- [x] Document how to run the project locally.
 
 **Acceptance criteria:** A new developer can clone the repository, follow
 the README, start the app, and access the health endpoint.
@@ -1041,7 +1088,7 @@ Create `.env.example` files. Do not commit actual credentials.
 
 ```dotenv
 APP_ENV=development
-DATABASE_URL=postgresql+psycopg://postgres:postgres@localhost:5432/brockportai
+DATABASE_URL=postgresql+psycopg://postgres:postgres@localhost:5433/brockportai
 OPENAI_API_KEY=
 OPENAI_MODEL=
 CORS_ORIGINS=http://localhost:5173
