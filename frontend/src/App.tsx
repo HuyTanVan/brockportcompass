@@ -1,56 +1,72 @@
-import { useEffect, useState } from "react";
+import { useCallback, useState } from "react";
 
-import { getHealth, type HealthResponse } from "./services/api";
-
-type HealthState =
-  | { kind: "loading" }
-  | { kind: "loaded"; data: HealthResponse }
-  | { kind: "error"; message: string };
+import LocationPanel from "./components/LocationPermission/LocationPanel";
+import CampusMap from "./components/Map/CampusMap";
+import RecenterButton from "./components/NavigationControls/RecenterButton";
+import StatusBadge from "./components/StatusBadge";
+import { useGeolocation } from "./hooks/useGeolocation";
+import type { Coordinates, UserPosition } from "./types/location";
 
 export default function App() {
-  const [health, setHealth] = useState<HealthState>({ kind: "loading" });
+  const gps = useGeolocation();
+  const [manualPosition, setManualPosition] = useState<UserPosition | null>(null);
+  const [pickingLocation, setPickingLocation] = useState(false);
+  const [recenterToken, setRecenterToken] = useState(0);
 
-  useEffect(() => {
-    const controller = new AbortController();
-    getHealth(controller.signal)
-      .then((data) => setHealth({ kind: "loaded", data }))
-      .catch((err: unknown) => {
-        if (controller.signal.aborted) return;
-        setHealth({ kind: "error", message: err instanceof Error ? err.message : String(err) });
-      });
-    return () => controller.abort();
-  }, []);
+  // GPS wins while it's active; otherwise fall back to a manually picked spot.
+  const position = gps.position ?? manualPosition;
+
+  const useGps = useCallback(() => {
+    setPickingLocation(false);
+    setManualPosition(null);
+    gps.start();
+  }, [gps]);
+
+  const pickLocation = useCallback(
+    (coords: Coordinates) => {
+      gps.stop();
+      setManualPosition({ ...coords, source: "manual", accuracyMeters: null, timestamp: Date.now() });
+      setPickingLocation(false);
+    },
+    [gps],
+  );
 
   return (
-    <main className="min-h-screen bg-slate-50 px-4 py-12 text-slate-900">
-      <div className="mx-auto max-w-xl">
-        <h1 className="text-3xl font-bold">BrockportAI</h1>
-        <p className="mt-1 text-slate-600">Your Campus. Your AI. Your Way.</p>
+    <div className="flex h-dvh flex-col bg-slate-50 text-slate-900">
+      <header className="flex items-center justify-between border-b border-slate-200 bg-white px-4 py-3">
+        <div>
+          <h1 className="text-lg font-bold leading-tight">BrockportAI</h1>
+          <p className="text-xs text-slate-500">Your Campus. Your AI. Your Way.</p>
+        </div>
+        <StatusBadge />
+      </header>
 
-        <section className="mt-8 rounded-lg border border-slate-200 bg-white p-5 shadow-sm">
-          <h2 className="text-lg font-semibold">System status</h2>
-          {health.kind === "loading" && <p className="mt-2 text-slate-500">Checking backend…</p>}
-          {health.kind === "error" && (
-            <p className="mt-2 text-red-600">Backend unreachable: {health.message}</p>
-          )}
-          {health.kind === "loaded" && (
-            <dl className="mt-3 grid grid-cols-2 gap-y-2 text-sm">
-              <dt className="text-slate-500">API</dt>
-              <dd className={health.data.status === "ok" ? "text-green-700" : "text-amber-700"}>
-                {health.data.status}
-              </dd>
-              <dt className="text-slate-500">Database</dt>
-              <dd className={health.data.database === "ok" ? "text-green-700" : "text-red-600"}>
-                {health.data.database}
-              </dd>
-              <dt className="text-slate-500">PostGIS</dt>
-              <dd>{health.data.postgis_version ?? "—"}</dd>
-              <dt className="text-slate-500">Environment</dt>
-              <dd>{health.data.environment}</dd>
-            </dl>
-          )}
-        </section>
+      <div className="flex min-h-0 flex-1 flex-col md:flex-row">
+        <aside className="order-2 max-h-[45dvh] overflow-y-auto border-t border-slate-200 bg-white p-4 md:order-1 md:max-h-none md:w-80 md:border-r md:border-t-0">
+          <LocationPanel
+            gpsStatus={gps.status}
+            gpsError={gps.error}
+            position={position}
+            pickingLocation={pickingLocation}
+            onUseGps={useGps}
+            onStopGps={gps.stop}
+            onTogglePick={() => setPickingLocation((p) => !p)}
+            onClearManual={() => setManualPosition(null)}
+          />
+        </aside>
+
+        <main className="relative order-1 min-h-0 flex-1 md:order-2">
+          <CampusMap
+            userPosition={position}
+            pickingLocation={pickingLocation}
+            onPickLocation={pickLocation}
+            recenterToken={recenterToken}
+          />
+          <div className="absolute bottom-8 right-3">
+            <RecenterButton hasPosition={position !== null} onRecenter={() => setRecenterToken((t) => t + 1)} />
+          </div>
+        </main>
       </div>
-    </main>
+    </div>
   );
 }
