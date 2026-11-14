@@ -1,6 +1,6 @@
 # Phase 3 — Recommendation baseline
 
-**Status:** Code done and tested, **not committed yet** · **Branch:** `phase-3-recommendation` (from `phase-2-dataset-db`) · **Started:** 2026-11-13
+**Status:** Done · **Commit:** `feecf8c` (2026-11-13) · **Branch:** `phase-3-recommendation` (from `phase-2-dataset-db`) · **Started:** 2026-11-13
 
 ## Goal
 

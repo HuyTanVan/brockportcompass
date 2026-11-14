@@ -782,6 +782,12 @@ Example response:
 This is a contract example, not real destination data. Keep API responses
 explicit about unknown values.
 
+> **As implemented (Phase 4):** each recommendation carries `reasons` (a list of reason codes) plus
+> component `score`s and `price_status` / `opening_status` / `accessibility_status`, instead of one
+> `reason` string; the response also has `needs_clarification`. `intent` holds the effective (merged)
+> constraints. Errors: 422 invalid input, 502 LLM unreachable, 503 LLM not configured. See
+> `docs/phases/phase-4-llm-conversation.md`.
+
 ### Other endpoints
 
 | Method | Endpoint | Purpose |
@@ -977,13 +983,13 @@ explainable rankings from database records.
 
 ### Phase 4 — LLM intent extraction and conversation
 
-- [ ] Configure OpenAI API through backend environment variables.
-- [ ] Implement structured intent extraction.
-- [ ] Validate model output with Pydantic.
-- [ ] Implement session context management.
-- [ ] Support follow-up refinements.
-- [ ] Handle API errors, ambiguous input, and missing fields.
-- [ ] Add mocked tests that do not require paid API calls.
+- [x] Configure OpenAI API through backend environment variables.
+- [x] Implement structured intent extraction.
+- [x] Validate model output with Pydantic.
+- [x] Implement session context management.
+- [x] Support follow-up refinements.
+- [x] Handle API errors, ambiguous input, and missing fields.
+- [x] Add mocked tests that do not require paid API calls.
 
 **Acceptance criteria:** Natural-language requests become validated
 structured constraints, and tested follow-ups preserve or update the
