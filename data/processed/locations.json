@@ -1,0 +1,641 @@
+[
+  {
+    "name": "Abbott's Frozen Custard",
+    "category": "food",
+    "description": null,
+    "latitude": 43.2044186,
+    "longitude": -77.9422352,
+    "price_level": null,
+    "opening_hours": null,
+    "attributes": {
+      "amenity": "ice_cream",
+      "brand": "Abbott's Frozen Custard",
+      "address": {
+        "city": "Brockport",
+        "housenumber": "4599",
+        "postcode": "14420",
+        "state": "NY",
+        "street": "Lake Road"
+      }
+    },
+    "source_name": "OpenStreetMap",
+    "source_url": "https://www.openstreetmap.org/way/1088014350",
+    "source_ref": "osm:way/1088014350",
+    "verified_at": null,
+    "provenance": {
+      "collected_at": "2026-11-11T17:37:37.018218+00:00",
+      "source_data_timestamp": "2026-11-11T17:36:26Z",
+      "license": "ODbL — © OpenStreetMap contributors",
+      "verified_fields": [],
+      "missing_fields": [
+        "cuisine",
+        "opening_hours",
+        "price_level"
+      ]
+    }
+  },
+  {
+    "name": "Bill Gray's",
+    "category": "food",
+    "description": null,
+    "latitude": 43.2029174,
+    "longitude": -77.9435704,
+    "price_level": null,
+    "opening_hours": null,
+    "attributes": {
+      "amenity": "restaurant",
+      "cuisine": [
+        "burger"
+      ],
+      "website": "https://www.billgrays.com/index.cfm?Page=Brockport",
+      "phone": "+1 585-431-0079",
+      "brand": "Bill Gray's",
+      "address": {
+        "city": "Brockport",
+        "housenumber": "4647",
+        "postcode": "14420",
+        "state": "NY",
+        "street": "Lake Road"
+      }
+    },
+    "source_name": "OpenStreetMap",
+    "source_url": "https://www.openstreetmap.org/node/11957733314",
+    "source_ref": "osm:node/11957733314",
+    "verified_at": null,
+    "provenance": {
+      "collected_at": "2026-11-11T17:37:37.018218+00:00",
+      "source_data_timestamp": "2026-11-11T17:36:26Z",
+      "license": "ODbL — © OpenStreetMap contributors",
+      "verified_fields": [],
+      "missing_fields": [
+        "opening_hours",
+        "price_level"
+      ]
+    }
+  },
+  {
+    "name": "Brockway Hall",
+    "category": "food",
+    "description": null,
+    "latitude": 43.2113806,
+    "longitude": -77.9488443,
+    "price_level": null,
+    "opening_hours": null,
+    "attributes": {
+      "amenity": "food_court",
+      "outdoor_seating": "yes",
+      "operator": "BASC",
+      "address": {
+        "city": "Brockport",
+        "housenumber": "210",
+        "postcode": "14420",
+        "state": "NY",
+        "street": "Residence Drive"
+      }
+    },
+    "source_name": "OpenStreetMap",
+    "source_url": "https://www.openstreetmap.org/way/569122988",
+    "source_ref": "osm:way/569122988",
+    "verified_at": null,
+    "provenance": {
+      "collected_at": "2026-11-11T17:37:37.018218+00:00",
+      "source_data_timestamp": "2026-11-11T17:36:26Z",
+      "license": "ODbL — © OpenStreetMap contributors",
+      "verified_fields": [],
+      "missing_fields": [
+        "cuisine",
+        "opening_hours",
+        "price_level"
+      ]
+    }
+  },
+  {
+    "name": "Burger King",
+    "category": "food",
+    "description": null,
+    "latitude": 43.1979675,
+    "longitude": -77.9371355,
+    "price_level": null,
+    "opening_hours": null,
+    "attributes": {
+      "amenity": "fast_food",
+      "cuisine": [
+        "burger"
+      ],
+      "takeaway": "yes",
+      "brand": "Burger King"
+    },
+    "source_name": "OpenStreetMap",
+    "source_url": "https://www.openstreetmap.org/node/13899797091",
+    "source_ref": "osm:node/13899797091",
+    "verified_at": null,
+    "provenance": {
+      "collected_at": "2026-11-11T17:37:37.018218+00:00",
+      "source_data_timestamp": "2026-11-11T17:36:26Z",
+      "license": "ODbL — © OpenStreetMap contributors",
+      "verified_fields": [],
+      "missing_fields": [
+        "opening_hours",
+        "price_level"
+      ]
+    }
+  },
+  {
+    "name": "Drake Memorial Library",
+    "category": "library",
+    "description": null,
+    "latitude": 43.2097797,
+    "longitude": -77.9511973,
+    "price_level": null,
+    "opening_hours": null,
+    "attributes": {
+      "amenity": "library",
+      "operator": "State University of New York at Brockport",
+      "address": {
+        "city": "Brockport",
+        "housenumber": "330",
+        "postcode": "14420",
+        "state": "NY",
+        "street": "New Campus Drive"
+      }
+    },
+    "source_name": "OpenStreetMap",
+    "source_url": "https://www.openstreetmap.org/way/145043642",
+    "source_ref": "osm:way/145043642",
+    "verified_at": null,
+    "provenance": {
+      "collected_at": "2026-11-11T17:37:37.018218+00:00",
+      "source_data_timestamp": "2026-11-11T17:36:26Z",
+      "license": "ODbL — © OpenStreetMap contributors",
+      "verified_fields": [],
+      "missing_fields": [
+        "opening_hours",
+        "price_level"
+      ]
+    }
+  },
+  {
+    "name": "Dunkin'",
+    "category": "food",
+    "description": null,
+    "latitude": 43.2012368,
+    "longitude": -77.9433313,
+    "price_level": null,
+    "opening_hours": {
+      "format": "osm",
+      "raw": "04:30-21:00"
+    },
+    "attributes": {
+      "amenity": "fast_food",
+      "cuisine": [
+        "donut",
+        "coffee_shop"
+      ],
+      "takeaway": "yes",
+      "website": "https://locations.dunkindonuts.com/en/ny/brockport/4675-lake-rd-s/352210",
+      "phone": "+1 585-637-2988",
+      "brand": "Dunkin'",
+      "address": {
+        "city": "Brockport",
+        "housenumber": "4675",
+        "postcode": "14420",
+        "state": "NY",
+        "street": "Lake Road South"
+      }
+    },
+    "source_name": "OpenStreetMap",
+    "source_url": "https://www.openstreetmap.org/way/1133349462",
+    "source_ref": "osm:way/1133349462",
+    "verified_at": null,
+    "provenance": {
+      "collected_at": "2026-11-11T17:37:37.018218+00:00",
+      "source_data_timestamp": "2026-11-11T17:36:26Z",
+      "license": "ODbL — © OpenStreetMap contributors",
+      "verified_fields": [],
+      "missing_fields": [
+        "price_level"
+      ]
+    }
+  },
+  {
+    "name": "Harrison Dining Hall",
+    "category": "food",
+    "description": null,
+    "latitude": 43.2119458,
+    "longitude": -77.9547942,
+    "price_level": null,
+    "opening_hours": null,
+    "attributes": {
+      "amenity": "food_court",
+      "outdoor_seating": "yes",
+      "operator": "BASC",
+      "address": {
+        "city": "Brockport",
+        "housenumber": "500",
+        "postcode": "14420",
+        "state": "NY",
+        "street": "Residence Drive"
+      }
+    },
+    "source_name": "OpenStreetMap",
+    "source_url": "https://www.openstreetmap.org/way/569123003",
+    "source_ref": "osm:way/569123003",
+    "verified_at": null,
+    "provenance": {
+      "collected_at": "2026-11-11T17:37:37.018218+00:00",
+      "source_data_timestamp": "2026-11-11T17:36:26Z",
+      "license": "ODbL — © OpenStreetMap contributors",
+      "verified_fields": [],
+      "missing_fields": [
+        "cuisine",
+        "opening_hours",
+        "price_level"
+      ]
+    }
+  },
+  {
+    "name": "Java Junction Cafe",
+    "category": "food",
+    "description": null,
+    "latitude": 43.215513,
+    "longitude": -77.938754,
+    "price_level": null,
+    "opening_hours": {
+      "format": "osm",
+      "raw": "Mo-Su 07:00-16:00"
+    },
+    "attributes": {
+      "amenity": "cafe",
+      "cuisine": [
+        "coffee_shop"
+      ],
+      "website": "https://javajunction.cafe/",
+      "phone": "+1-585-637-9330",
+      "address": {
+        "housenumber": "56",
+        "postcode": "14420",
+        "street": "Main Street"
+      }
+    },
+    "source_name": "OpenStreetMap",
+    "source_url": "https://www.openstreetmap.org/node/12661072102",
+    "source_ref": "osm:node/12661072102",
+    "verified_at": null,
+    "provenance": {
+      "collected_at": "2026-11-11T17:37:37.018218+00:00",
+      "source_data_timestamp": "2026-11-11T17:36:26Z",
+      "license": "ODbL — © OpenStreetMap contributors",
+      "verified_fields": [],
+      "missing_fields": [
+        "price_level"
+      ]
+    }
+  },
+  {
+    "name": "KFC",
+    "category": "food",
+    "description": null,
+    "latitude": 43.2015692,
+    "longitude": -77.9432179,
+    "price_level": null,
+    "opening_hours": null,
+    "attributes": {
+      "amenity": "fast_food",
+      "cuisine": [
+        "chicken"
+      ],
+      "takeaway": "yes",
+      "website": "https://locations.kfc.com/ny/brockport/4665-lake-road-south",
+      "brand": "KFC",
+      "address": {
+        "city": "Brockport",
+        "country": "US",
+        "housenumber": "4665",
+        "postcode": "14420",
+        "state": "NY",
+        "street": "Lake Road"
+      }
+    },
+    "source_name": "OpenStreetMap",
+    "source_url": "https://www.openstreetmap.org/node/8785765721",
+    "source_ref": "osm:node/8785765721",
+    "verified_at": null,
+    "provenance": {
+      "collected_at": "2026-11-11T17:37:37.018218+00:00",
+      "source_data_timestamp": "2026-11-11T17:36:26Z",
+      "license": "ODbL — © OpenStreetMap contributors",
+      "verified_fields": [],
+      "missing_fields": [
+        "opening_hours",
+        "price_level"
+      ]
+    }
+  },
+  {
+    "name": "Mark's Pizzeria",
+    "category": "food",
+    "description": null,
+    "latitude": 43.2136582,
+    "longitude": -77.9388704,
+    "price_level": null,
+    "opening_hours": null,
+    "attributes": {
+      "amenity": "restaurant",
+      "cuisine": [
+        "pizza"
+      ],
+      "website": "https://www.markspizzeria.com/locations/brockport",
+      "phone": "+1 585-637-7230",
+      "brand": "Mark's Pizzeria",
+      "address": {
+        "city": "Brockport",
+        "housenumber": "121",
+        "postcode": "14420",
+        "state": "NY",
+        "street": "Main Street"
+      }
+    },
+    "source_name": "OpenStreetMap",
+    "source_url": "https://www.openstreetmap.org/node/11947468844",
+    "source_ref": "osm:node/11947468844",
+    "verified_at": null,
+    "provenance": {
+      "collected_at": "2026-11-11T17:37:37.018218+00:00",
+      "source_data_timestamp": "2026-11-11T17:36:26Z",
+      "license": "ODbL — © OpenStreetMap contributors",
+      "verified_fields": [],
+      "missing_fields": [
+        "opening_hours",
+        "price_level"
+      ]
+    }
+  },
+  {
+    "name": "McDonald's",
+    "category": "food",
+    "description": null,
+    "latitude": 43.1987662,
+    "longitude": -77.9418618,
+    "price_level": null,
+    "opening_hours": null,
+    "attributes": {
+      "amenity": "fast_food",
+      "cuisine": [
+        "burger"
+      ],
+      "takeaway": "yes",
+      "website": "https://www.mcdonalds.com/us/en-us/location/ny/brockport/6500-brockport-spencer-port-rd/1708.html",
+      "brand": "McDonald's",
+      "address": {
+        "city": "Brockport",
+        "housenumber": "6500",
+        "postcode": "14420",
+        "state": "NY",
+        "street": "Brockport Spencerport Road"
+      }
+    },
+    "source_name": "OpenStreetMap",
+    "source_url": "https://www.openstreetmap.org/way/1133349449",
+    "source_ref": "osm:way/1133349449",
+    "verified_at": null,
+    "provenance": {
+      "collected_at": "2026-11-11T17:37:37.018218+00:00",
+      "source_data_timestamp": "2026-11-11T17:36:26Z",
+      "license": "ODbL — © OpenStreetMap contributors",
+      "verified_fields": [],
+      "missing_fields": [
+        "opening_hours",
+        "price_level"
+      ]
+    }
+  },
+  {
+    "name": "Pizza Hut",
+    "category": "food",
+    "description": null,
+    "latitude": 43.2192481,
+    "longitude": -77.9365268,
+    "price_level": null,
+    "opening_hours": null,
+    "attributes": {
+      "amenity": "restaurant",
+      "cuisine": [
+        "pizza"
+      ],
+      "website": "https://www.pizzahut.com/",
+      "phone": "+1 585-637-2154",
+      "brand": "Pizza Hut",
+      "address": {
+        "city": "Brockport",
+        "housenumber": "64",
+        "postcode": "14420",
+        "state": "NY",
+        "street": "North Main Street"
+      }
+    },
+    "source_name": "OpenStreetMap",
+    "source_url": "https://www.openstreetmap.org/node/11957733307",
+    "source_ref": "osm:node/11957733307",
+    "verified_at": null,
+    "provenance": {
+      "collected_at": "2026-11-11T17:37:37.018218+00:00",
+      "source_data_timestamp": "2026-11-11T17:36:26Z",
+      "license": "ODbL — © OpenStreetMap contributors",
+      "verified_fields": [],
+      "missing_fields": [
+        "opening_hours",
+        "price_level"
+      ]
+    }
+  },
+  {
+    "name": "Pizza Hut",
+    "category": "food",
+    "description": null,
+    "latitude": 43.2189279,
+    "longitude": -77.9377991,
+    "price_level": null,
+    "opening_hours": null,
+    "attributes": {
+      "amenity": "restaurant",
+      "cuisine": [
+        "pizza"
+      ],
+      "brand": "Pizza Hut"
+    },
+    "source_name": "OpenStreetMap",
+    "source_url": "https://www.openstreetmap.org/node/12571674334",
+    "source_ref": "osm:node/12571674334",
+    "verified_at": null,
+    "provenance": {
+      "collected_at": "2026-11-11T17:37:37.018218+00:00",
+      "source_data_timestamp": "2026-11-11T17:36:26Z",
+      "license": "ODbL — © OpenStreetMap contributors",
+      "verified_fields": [],
+      "missing_fields": [
+        "opening_hours",
+        "price_level"
+      ]
+    }
+  },
+  {
+    "name": "Salvatore's Old Fashioned Pizzeria",
+    "category": "food",
+    "description": null,
+    "latitude": 43.2180682,
+    "longitude": -77.9379581,
+    "price_level": null,
+    "opening_hours": null,
+    "attributes": {
+      "amenity": "restaurant",
+      "cuisine": [
+        "pizza"
+      ],
+      "website": "https://www.salvatores.com/locations/brockport",
+      "phone": "+1 585-637-5555",
+      "brand": "Salvatore's Old Fashioned Pizzeria",
+      "address": {
+        "city": "Brockport",
+        "housenumber": "39",
+        "postcode": "14420",
+        "state": "NY",
+        "street": "North Main Street"
+      }
+    },
+    "source_name": "OpenStreetMap",
+    "source_url": "https://www.openstreetmap.org/node/11932155722",
+    "source_ref": "osm:node/11932155722",
+    "verified_at": null,
+    "provenance": {
+      "collected_at": "2026-11-11T17:37:37.018218+00:00",
+      "source_data_timestamp": "2026-11-11T17:36:26Z",
+      "license": "ODbL — © OpenStreetMap contributors",
+      "verified_fields": [],
+      "missing_fields": [
+        "opening_hours",
+        "price_level"
+      ]
+    }
+  },
+  {
+    "name": "Taco Bell",
+    "category": "food",
+    "description": null,
+    "latitude": 43.1995684,
+    "longitude": -77.943804,
+    "price_level": null,
+    "opening_hours": null,
+    "attributes": {
+      "amenity": "fast_food",
+      "cuisine": [
+        "tex-mex"
+      ],
+      "takeaway": "yes",
+      "outdoor_seating": "yes",
+      "website": "https://locations.tacobell.com/ny/brockport/4721-lake-rd.html",
+      "brand": "Taco Bell",
+      "address": {
+        "city": "Brockport",
+        "housenumber": "4721",
+        "postcode": "14420",
+        "state": "NY",
+        "street": "Lake Road"
+      }
+    },
+    "source_name": "OpenStreetMap",
+    "source_url": "https://www.openstreetmap.org/relation/15096779",
+    "source_ref": "osm:relation/15096779",
+    "verified_at": null,
+    "provenance": {
+      "collected_at": "2026-11-11T17:37:37.018218+00:00",
+      "source_data_timestamp": "2026-11-11T17:36:26Z",
+      "license": "ODbL — © OpenStreetMap contributors",
+      "verified_fields": [],
+      "missing_fields": [
+        "opening_hours",
+        "price_level"
+      ]
+    }
+  },
+  {
+    "name": "Tim Hortons",
+    "category": "food",
+    "description": null,
+    "latitude": 43.1978089,
+    "longitude": -77.9459808,
+    "price_level": null,
+    "opening_hours": {
+      "format": "osm",
+      "raw": "Mo-Su 05:00-20:00"
+    },
+    "attributes": {
+      "amenity": "cafe",
+      "cuisine": [
+        "coffee_shop"
+      ],
+      "takeaway": "yes",
+      "delivery": "yes",
+      "internet_access": "wlan",
+      "phone": "+1 585-637-3150",
+      "brand": "Tim Hortons",
+      "address": {
+        "city": "Brockport",
+        "housenumber": "6573",
+        "postcode": "14420",
+        "state": "NY",
+        "street": "Fourth Section Road"
+      }
+    },
+    "source_name": "OpenStreetMap",
+    "source_url": "https://www.openstreetmap.org/way/1257920489",
+    "source_ref": "osm:way/1257920489",
+    "verified_at": null,
+    "provenance": {
+      "collected_at": "2026-11-11T17:37:37.018218+00:00",
+      "source_data_timestamp": "2026-11-11T17:36:26Z",
+      "license": "ODbL — © OpenStreetMap contributors",
+      "verified_fields": [],
+      "missing_fields": [
+        "price_level"
+      ]
+    }
+  },
+  {
+    "name": "Wendy's",
+    "category": "food",
+    "description": null,
+    "latitude": 43.2028736,
+    "longitude": -77.9417058,
+    "price_level": null,
+    "opening_hours": null,
+    "attributes": {
+      "amenity": "fast_food",
+      "cuisine": [
+        "burger"
+      ],
+      "takeaway": "yes",
+      "brand": "Wendy's",
+      "address": {
+        "city": "Brockport",
+        "housenumber": "4640",
+        "postcode": "14420",
+        "state": "NY",
+        "street": "Lake Road"
+      }
+    },
+    "source_name": "OpenStreetMap",
+    "source_url": "https://www.openstreetmap.org/node/8785886498",
+    "source_ref": "osm:node/8785886498",
+    "verified_at": null,
+    "provenance": {
+      "collected_at": "2026-11-11T17:37:37.018218+00:00",
+      "source_data_timestamp": "2026-11-11T17:36:26Z",
+      "license": "ODbL — © OpenStreetMap contributors",
+      "verified_fields": [],
+      "missing_fields": [
+        "opening_hours",
+        "price_level"
+      ]
+    }
+  }
+]

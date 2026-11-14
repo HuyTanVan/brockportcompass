@@ -2,11 +2,14 @@ import maplibregl from "maplibre-gl";
 import "maplibre-gl/dist/maplibre-gl.css";
 import { useEffect, useRef, useState } from "react";
 
+import type { Destination } from "../../types/destination";
 import type { Coordinates, UserPosition } from "../../types/location";
 import { circlePolygon } from "./geo";
 import { CAMPUS_CENTER, CAMPUS_ZOOM, MAP_STYLE_URL, USER_ZOOM } from "./mapConfig";
 
 const ACCURACY_SOURCE = "user-accuracy";
+const DEST_SOURCE = "destinations";
+const DEST_LAYER = "destinations-circle";
 const EMPTY: GeoJSON.FeatureCollection = { type: "FeatureCollection", features: [] };
 
 interface CampusMapProps {
@@ -16,6 +19,27 @@ interface CampusMapProps {
   onPickLocation: (coords: Coordinates) => void;
   /** Increment to recenter the map on the user's position (or campus if none). */
   recenterToken: number;
+  destinations: Destination[];
+  selectedId: string | null;
+  onSelectDestination: (id: string) => void;
+}
+
+function destinationsGeoJson(destinations: Destination[], selectedId: string | null): GeoJSON.FeatureCollection {
+  return {
+    type: "FeatureCollection",
+    features: destinations.map((d) => ({
+      type: "Feature",
+      id: d.id,
+      properties: { id: d.id, name: d.name, category: d.category, selected: d.id === selectedId },
+      geometry: { type: "Point", coordinates: [d.longitude, d.latitude] },
+    })),
+  };
+}
+
+/** Runs fn now if the map's sources are ready, otherwise once the style loads. */
+function whenReady(map: maplibregl.Map, sourceId: string, fn: () => void): void {
+  if (map.getSource(sourceId)) fn();
+  else map.once("load", fn);
 }
 
 function markerElement(source: UserPosition["source"]): HTMLElement {
@@ -34,8 +58,14 @@ export default function CampusMap({
   pickingLocation,
   onPickLocation,
   recenterToken,
+  destinations,
+  selectedId,
+  onSelectDestination,
 }: CampusMapProps) {
   const containerRef = useRef<HTMLDivElement>(null);
+  const popupRef = useRef<maplibregl.Popup | null>(null);
+  const onSelectRef = useRef(onSelectDestination);
+  onSelectRef.current = onSelectDestination;
   const mapRef = useRef<maplibregl.Map | null>(null);
   const markerRef = useRef<{ marker: maplibregl.Marker; source: UserPosition["source"] } | null>(null);
   const hadPositionRef = useRef(false);
@@ -72,6 +102,29 @@ export default function CampusMap({
         source: ACCURACY_SOURCE,
         paint: { "line-color": "#2563eb", "line-opacity": 0.4, "line-width": 1 },
       });
+
+      map.addSource(DEST_SOURCE, { type: "geojson", data: EMPTY });
+      map.addLayer({
+        id: DEST_LAYER,
+        type: "circle",
+        source: DEST_SOURCE,
+        paint: {
+          "circle-radius": ["case", ["get", "selected"], 10, 7],
+          "circle-color": ["match", ["get", "category"], "library", "#7c3aed", "#dc2626"],
+          "circle-stroke-color": "#ffffff",
+          "circle-stroke-width": ["case", ["get", "selected"], 3, 2],
+        },
+      });
+    });
+    map.on("click", DEST_LAYER, (e) => {
+      const id = e.features?.[0]?.properties?.id;
+      if (!pickingRef.current && typeof id === "string") onSelectRef.current(id);
+    });
+    map.on("mouseenter", DEST_LAYER, () => {
+      if (!pickingRef.current) map.getCanvas().style.cursor = "pointer";
+    });
+    map.on("mouseleave", DEST_LAYER, () => {
+      if (!pickingRef.current) map.getCanvas().style.cursor = "";
     });
     map.on("error", (e) => {
       // Style/tile failures surface here; keep the app usable and say so.
@@ -85,6 +138,8 @@ export default function CampusMap({
 
     mapRef.current = map;
     return () => {
+      popupRef.current?.remove();
+      popupRef.current = null;
       markerRef.current?.marker.remove();
       markerRef.current = null;
       map.remove();
@@ -131,11 +186,40 @@ export default function CampusMap({
       userPosition?.accuracyMeters != null
         ? { type: "FeatureCollection", features: [circlePolygon(userPosition, userPosition.accuracyMeters)] }
         : EMPTY;
-    const applyAccuracy = () =>
-      (map.getSource(ACCURACY_SOURCE) as maplibregl.GeoJSONSource | undefined)?.setData(accuracy);
-    if (map.getSource(ACCURACY_SOURCE)) applyAccuracy();
-    else map.once("load", applyAccuracy);
+    whenReady(map, ACCURACY_SOURCE, () =>
+      (map.getSource(ACCURACY_SOURCE) as maplibregl.GeoJSONSource | undefined)?.setData(accuracy),
+    );
   }, [userPosition]);
+
+  // Sync destination markers.
+  useEffect(() => {
+    const map = mapRef.current;
+    if (!map) return;
+    const data = destinationsGeoJson(destinations, selectedId);
+    whenReady(map, DEST_SOURCE, () =>
+      (map.getSource(DEST_SOURCE) as maplibregl.GeoJSONSource | undefined)?.setData(data),
+    );
+  }, [destinations, selectedId]);
+
+  // Show the selected destination: fly to it and open a popup with its name.
+  useEffect(() => {
+    const map = mapRef.current;
+    popupRef.current?.remove();
+    popupRef.current = null;
+    const selected = destinations.find((d) => d.id === selectedId);
+    if (!map || !selected) return;
+
+    const lngLat: [number, number] = [selected.longitude, selected.latitude];
+    const content = document.createElement("div");
+    content.className = "text-sm font-medium";
+    content.textContent = selected.name; // textContent: never inject source data as HTML
+    popupRef.current = new maplibregl.Popup({ offset: 12, closeButton: false })
+      .setLngLat(lngLat)
+      .setDOMContent(content)
+      .addTo(map);
+    map.easeTo({ center: lngLat, zoom: Math.max(map.getZoom(), 16) });
+    // Only when the selection changes, not on every destination refresh.
+  }, [selectedId]);
 
   // Recenter on request.
   useEffect(() => {
