@@ -965,12 +965,12 @@ geographic order and the frontend displays them.
 
 ### Phase 3 — Recommendation baseline
 
-- [ ] Define Pydantic recommendation schemas.
-- [ ] Implement category and hard-constraint filters.
-- [ ] Implement distance-only baseline.
-- [ ] Implement weighted ranking.
-- [ ] Return scores and reason codes.
-- [ ] Add unit tests for filters and ranking.
+- [x] Define Pydantic recommendation schemas.
+- [x] Implement category and hard-constraint filters.
+- [x] Implement distance-only baseline.
+- [x] Implement weighted ranking.
+- [x] Return scores and reason codes.
+- [x] Add unit tests for filters and ranking.
 
 **Acceptance criteria:** Structured requests produce deterministic,
 explainable rankings from database records.

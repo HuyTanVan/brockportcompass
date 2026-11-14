@@ -1,0 +1,148 @@
+"""Hard constraints, applied before ranking.
+
+Unknown is not the same as true: when data needed for a requested constraint is missing, the
+candidate is kept and labelled "unknown" — or excluded when the request is strict.
+"""
+
+from dataclasses import dataclass
+from datetime import datetime
+
+from app.schemas.location import NearbyLocationOut
+from app.schemas.recommendation import (
+    AccessibilityStatus,
+    Intent,
+    OpeningStatus,
+    PriceStatus,
+    RecommendationRequest,
+    TimeStatus,
+)
+from app.services.recommendation import opening_hours
+
+INTENT_CATEGORY: dict[str, str | None] = {
+    "find_food": "food",
+    "find_study_space": "library",  # only libraries exist in the dataset so far
+    "find_service": "service",  # no service records yet
+    "general": None,  # any category
+}
+
+# Average adult walking speed (~1.4 m/s). Straight-line time is a lower bound on real walking time,
+# so it can only prove a destination is unreachable, never that it is reachable.
+WALKING_METERS_PER_MINUTE = 84.0
+
+# ASSUMPTION (documented in docs/recommendation.md): typical spend per person for each price level, USD.
+# Applied only to records that actually carry a price_level; none are guessed.
+PRICE_LEVEL_USD: dict[int, tuple[float, float | None]] = {
+    1: (0, 10),
+    2: (10, 25),
+    3: (25, 50),
+    4: (50, None),
+}
+
+
+def category_for(intent: Intent) -> str | None:
+    return INTENT_CATEGORY[intent]
+
+
+def walking_minutes(distance_meters: float) -> float:
+    return distance_meters / WALKING_METERS_PER_MINUTE
+
+
+def price_status(candidate: NearbyLocationOut, budget: float | None) -> PriceStatus:
+    if budget is None:
+        return "not_requested"
+    band = PRICE_LEVEL_USD.get(candidate.price_level) if candidate.price_level is not None else None
+    if band is None:
+        return "unknown"
+    low, high = band
+    if high is not None and high <= budget:
+        return "within_budget"
+    if low > budget:
+        return "over_budget"
+    return "unknown"  # budget falls inside the band: can't tell
+
+
+def opening_status(candidate: NearbyLocationOut, at: datetime) -> OpeningStatus:
+    result = opening_hours.is_open(candidate.opening_hours, at)
+    if result is None:
+        return "unknown"
+    return "open" if result else "closed"
+
+
+def accessibility_status(candidate: NearbyLocationOut, requirements: list[str]) -> AccessibilityStatus:
+    if not requirements:
+        return "not_requested"
+    statuses = []
+    for requirement in requirements:  # only "wheelchair" is supported (OSM `wheelchair` tag)
+        value = candidate.attributes.get(requirement)
+        if value == "no":
+            return "not_met"
+        if value == "yes":
+            statuses.append("met" if candidate.verified else "unverified")
+        else:
+            statuses.append("unknown")
+    if "unknown" in statuses:
+        return "unknown"
+    if "unverified" in statuses:
+        return "unverified"
+    return "met"
+
+
+def time_status(candidate: NearbyLocationOut, available_minutes: int | None) -> TimeStatus:
+    if available_minutes is None:
+        return "not_requested"
+    return "too_far" if walking_minutes(candidate.distance_meters) > available_minutes else "possible"
+
+
+@dataclass(frozen=True)
+class Evaluation:
+    candidate: NearbyLocationOut
+    price: PriceStatus
+    opening: OpeningStatus
+    accessibility: AccessibilityStatus
+    time: TimeStatus
+    excluded_by: str | None
+
+
+def evaluate(
+    candidate: NearbyLocationOut, request: RecommendationRequest, category: str | None, at: datetime
+) -> Evaluation:
+    price = price_status(candidate, request.budget)
+    opening = opening_status(candidate, at)
+    access = accessibility_status(candidate, request.accessibility_requirements)
+    time = time_status(candidate, request.available_time_minutes)
+    strict = request.strict
+
+    excluded_by: str | None = None
+    if category is not None and candidate.category != category:
+        excluded_by = "category_mismatch"
+    elif time == "too_far":
+        excluded_by = "beyond_available_time"
+    elif request.open_now and opening == "closed":
+        excluded_by = "closed"
+    elif request.open_now and opening == "unknown" and strict:
+        excluded_by = "hours_unknown"
+    elif price == "over_budget":
+        excluded_by = "over_budget"
+    elif price == "unknown" and strict:
+        excluded_by = "price_unknown"
+    elif access == "not_met":
+        excluded_by = "accessibility_not_met"
+    elif access in ("unknown", "unverified") and strict:
+        excluded_by = "accessibility_unverified"
+
+    return Evaluation(candidate, price, opening, access, time, excluded_by)
+
+
+def apply_hard_constraints(
+    candidates: list[NearbyLocationOut], request: RecommendationRequest, category: str | None, at: datetime
+) -> tuple[list[Evaluation], dict[str, int]]:
+    """Returns (kept evaluations in input order, count of exclusions per reason)."""
+    kept: list[Evaluation] = []
+    excluded: dict[str, int] = {}
+    for candidate in candidates:
+        result = evaluate(candidate, request, category, at)
+        if result.excluded_by is None:
+            kept.append(result)
+        else:
+            excluded[result.excluded_by] = excluded.get(result.excluded_by, 0) + 1
+    return kept, excluded

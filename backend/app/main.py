@@ -3,7 +3,7 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
-from app.api.routes import health, locations
+from app.api.routes import health, locations, recommendations
 from app.core.config import get_settings
 from app.core.logging import configure_logging
 
@@ -26,6 +26,7 @@ def create_app() -> FastAPI:
     # registrer routers
     app.include_router(health.router, prefix=API_PREFIX)
     app.include_router(locations.router, prefix=API_PREFIX)
+    app.include_router(recommendations.router, prefix=API_PREFIX)
     
     return app
 
