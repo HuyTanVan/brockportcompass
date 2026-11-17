@@ -1,6 +1,6 @@
 # Phase 4 — LLM intent extraction and conversation
 
-**Status:** Code done and tested with a mocked LLM, **not committed yet**, **not yet tried against the real OpenAI API** · **Branch:** `phase-4-llm-conversation` (from `phase-3-recommendation`) · **Started:** 2026-11-13
+**Status:** Done; tested with a mocked LLM and against the real OpenAI API · **Branch:** `phase-4-llm-conversation` (from `phase-3-recommendation`) · **Started:** 2026-11-13
 
 ## Goal
 
@@ -79,14 +79,61 @@ curl -X POST localhost:8000/api/v1/chat -H 'content-type: application/json' \
 
 ## Open items / known issues
 
-- [ ] **Not tested against the real OpenAI API.** There's no key in this environment. Add one to `.env` and try the curl examples.
+- [x] **Tested against the real OpenAI API** (2026-11-13), see "Real API check" below.
 - [ ] "Show me somewhere cheaper" without an amount does nothing useful, because there's no price data. The prompt leaves the budget empty rather than guessing.
 - [ ] `available_time_minutes` is checked one way (see Phase 3).
 - [ ] Searching from a named place (`location_reference`) is extracted but not used yet.
 - [ ] Sessions live in memory: lost on restart, and not shared if more than one backend process runs.
-- [ ] No chat UI yet. The frontend still shows only the nearby list and map.
+- [x] Chat UI, see the addendum below.
 - [ ] Experiment 1 needs 100+ labelled queries in `evaluation/intent/` (Phase 6).
+
+## Addendum: chat panel (frontend), 2026-11-13
+
+Built after the Phase 4 commit (`ea0ead0`), on the same branch, and committed as a follow-up on 2026-11-17.
+
+- **Sidebar tabs:** "Chat" (default) and "Nearby" (the Phase 2 list). On the Chat tab the map shows the latest reply's recommendations. Before any reply, or on Nearby, it shows the nearby places.
+- **`components/Chat/ChatPanel.tsx`:**
+  - Message list (`aria-live`) and example prompts.
+  - A hint when there's no location.
+  - Enter sends, Shift+Enter adds a new line, 1000-character limit.
+  - "New conversation" button.
+  - Chips showing what the assistant understood (budget, cuisine, time…).
+  - Data notes (backend warnings) in a collapsible section.
+- **`components/RecommendationCard/RecommendationCard.tsx`:**
+  - Rank, name, score, distance and "≥ N min walk" (a straight-line lower bound).
+  - Reason codes as plain-language tags, with cautions in grey.
+  - A Verified / Unverified badge.
+  - Clicking a card selects the place on the map.
+- **`hooks/useChat.ts`:**
+  - Keeps the session ID from the first reply; nothing is persisted, and "New conversation" drops the ID.
+  - One request at a time; aborted on unmount or reset.
+  - Errors in plain language: 503 "not set up (no OpenAI key)", 502 "AI not responding", network "can't reach server".
+- `services/api.ts`: `ApiError` (status + backend `detail`), `sendChat()`. `types/chat.ts` mirrors the backend schemas.
+- `CampusMap` now takes `MapPoint` (id, name, category, coordinates), so both destinations and recommendations can be drawn.
+
+Tests: **23 passed** (`npm test`), including `hooks/useChat.test.ts` (session reuse, ignoring empty or duplicate sends, error text, reset) and `components/Chat/ChatPanel.test.tsx` (Enter to send, example prompts, location hint, cards/reasons/errors, select, reset, chips). `tsc --noEmit` is clean and `vite build` succeeds.
+
+Not checked in a browser: the Chrome extension wasn't connected, and without an OpenAI key the live panel will only show the "not set up" message.
+
+## Real API check, 2026-11-13
+
+Model `gpt-4o-mini-2024-07-18`, prompt `intent-v1`, one session, from the campus center. About 2–3.5 s per call.
+
+| Message | Understood | Top results |
+| --- | --- | --- |
+| "I'm hungry and have $12, I need to be back in 20 minutes" | food, budget 12, 20 min (new request) | Brockway Hall, Harrison Dining Hall, Abbott's |
+| "only pizza" | refine → + pizza, budget/time kept | Brockway, Harrison, Mark's Pizzeria |
+| "closer to me" | refine → prefer_closer, rest kept | Brockway, Harrison, Mark's |
+| "actually, where can I study?" | new request, study space, old constraints dropped | Drake Memorial Library (58 m) |
+| "asdkjh qwe" | clarification question, context unchanged | none |
+
+Findings and fixes:
+
+- **Key in `backend/.env` was ignored.** Compose passes `OPENAI_API_KEY=""` when the root `.env` doesn't have it, and environment variables beat `.env`. Fixed with `env_ignore_empty=True` in `config.py`; both locations work now (README updated).
+- **The reply wording sounded like a promise.** "places to eat (under $12…)" read as if the places were confirmed under $12 while price is unknown. Replies now say "You asked for: pizza, budget $12." and fix singular/plural ("I found 1 study space").
+- **For gibberish, the model returned `reset` plus a clarification question.** The question is handled first, so the context is *not* cleared. That's the intended behaviour.
+- **For "pizza", the dining halls still rank above the pizza places** (known Phase 3 issue: unknown cuisine scores 0.5 and they're much closer). Leave until the Phase 6 evaluation.
 
 ## Next
 
-Phase 5: routing and map integration. Also worth doing: a chat panel in the frontend calling `/chat`.
+Phase 5: routing and map integration.

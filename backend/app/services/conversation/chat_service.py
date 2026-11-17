@@ -20,40 +20,41 @@ CLOSER_WEIGHTS = Weights(distance=0.7, budget=0.1, preference=0.15, quality=0.05
 UNCLEAR_REPLY = "Sorry, I couldn't understand that. Could you say what you're looking for, like food or a place to study?"
 NO_LOCATION_REPLY = "Share your location or pick a spot on the map, and I'll find options near you."
 
+# (singular, plural)
 _INTENT_NOUN = {
-    "find_food": "places to eat",
-    "find_study_space": "study spaces",
-    "find_service": "campus services",
-    "general": "places",
+    "find_food": ("place to eat", "places to eat"),
+    "find_study_space": ("study space", "study spaces"),
+    "find_service": ("campus service", "campus services"),
+    "general": ("place", "places"),
 }
 
 
 def _describe(c: Constraints) -> str:
+    """What the student asked for. Worded as the request, not as a promise the results satisfy it
+    (e.g. price data may be unknown); per-result status is in the cards and warnings."""
     parts = []
     if c.food_preference:
         parts.append(" / ".join(c.food_preference))
     if c.budget is not None:
-        parts.append(f"under ${c.budget:g}")
+        parts.append(f"budget ${c.budget:g}")
     if c.available_time_minutes is not None:
-        parts.append(f"within {c.available_time_minutes} min")
+        parts.append(f"{c.available_time_minutes} min available")
     if c.open_now:
         parts.append("open now")
     if c.accessibility_requirements:
-        parts.append("wheelchair accessible")
+        parts.append("wheelchair access")
     if c.prefer_closer:
-        parts.append("closer to you")
-    return f" ({', '.join(parts)})" if parts else ""
+        parts.append("closer")
+    return f" You asked for: {', '.join(parts)}." if parts else ""
 
 
 def _reply(c: Constraints, results: list[Recommendation]) -> str:
-    noun = _INTENT_NOUN[c.intent]
+    singular, plural = _INTENT_NOUN[c.intent]
     if not results:
-        return f"I couldn't find any {noun} matching that{_describe(c)}. Try relaxing a constraint."
+        return f"I couldn't find any {plural} for that.{_describe(c)} Try relaxing a constraint."
     top = results[0]
-    return (
-        f"Here are {len(results)} {noun}{_describe(c)}. "
-        f"Closest match: {top.name}, about {top.distance_meters:.0f} m away."
-    )
+    found = f"I found 1 {singular}" if len(results) == 1 else f"I found {len(results)} {plural}"
+    return f"{found}.{_describe(c)} Top pick: {top.name}, about {top.distance_meters:.0f} m away."
 
 
 def to_recommendation_request(c: Constraints, latitude: float, longitude: float) -> RecommendationRequest:

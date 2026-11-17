@@ -53,9 +53,9 @@ docker compose down                           # stop
 docker compose down -v                        # stop and delete database data
 ```
 
-To pass an OpenAI key later (Phase 4), set `OPENAI_API_KEY` /
-`OPENAI_MODEL` in a root `.env` file (git-ignored); Compose forwards them to
-the backend only.
+To enable chat (Phase 4), set `OPENAI_API_KEY` / `OPENAI_MODEL` in a root
+`.env` file (Compose forwards them to the backend only) or in `backend/.env`.
+Both are git-ignored. Restart the backend after changing them.
 
 ### Running without Docker (optional)
 

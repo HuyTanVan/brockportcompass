@@ -1,5 +1,6 @@
 /** Backend API client. */
 
+import type { ChatRequest, ChatResponse } from "../types/chat";
 import type { Destination } from "../types/destination";
 import type { Coordinates } from "../types/location";
 
@@ -13,12 +14,39 @@ export interface HealthResponse {
   postgis_version: string | null;
 }
 
+/** A non-2xx response. `detail` is the backend's error message when it sent one. */
+export class ApiError extends Error {
+  constructor(
+    readonly status: number,
+    readonly detail: string | null,
+    path: string,
+  ) {
+    super(`Request to ${path} failed with status ${status}`);
+  }
+}
+
 async function request<T>(path: string, init?: RequestInit): Promise<T> {
   const response = await fetch(`${API_BASE_URL}${path}`, init);
   if (!response.ok) {
-    throw new Error(`Request to ${path} failed with status ${response.status}`);
+    let detail: string | null = null;
+    try {
+      const body = (await response.json()) as { detail?: unknown };
+      if (typeof body.detail === "string") detail = body.detail;
+    } catch {
+      // body wasn't JSON
+    }
+    throw new ApiError(response.status, detail, path);
   }
   return (await response.json()) as T;
+}
+
+export function sendChat(body: ChatRequest, signal?: AbortSignal): Promise<ChatResponse> {
+  return request<ChatResponse>("/chat", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(body),
+    signal,
+  });
 }
 
 export function getHealth(signal?: AbortSignal): Promise<HealthResponse> {
