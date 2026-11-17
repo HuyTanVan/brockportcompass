@@ -1,0 +1,1550 @@
+{
+  "version": 0.6,
+  "generator": "Overpass API 0.7.62.11 87bfad18",
+  "osm3s": {
+    "timestamp_osm_base": "2026-11-17T18:07:51Z",
+    "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
+  },
+  "elements": [
+    {
+      "type": "node",
+      "id": 5474137231,
+      "lat": 43.2117692,
+      "lon": -77.9550392,
+      "tags": {
+        "addr:state": "NY",
+        "building": "dormitory",
+        "building:levels": "10",
+        "ele": "162",
+        "gnis:feature_id": "2434694",
+        "name": "Briggs Hall",
+        "source": "USGS Geonames"
+      }
+    },
+    {
+      "type": "node",
+      "id": 8785765721,
+      "lat": 43.2015692,
+      "lon": -77.9432179,
+      "tags": {
+        "addr:city": "Brockport",
+        "addr:country": "US",
+        "addr:housenumber": "4665",
+        "addr:postcode": "14420",
+        "addr:state": "NY",
+        "addr:street": "Lake Road",
+        "alt_name": "Kentucky Fried Chicken",
+        "amenity": "fast_food",
+        "brand": "KFC",
+        "brand:wikidata": "Q524757",
+        "cuisine": "chicken",
+        "name": "KFC",
+        "nysgissam:nysaddresspointid": "MONR012771",
+        "takeaway": "yes",
+        "website": "https://locations.kfc.com/ny/brockport/4665-lake-road-south"
+      }
+    },
+    {
+      "type": "node",
+      "id": 8785886498,
+      "lat": 43.2028736,
+      "lon": -77.9417058,
+      "tags": {
+        "addr:city": "Brockport",
+        "addr:housenumber": "4640",
+        "addr:postcode": "14420",
+        "addr:state": "NY",
+        "addr:street": "Lake Road",
+        "amenity": "fast_food",
+        "brand": "Wendy's",
+        "brand:wikidata": "Q550258",
+        "cuisine": "burger",
+        "name": "Wendy's",
+        "nysgissam:nysaddresspointid": "MONR015832",
+        "takeaway": "yes"
+      }
+    },
+    {
+      "type": "node",
+      "id": 11932155722,
+      "lat": 43.2180682,
+      "lon": -77.9379581,
+      "tags": {
+        "addr:city": "Brockport",
+        "addr:housenumber": "39",
+        "addr:postcode": "14420",
+        "addr:state": "NY",
+        "addr:street": "North Main Street",
+        "amenity": "restaurant",
+        "branch": "Brockport Village",
+        "brand": "Salvatore's Old Fashioned Pizzeria",
+        "brand:wikidata": "Q132736322",
+        "cuisine": "pizza",
+        "name": "Salvatore's Old Fashioned Pizzeria",
+        "phone": "+1 585-637-5555",
+        "short_name": "Salvatore's",
+        "website": "https://www.salvatores.com/locations/brockport"
+      }
+    },
+    {
+      "type": "node",
+      "id": 11947468844,
+      "lat": 43.2136582,
+      "lon": -77.9388704,
+      "tags": {
+        "addr:city": "Brockport",
+        "addr:housenumber": "121",
+        "addr:postcode": "14420",
+        "addr:state": "NY",
+        "addr:street": "Main Street",
+        "amenity": "restaurant",
+        "branch": "Brockport",
+        "brand": "Mark's Pizzeria",
+        "brand:wikidata": "Q132736386",
+        "cuisine": "pizza",
+        "name": "Mark's Pizzeria",
+        "phone": "+1 585-637-7230",
+        "website": "https://www.markspizzeria.com/locations/brockport"
+      }
+    },
+    {
+      "type": "node",
+      "id": 11957733307,
+      "lat": 43.2192481,
+      "lon": -77.9365268,
+      "tags": {
+        "addr:city": "Brockport",
+        "addr:housenumber": "64",
+        "addr:postcode": "14420",
+        "addr:state": "NY",
+        "addr:street": "North Main Street",
+        "amenity": "restaurant",
+        "brand": "Pizza Hut",
+        "brand:wikidata": "Q191615",
+        "cuisine": "pizza",
+        "name": "Pizza Hut",
+        "phone": "+1 585-637-2154",
+        "website": "https://www.pizzahut.com/"
+      }
+    },
+    {
+      "type": "node",
+      "id": 11957733314,
+      "lat": 43.2029174,
+      "lon": -77.9435704,
+      "tags": {
+        "addr:city": "Brockport",
+        "addr:housenumber": "4647",
+        "addr:postcode": "14420",
+        "addr:state": "NY",
+        "addr:street": "Lake Road",
+        "amenity": "restaurant",
+        "bar": "yes",
+        "branch": "Brockport",
+        "brand": "Bill Gray's",
+        "brand:wikidata": "Q4909199",
+        "cuisine": "burger",
+        "name": "Bill Gray's",
+        "phone": "+1 585-431-0079",
+        "website": "https://www.billgrays.com/index.cfm?Page=Brockport"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12571674334,
+      "lat": 43.2189279,
+      "lon": -77.9377991,
+      "tags": {
+        "amenity": "restaurant",
+        "brand": "Pizza Hut",
+        "brand:wikidata": "Q191615",
+        "cuisine": "pizza",
+        "name": "Pizza Hut"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12661072102,
+      "lat": 43.215513,
+      "lon": -77.938754,
+      "tags": {
+        "addr:housenumber": "56",
+        "addr:postcode": "14420",
+        "addr:street": "Main Street",
+        "amenity": "cafe",
+        "cuisine": "coffee_shop",
+        "name": "Java Junction Cafe",
+        "opening_hours": "Mo-Su 07:00-16:00",
+        "phone": "+1-585-637-9330",
+        "website": "https://javajunction.cafe/",
+        "website:menu": "https://javajunction.cafe/menu/"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12695827409,
+      "lat": 43.2219419,
+      "lon": -77.9445132,
+      "tags": {
+        "addr:city": "Brockport",
+        "addr:housenumber": "156",
+        "addr:postcode": "14420",
+        "addr:state": "NY",
+        "addr:street": "West Avenue",
+        "air_conditioning": "yes",
+        "amenity": "clinic",
+        "branch": "Brockport Strong West",
+        "check_date": "2025-03-24",
+        "healthcare": "clinic",
+        "healthcare:speciality": "podiatry;diagnostic_radiology;orthopaedics;physiatry",
+        "name": "UR Medicine Orthopaedics, Rehabilitation & Podiatry",
+        "operator": "University of Rochester Medical Center",
+        "operator:short": "UR Medicine",
+        "operator:type": "university",
+        "operator:wikidata": "Q7896217",
+        "phone": "+1-585-275-5321",
+        "website": "https://www.urmc.rochester.edu/locations/orthopaedics-brockport",
+        "wheelchair": "yes"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12695827474,
+      "lat": 43.2213366,
+      "lon": -77.944362,
+      "tags": {
+        "addr:city": "Brockport",
+        "addr:housenumber": "156",
+        "addr:postcode": "14420",
+        "addr:state": "NY",
+        "addr:street": "West Avenue",
+        "air_conditioning": "yes",
+        "amenity": "clinic",
+        "healthcare": "clinic",
+        "healthcare:speciality": "emergency",
+        "name": "Emergency - Strong West",
+        "opening_hours": "24/7",
+        "operator": "University of Rochester Medical Center",
+        "operator:short": "UR Medicine",
+        "operator:type": "university",
+        "operator:wikidata": "Q7896217",
+        "phone": "+1-585-758-1010",
+        "short_name": "Strong West ER",
+        "wheelchair": "yes"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13899797062,
+      "lat": 43.1979269,
+      "lon": -77.9449087,
+      "tags": {
+        "amenity": "clinic",
+        "brand": "WellNow Urgent Care",
+        "brand:wikidata": "Q18389950",
+        "healthcare": "clinic",
+        "name": "WellNow Urgent Care"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13899797091,
+      "lat": 43.1979675,
+      "lon": -77.9371355,
+      "tags": {
+        "amenity": "fast_food",
+        "brand": "Burger King",
+        "brand:wikidata": "Q177054",
+        "cuisine": "burger",
+        "name": "Burger King",
+        "takeaway": "yes"
+      }
+    },
+    {
+      "type": "way",
+      "id": 145043642,
+      "center": {
+        "lat": 43.2097797,
+        "lon": -77.9511973
+      },
+      "tags": {
+        "addr:city": "Brockport",
+        "addr:housenumber": "330",
+        "addr:postcode": "14420",
+        "addr:state": "NY",
+        "addr:street": "New Campus Drive",
+        "amenity": "library",
+        "building": "university",
+        "ele": "166",
+        "gnis:feature_id": "2434700",
+        "name": "Drake Memorial Library",
+        "nysgissam:nysaddresspointid": "MONR014686",
+        "operator": "State University of New York at Brockport",
+        "operator:type": "university",
+        "operator:wikidata": "Q7603617",
+        "source": "USGS Geonames"
+      }
+    },
+    {
+      "type": "way",
+      "id": 366639280,
+      "center": {
+        "lat": 43.1970297,
+        "lon": -77.943176
+      },
+      "tags": {
+        "addr:city": "Brockport",
+        "addr:housenumber": "4820",
+        "addr:postcode": "14420",
+        "addr:state": "NY",
+        "addr:street": "Lake Road",
+        "amenity": "restaurant",
+        "building": "yes",
+        "cuisine": "american",
+        "nysgissam:nysaddresspointid": "MONR206790"
+      }
+    },
+    {
+      "type": "way",
+      "id": 569122918,
+      "center": {
+        "lat": 43.210273,
+        "lon": -77.9501896
+      },
+      "tags": {
+        "addr:city": "Brockport",
+        "addr:housenumber": "300",
+        "addr:postcode": "14420",
+        "addr:state": "NY",
+        "addr:street": "New Campus Drive",
+        "building": "university",
+        "name": "Fannie Barrier Williams Liberal Arts Building",
+        "name:etymology:wikidata": "Q5433943",
+        "nysgissam:nysaddresspointid": "MONR416005",
+        "source": "esri/USA_NAD_Addresses"
+      }
+    },
+    {
+      "type": "way",
+      "id": 569122921,
+      "center": {
+        "lat": 43.2124512,
+        "lon": -77.9545822
+      },
+      "tags": {
+        "addr:city": "Brockport",
+        "addr:housenumber": "600",
+        "addr:postcode": "14420",
+        "addr:state": "NY",
+        "addr:street": "Residence Drive",
+        "building": "dormitory",
+        "building:levels": "12",
+        "ele": "161",
+        "gnis:feature_id": "2434697",
+        "name": "Mortimer Hall",
+        "nysgissam:nysaddresspointid": "MONR014581",
+        "source": "USGS Geonames"
+      }
+    },
+    {
+      "type": "way",
+      "id": 569122924,
+      "center": {
+        "lat": 43.2137209,
+        "lon": -77.9561238
+      },
+      "tags": {
+        "addr:city": "Brockport",
+        "addr:housenumber": "382",
+        "addr:postcode": "14420",
+        "addr:state": "NY",
+        "addr:street": "Holley Street",
+        "building": "university",
+        "ele": "158",
+        "gnis:feature_id": "2434708",
+        "name": "Chapman Service Center",
+        "nysgissam:nysaddresspointid": "MONR014971;MONR015574;MONR411474;MONR013829",
+        "nysgissam:review": "repeat address",
+        "source": "USGS Geonames"
+      }
+    },
+    {
+      "type": "way",
+      "id": 569122925,
+      "center": {
+        "lat": 43.2132364,
+        "lon": -77.95624
+      },
+      "tags": {
+        "addr:city": "Brockport",
+        "addr:housenumber": "380",
+        "addr:postcode": "14420",
+        "addr:state": "NY",
+        "addr:street": "Holley Street",
+        "building": "university",
+        "name": "Commissary",
+        "nysgissam:nysaddresspointid": "MONR015184",
+        "source": "esri/USA_NAD_Addresses"
+      }
+    },
+    {
+      "type": "way",
+      "id": 569122961,
+      "center": {
+        "lat": 43.2078203,
+        "lon": -77.9504054
+      },
+      "tags": {
+        "addr:city": "Brockport",
+        "addr:housenumber": "323",
+        "addr:postcode": "14420",
+        "addr:state": "NY",
+        "addr:street": "New Campus Drive",
+        "building": "university",
+        "ele": "168",
+        "gnis:feature_id": "2434705",
+        "leisure": "sports_centre",
+        "name": "Tuttle South Gymnasium",
+        "nysgissam:nysaddresspointid": "MONR294641;MONR417265",
+        "nysgissam:review": "repeat address",
+        "source": "USGS Geonames;esri/USA_NAD_Addresses"
+      }
+    },
+    {
+      "type": "way",
+      "id": 569122962,
+      "center": {
+        "lat": 43.2081131,
+        "lon": -77.9528899
+      },
+      "tags": {
+        "addr:city": "Brockport",
+        "addr:housenumber": "325",
+        "addr:postcode": "14420",
+        "addr:state": "NY",
+        "addr:street": "New Campus Drive",
+        "building": "university",
+        "name": "Special Events Recreation Center (SERC)",
+        "nysgissam:nysaddresspointid": "MONR016538",
+        "source": "esri/USA_NAD_Addresses"
+      }
+    },
+    {
+      "type": "way",
+      "id": 569122963,
+      "center": {
+        "lat": 43.2098951,
+        "lon": -77.9566916
+      },
+      "tags": {
+        "addr:city": "Brockport",
+        "addr:housenumber": "446",
+        "addr:postcode": "14420",
+        "addr:state": "NY",
+        "addr:street": "New Campus Drive",
+        "building": "university",
+        "ele": "166",
+        "gnis:feature_id": "2434698",
+        "name": "Conrad Welcome Center",
+        "nysgissam:nysaddresspointid": "MONR014228",
+        "source": "USGS Geonames"
+      }
+    },
+    {
+      "type": "way",
+      "id": 569122973,
+      "center": {
+        "lat": 43.2100073,
+        "lon": -77.9521307
+      },
+      "tags": {
+        "addr:city": "Brockport",
+        "addr:housenumber": "350",
+        "addr:postcode": "14420",
+        "addr:state": "NY",
+        "addr:street": "New Campus Drive",
+        "building": "university",
+        "ele": "165",
+        "gnis:feature_id": "2434699",
+        "name": "Allen Administration Building",
+        "source": "USGS Geonames;esri/USA_NAD_Addresses"
+      }
+    },
+    {
+      "type": "way",
+      "id": 569122974,
+      "center": {
+        "lat": 43.2099011,
+        "lon": -77.9470108
+      },
+      "tags": {
+        "addr:city": "Brockport",
+        "addr:housenumber": "200",
+        "addr:postcode": "14420",
+        "addr:state": "NY",
+        "addr:street": "New Campus Drive",
+        "building": "university",
+        "ele": "165",
+        "gnis:feature_id": "2434701",
+        "name": "Cooper Hall",
+        "nysgissam:nysaddresspointid": "MONR013636",
+        "nysgissam:review": "repeat address",
+        "source": "USGS Geonames"
+      }
+    },
+    {
+      "type": "way",
+      "id": 569122975,
+      "center": {
+        "lat": 43.2116149,
+        "lon": -77.943144
+      },
+      "tags": {
+        "alt_name": "Edward Harrison House",
+        "building": "university",
+        "description": "After 1964, the building was used for office space and other purposes until, in 1976, the Alumni Association acquired the building. The house has been restored and is the site of many alumni and community functions.",
+        "historic": "house",
+        "image": "https://webapp.brockport.edu/tour/images/alumni/alumni-1.jpg",
+        "name": "Alumni House",
+        "website": "https://www.brockport.edu/alumni/about-us/alumni-house/",
+        "wikidata": "Q23091768",
+        "wikipedia": "en:Edward Harrison House"
+      }
+    },
+    {
+      "type": "way",
+      "id": 569122976,
+      "center": {
+        "lat": 43.211895,
+        "lon": -77.9450492
+      },
+      "tags": {
+        "addr:state": "NY",
+        "building": "university",
+        "ele": "162",
+        "gnis:feature_id": "2434675",
+        "name": "Morgan Hall",
+        "source": "USGS Geonames"
+      }
+    },
+    {
+      "type": "way",
+      "id": 569122977,
+      "center": {
+        "lat": 43.2119663,
+        "lon": -77.9442155
+      },
+      "tags": {
+        "addr:city": "Brockport",
+        "addr:housenumber": "140",
+        "addr:postcode": "14420",
+        "addr:state": "NY",
+        "addr:street": "Utica Street",
+        "building": "university",
+        "ele": "162",
+        "gnis:feature_id": "2434673",
+        "name": "Hartwell Hall",
+        "nysgissam:nysaddresspointid": "MONR276629;MONR276630;MONR276631;MONR276628",
+        "nysgissam:review": "repeat address",
+        "source": "USGS Geonames"
+      }
+    },
+    {
+      "type": "way",
+      "id": 569122979,
+      "center": {
+        "lat": 43.2126694,
+        "lon": -77.9450718
+      },
+      "tags": {
+        "addr:state": "NY",
+        "building": "university",
+        "ele": "159",
+        "gnis:feature_id": "2434674",
+        "name": "Neff Hall/Lathrop Hall",
+        "source": "USGS Geonames"
+      }
+    },
+    {
+      "type": "way",
+      "id": 569122980,
+      "center": {
+        "lat": 43.2117798,
+        "lon": -77.9472094
+      },
+      "tags": {
+        "addr:city": "Brockport",
+        "addr:housenumber": "100",
+        "addr:postcode": "14420",
+        "addr:state": "NY",
+        "addr:street": "Residence Drive",
+        "building": "university",
+        "ele": "163",
+        "gnis:feature_id": "2434678",
+        "name": "Seymour College Union",
+        "nysgissam:nysaddresspointid": "MONR014140",
+        "source": "USGS Geonames"
+      }
+    },
+    {
+      "type": "way",
+      "id": 569122981,
+      "center": {
+        "lat": 43.2117426,
+        "lon": -77.946097
+      },
+      "tags": {
+        "addr:city": "Brockport",
+        "addr:housenumber": "60",
+        "addr:postcode": "14420",
+        "addr:state": "NY",
+        "addr:street": "Kenyon Street",
+        "building": "university",
+        "ele": "163",
+        "gnis:feature_id": "2434677",
+        "name": "Rakov Center For Student Services",
+        "nysgissam:nysaddresspointid": "MONR016335",
+        "source": "USGS Geonames"
+      }
+    },
+    {
+      "type": "way",
+      "id": 569122983,
+      "center": {
+        "lat": 43.2127288,
+        "lon": -77.9460973
+      },
+      "tags": {
+        "addr:city": "Brockport",
+        "addr:housenumber": "151",
+        "addr:postcode": "14420",
+        "addr:state": "NY",
+        "addr:street": "Monroe Avenue",
+        "building": "university",
+        "ele": "160",
+        "gnis:feature_id": "2434676",
+        "name": "Lennon Hall",
+        "nysgissam:nysaddresspointid": "MONR015482",
+        "source": "USGS Geonames"
+      }
+    },
+    {
+      "type": "way",
+      "id": 569122984,
+      "center": {
+        "lat": 43.2128089,
+        "lon": -77.9472596
+      },
+      "tags": {
+        "addr:city": "Brockport",
+        "addr:housenumber": "155",
+        "addr:postcode": "14420",
+        "addr:state": "NY",
+        "addr:street": "Monroe Avenue",
+        "building": "university",
+        "ele": "160",
+        "gnis:feature_id": "2434679",
+        "name": "Smith Hall",
+        "nysgissam:nysaddresspointid": "MONR017107;MONR014649",
+        "nysgissam:review": "repeat address",
+        "source": "USGS Geonames"
+      }
+    },
+    {
+      "type": "way",
+      "id": 569122985,
+      "center": {
+        "lat": 43.2116986,
+        "lon": -77.9484767
+      },
+      "tags": {
+        "addr:city": "Brockport",
+        "addr:housenumber": "200",
+        "addr:postcode": "14420",
+        "addr:state": "NY",
+        "addr:street": "Residence Drive",
+        "building": "dormitory",
+        "ele": "163",
+        "gnis:feature_id": "2434682",
+        "name": "Thompson Hall",
+        "nysgissam:nysaddresspointid": "MONR012343",
+        "source": "USGS Geonames"
+      }
+    },
+    {
+      "type": "way",
+      "id": 569122986,
+      "center": {
+        "lat": 43.2118611,
+        "lon": -77.9495551
+      },
+      "tags": {
+        "addr:city": "Brockport",
+        "addr:housenumber": "220",
+        "addr:postcode": "14420",
+        "addr:state": "NY",
+        "addr:street": "Residence Drive",
+        "building": "dormitory",
+        "ele": "163",
+        "gnis:feature_id": "2434683",
+        "name": "McLean Hall",
+        "nysgissam:nysaddresspointid": "MONR013115",
+        "source": "USGS Geonames"
+      }
+    },
+    {
+      "type": "way",
+      "id": 569122987,
+      "center": {
+        "lat": 43.2114643,
+        "lon": -77.9500553
+      },
+      "tags": {
+        "addr:city": "Brockport",
+        "addr:housenumber": "230",
+        "addr:postcode": "14420",
+        "addr:state": "NY",
+        "addr:street": "Residence Drive",
+        "building": "dormitory",
+        "ele": "163",
+        "gnis:feature_id": "2434684",
+        "name": "MacVicar Hall",
+        "nysgissam:nysaddresspointid": "MONR013447",
+        "source": "USGS Geonames"
+      }
+    },
+    {
+      "type": "way",
+      "id": 569122988,
+      "center": {
+        "lat": 43.2113806,
+        "lon": -77.9488443
+      },
+      "tags": {
+        "addr:city": "Brockport",
+        "addr:housenumber": "210",
+        "addr:postcode": "14420",
+        "addr:state": "NY",
+        "addr:street": "Residence Drive",
+        "amenity": "food_court",
+        "building": "yes",
+        "ele": "163",
+        "gnis:feature_id": "2434706",
+        "name": "Brockway Hall",
+        "nysgissam:nysaddresspointid": "MONR014069",
+        "operator": "BASC",
+        "outdoor_seating": "yes",
+        "smoking": "no",
+        "source": "USGS Geonames"
+      }
+    },
+    {
+      "type": "way",
+      "id": 569122989,
+      "center": {
+        "lat": 43.2126995,
+        "lon": -77.9490764
+      },
+      "tags": {
+        "addr:city": "Brockport",
+        "addr:housenumber": "191",
+        "addr:postcode": "14420",
+        "addr:state": "NY",
+        "addr:street": "Holley Street",
+        "building": "university",
+        "ele": "160",
+        "gnis:feature_id": "2434681",
+        "name": "Edwards Hall",
+        "nysgissam:nysaddresspointid": "MONR015770",
+        "source": "USGS Geonames"
+      }
+    },
+    {
+      "type": "way",
+      "id": 569122991,
+      "center": {
+        "lat": 43.2126911,
+        "lon": -77.950192
+      },
+      "tags": {
+        "addr:city": "Brockport",
+        "addr:housenumber": "245",
+        "addr:postcode": "14420",
+        "addr:state": "NY",
+        "addr:street": "Holley Street",
+        "building": "university",
+        "building:levels": "3",
+        "ele": "160",
+        "gnis:feature_id": "2434685",
+        "layer": "1",
+        "name": "Holmes Hall",
+        "nysgissam:nysaddresspointid": "MONR014538;MONR410463",
+        "nysgissam:review": "repeat address",
+        "source": "USGS Geonames"
+      }
+    },
+    {
+      "type": "way",
+      "id": 569122992,
+      "center": {
+        "lat": 43.2127041,
+        "lon": -77.9513295
+      },
+      "tags": {
+        "addr:city": "Brockport",
+        "addr:housenumber": "265",
+        "addr:postcode": "14420",
+        "addr:state": "NY",
+        "addr:street": "Holley Street",
+        "building": "university",
+        "gnis:feature_id": "2434686",
+        "name": "Hazen Center for Integrated Care",
+        "nysgissam:nysaddresspointid": "MONR016137",
+        "source": "esri/USA_NAD_Addresses"
+      }
+    },
+    {
+      "type": "way",
+      "id": 569122993,
+      "center": {
+        "lat": 43.2123623,
+        "lon": -77.9519243
+      },
+      "tags": {
+        "addr:city": "Brockport",
+        "addr:housenumber": "271",
+        "addr:postcode": "14420",
+        "addr:state": "NY",
+        "addr:street": "Holley Street",
+        "building": "university",
+        "ele": "162",
+        "gnis:feature_id": "2434687",
+        "name": "Dailey Hall",
+        "nysgissam:nysaddresspointid": "MONR016709",
+        "source": "esri/USA_NAD_Addresses;USGS Geonames"
+      }
+    },
+    {
+      "type": "way",
+      "id": 569122994,
+      "center": {
+        "lat": 43.2117064,
+        "lon": -77.950781
+      },
+      "tags": {
+        "addr:city": "Brockport",
+        "addr:housenumber": "240",
+        "addr:postcode": "14420",
+        "addr:state": "NY",
+        "addr:street": "Residence Drive",
+        "building": "dormitory",
+        "ele": "163",
+        "gnis:feature_id": "2434688",
+        "name": "McFarlane Hall",
+        "nysgissam:nysaddresspointid": "MONR015898",
+        "source": "USGS Geonames"
+      }
+    },
+    {
+      "type": "way",
+      "id": 569122996,
+      "center": {
+        "lat": 43.21238,
+        "lon": -77.9536696
+      },
+      "tags": {
+        "addr:city": "Brockport",
+        "addr:housenumber": "311",
+        "addr:postcode": "14420",
+        "addr:state": "NY",
+        "addr:street": "Holley Street",
+        "building": "dormitory",
+        "ele": "162",
+        "gnis:feature_id": "2434690",
+        "name": "Harmon Hall",
+        "nysgissam:nysaddresspointid": "MONR279997",
+        "nysgissam:review": "multipolygon",
+        "source": "USGS Geonames;esri/USA_NAD_Addresses"
+      }
+    },
+    {
+      "type": "way",
+      "id": 569122997,
+      "center": {
+        "lat": 43.2123762,
+        "lon": -77.9527811
+      },
+      "tags": {
+        "addr:city": "Brockport",
+        "addr:housenumber": "297",
+        "addr:postcode": "14420",
+        "addr:state": "NY",
+        "addr:street": "Holley Street",
+        "building": "dormitory",
+        "ele": "162",
+        "gnis:feature_id": "2434691",
+        "name": "Gordon Hall",
+        "nysgissam:nysaddresspointid": "MONR015121",
+        "nysgissam:review": "multipolygon",
+        "source": "USGS Geonames;esri/USA_NAD_Addresses"
+      }
+    },
+    {
+      "type": "way",
+      "id": 569122998,
+      "center": {
+        "lat": 43.211551,
+        "lon": -77.9527892
+      },
+      "tags": {
+        "addr:city": "Brockport",
+        "addr:door": "Rooms A,B",
+        "addr:flats": "101-108;124-132;201-209;224-232;301-309;324-332",
+        "addr:floor": "Floor 1;Floor 2;Floor 3",
+        "addr:housenumber": "320",
+        "addr:postcode": "14420",
+        "addr:state": "NY",
+        "addr:street": "Residence Drive",
+        "building": "dormitory",
+        "ele": "163",
+        "gnis:feature_id": "2434692",
+        "name": "Benedict Hall",
+        "nysgissam:nysaddresspointid": "MONR016223;MONR413984;MONR414151;MONR416952;MONR413320;MONR411294;MONR413553;MONR416191;MONR415625;MONR413353;MONR413273;MONR412000;MONR412731;MONR417456;MONR411601;MONR413496;MONR412316;MONR412258;MONR412924;MONR416259;MONR410923;MONR415510;MONR410781;MO",
+        "source": "USGS Geonames"
+      }
+    },
+    {
+      "type": "way",
+      "id": 569122999,
+      "center": {
+        "lat": 43.211551,
+        "lon": -77.953677
+      },
+      "tags": {
+        "addr:city": "Brockport",
+        "addr:door": "Rooms A,B",
+        "addr:flats": "1101;1128;1102-1109;1124-1127;1129-1132;1202-1209;1224-1227;1229-1232;1201;1228;1301;1328;1302-1309;1324-1327;1329-1332",
+        "addr:floor": "Floor 1;Floor 2;Floor 3",
+        "addr:housenumber": "330",
+        "addr:postcode": "14420",
+        "addr:state": "NY",
+        "addr:street": "Residence Drive",
+        "building": "dormitory",
+        "ele": "163",
+        "gnis:feature_id": "2434693",
+        "name": "Dobson Hall",
+        "nysgissam:nysaddresspointid": "MONR411514;MONR410756;MONR413798;MONR410715;MONR414766;MONR414824;MONR415996;MONR412584;MONR411298;MONR413960;MONR415654;MONR411075;MONR411730;MONR415961;MONR417168;MONR414224;MONR415908;MONR414378;MONR415713;MONR410356;MONR413659;MONR416304;MONR412744;MO",
+        "source": "USGS Geonames"
+      }
+    },
+    {
+      "type": "way",
+      "id": 569123000,
+      "center": {
+        "lat": 43.2113696,
+        "lon": -77.9547266
+      },
+      "tags": {
+        "addr:city": "Brockport",
+        "addr:door": "Rooms A,B,C",
+        "addr:flats": "1001-1004;701-704;301-304;801-804;601-604;901-904;501-504;401-404;201-204",
+        "addr:floor": "Floor 10;Floor 7;Floor 3;Floor 8;Floor 6;Floor 9;Floor 5;Floor 4;Floor 2",
+        "addr:housenumber": "420",
+        "addr:postcode": "14420",
+        "addr:state": "NY",
+        "addr:street": "Residence Drive",
+        "building": "dormitory",
+        "building:levels": "10",
+        "ele": "163",
+        "gnis:feature_id": "2434695",
+        "name": "Bramley Hall",
+        "nysgissam:nysaddresspointid": "MONR015735;MONR417510;MONR416319;MONR415301;MONR416864;MONR414804;MONR413279;MONR414045;MONR411184;MONR411416;MONR410731;MONR416868;MONR412971;MONR417303;MONR415963;MONR412657;MONR412046;MONR415339;MONR416392;MONR414339;MONR412314;MONR410809;MONR417536;MO",
+        "nysgissam:review": "repeat address",
+        "source": "USGS Geonames"
+      }
+    },
+    {
+      "type": "way",
+      "id": 569123001,
+      "center": {
+        "lat": 43.2116422,
+        "lon": -77.9549564
+      },
+      "tags": {
+        "addr:city": "Brockport",
+        "addr:housenumber": "430",
+        "addr:postcode": "14420",
+        "addr:state": "NY",
+        "addr:street": "Residence Drive",
+        "building": "dormitory",
+        "building:levels": "10",
+        "ele": "163",
+        "gnis:feature_id": "2434696",
+        "name": "Perry Hall",
+        "nysgissam:nysaddresspointid": "MONR015647",
+        "source": "esri/USA_NAD_Addresses;USGS Geonames"
+      }
+    },
+    {
+      "type": "way",
+      "id": 569123002,
+      "center": {
+        "lat": 43.2115398,
+        "lon": -77.9543616
+      },
+      "tags": {
+        "addr:city": "Brockport",
+        "addr:door": "Rooms A,B,C",
+        "addr:flats": "701-704;901-904;201-204;501-504;601-604;801-804;301-304;1001-1004;401-404",
+        "addr:floor": "Floor 7;Floor 9;Floor 2;Floor 5;Floor 6;Floor 8;Floor 3;Floor 10;Floor 4",
+        "addr:housenumber": "400;420",
+        "addr:postcode": "14420",
+        "addr:state": "NY",
+        "addr:street": "Residence Drive",
+        "building": "dormitory",
+        "building:levels": "10",
+        "ele": "162",
+        "gnis:feature_id": "2434694",
+        "name": "Briggs Hall",
+        "nysgissam:nysaddresspointid": "MONR016673;MONR411072;MONR416495;MONR410778;MONR414622;MONR415765;MONR414419;MONR417258;MONR417208;MONR415987;MONR412850;MONR416323;MONR411375;MONR411141;MONR410450;MONR416398;MONR414269;MONR411252;MONR411819;MONR414483;MONR412366;MONR410576;MONR415507;MO",
+        "nysgissam:review": "repeat address",
+        "source": "USGS Geonames"
+      }
+    },
+    {
+      "type": "way",
+      "id": 569123003,
+      "center": {
+        "lat": 43.2119458,
+        "lon": -77.9547942
+      },
+      "tags": {
+        "addr:city": "Brockport",
+        "addr:housenumber": "500",
+        "addr:postcode": "14420",
+        "addr:state": "NY",
+        "addr:street": "Residence Drive",
+        "amenity": "food_court",
+        "building": "yes",
+        "building:levels": "2",
+        "ele": "162",
+        "gnis:feature_id": "2434707",
+        "name": "Harrison Dining Hall",
+        "nysgissam:nysaddresspointid": "MONR013049",
+        "operator": "BASC",
+        "outdoor_seating": "yes",
+        "smoking": "no",
+        "source": "esri/USA_NAD_Addresses;USGS Geonames"
+      }
+    },
+    {
+      "type": "way",
+      "id": 663486201,
+      "center": {
+        "lat": 43.2064378,
+        "lon": -77.9515699
+      },
+      "tags": {
+        "addr:city": "Brockport",
+        "addr:housenumber": "325",
+        "addr:postcode": "14420",
+        "addr:state": "NY",
+        "addr:street": "New Campus Drive",
+        "leisure": "stadium",
+        "name": "Eunice Kennedy Shriver Stadium",
+        "source": "esri/USA_NAD_Addresses",
+        "sport": "multi",
+        "wikidata": "Q7574639",
+        "wikipedia": "en:Eunice Kennedy Shriver Stadium"
+      }
+    },
+    {
+      "type": "way",
+      "id": 750644526,
+      "center": {
+        "lat": 43.2196244,
+        "lon": -77.9384825
+      },
+      "tags": {
+        "addr:city": "Brockport",
+        "addr:housenumber": "73",
+        "addr:postcode": "14420",
+        "addr:state": "NY",
+        "addr:street": "North Main Street",
+        "addr:unit": "1",
+        "brand": "Walgreens",
+        "brand:wikidata": "Q1591889",
+        "building": "yes",
+        "name": "Walgreens",
+        "nysgissam:nysaddresspointid": "MONR012591;MONR389408",
+        "shop": "chemist",
+        "website": "https://www.walgreens.com/locator/walgreens-73+n+main+st-brockport-ny-14420/id=18074"
+      }
+    },
+    {
+      "type": "way",
+      "id": 953616695,
+      "center": {
+        "lat": 43.1949607,
+        "lon": -77.9456014
+      },
+      "tags": {
+        "addr:city": "Brockport",
+        "addr:county": "Monroe, NY",
+        "addr:housenumber": "4899",
+        "addr:postcode": "14420-2460",
+        "addr:state": "NY",
+        "addr:street": "Lake Road",
+        "brand": "Aldi",
+        "brand:wikidata": "Q41171672",
+        "building": "retail",
+        "delivery": "yes",
+        "drive_through": "yes",
+        "name": "Aldi",
+        "nysgissam:nysaddresspointid": "MONR016236",
+        "opening_hours": "Mo, We, Fr-Su 09:00-20:00; Tu, Th 08:30-20:00",
+        "payment:american_express": "yes",
+        "payment:apple_pay": "yes",
+        "payment:cheque": "no",
+        "payment:coins": "yes",
+        "payment:debit_cards": "yes",
+        "payment:discover_card": "yes",
+        "payment:ebt": "yes",
+        "payment:google_pay": "yes",
+        "payment:mastercard": "yes",
+        "payment:notes": "yes",
+        "payment:snap": "yes",
+        "payment:visa": "yes",
+        "payment:wic": "no",
+        "phone": "+1 833-746-5088",
+        "shop": "supermarket",
+        "website": "https://stores.aldi.us/ny/brockport/4899-lake-road"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1006390119,
+      "center": {
+        "lat": 43.2205231,
+        "lon": -77.9374208
+      },
+      "tags": {
+        "addr:city": "Brockport",
+        "addr:housenumber": "2",
+        "addr:postcode": "14420",
+        "addr:state": "NY",
+        "addr:street": "West Avenue",
+        "amenity": "bank",
+        "branch": "Brockport",
+        "brand": "Five Star Bank",
+        "brand:wikidata": "Q5456132",
+        "building": "yes",
+        "drive_through": "yes",
+        "name": "Five Star Bank",
+        "nysgissam:nysaddresspointid": "MONR282161",
+        "phone": "+1 585-637-7761",
+        "website": "https://www.five-starbank.com/"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1006814810,
+      "center": {
+        "lat": 43.216269,
+        "lon": -77.9386674
+      },
+      "tags": {
+        "addr:city": "Brockport",
+        "addr:housenumber": "14",
+        "addr:postcode": "14420",
+        "addr:state": "NY",
+        "addr:street": "Main Street",
+        "amenity": "post_office",
+        "building": "yes",
+        "check_date": "2026-05-25",
+        "name": "Brockport Post Office",
+        "nysgissam:nysaddresspointid": "MONR015372",
+        "operator": "United States Postal Service",
+        "operator:short": "USPS",
+        "operator:type": "public",
+        "operator:website": "https://www.usps.com",
+        "operator:wikidata": "Q668687",
+        "operator:wikipedia": "en:United States Postal Service",
+        "short_name": "USPS",
+        "website": "https://tools.usps.com/locations/details/1355953"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1060149465,
+      "center": {
+        "lat": 43.2134468,
+        "lon": -77.9495764
+      },
+      "tags": {
+        "addr:city": "Brockport",
+        "addr:housenumber": "230",
+        "addr:postcode": "14420",
+        "addr:state": "NY",
+        "addr:street": "Holley Street",
+        "building": "university",
+        "name": "Burlingame House",
+        "nysgissam:nysaddresspointid": "MONR279991"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1088014350,
+      "center": {
+        "lat": 43.2044186,
+        "lon": -77.9422352
+      },
+      "tags": {
+        "addr:city": "Brockport",
+        "addr:housenumber": "4599",
+        "addr:postcode": "14420",
+        "addr:state": "NY",
+        "addr:street": "Lake Road",
+        "amenity": "ice_cream",
+        "brand": "Abbott's Frozen Custard",
+        "brand:wikidata": "Q4664334",
+        "building": "retail",
+        "name": "Abbott's Frozen Custard",
+        "nysgissam:nysaddresspointid": "MONR270477",
+        "short_name": "Abbott's"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1128072408,
+      "center": {
+        "lat": 43.2005472,
+        "lon": -77.9436254
+      },
+      "tags": {
+        "addr:city": "Brockport",
+        "addr:housenumber": "4707",
+        "addr:postcode": "14420",
+        "addr:state": "NY",
+        "addr:street": "Lake Road",
+        "amenity": "bank",
+        "branch": "Brockport",
+        "brand": "KeyBank",
+        "brand:wikidata": "Q1740314",
+        "building": "yes",
+        "drive_through": "yes",
+        "name": "KeyBank",
+        "nysgissam:nysaddresspointid": "MONR015157",
+        "phone": "+1 585-637-5247",
+        "website": "https://www.key.com/locations/ny/brockport/BRCH32900983/4707-lake-rd"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1133349449,
+      "center": {
+        "lat": 43.1987662,
+        "lon": -77.9418618
+      },
+      "tags": {
+        "addr:city": "Brockport",
+        "addr:housenumber": "6500",
+        "addr:postcode": "14420",
+        "addr:state": "NY",
+        "addr:street": "Brockport Spencerport Road",
+        "amenity": "fast_food",
+        "brand": "McDonald's",
+        "brand:wikidata": "Q38076",
+        "building": "yes",
+        "cuisine": "burger",
+        "name": "McDonald's",
+        "nysgissam:nysaddresspointid": "MONR013931",
+        "nysgissam:review": "no matching street nearby",
+        "takeaway": "yes",
+        "website": "https://www.mcdonalds.com/us/en-us/location/ny/brockport/6500-brockport-spencer-port-rd/1708.html"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1133349450,
+      "center": {
+        "lat": 43.1988481,
+        "lon": -77.9425553
+      },
+      "tags": {
+        "addr:city": "Brockport",
+        "addr:housenumber": "6510",
+        "addr:postcode": "14420",
+        "addr:state": "NY",
+        "addr:street": "Brockport-Spencerport Road",
+        "brand": "CVS Pharmacy",
+        "brand:website": "https://www.cvs.com/",
+        "brand:wikidata": "Q2078880",
+        "building": "yes",
+        "name": "CVS Pharmacy",
+        "nysgissam:nysaddresspointid": "MONR120660",
+        "shop": "chemist",
+        "short_name": "CVS",
+        "website": "https://www.cvs.com/store-locator/brockport-ny-pharmacies/6510-brockport-spencerport-rd-brockport-ny-14420/storeid=5123"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1133349462,
+      "center": {
+        "lat": 43.2012368,
+        "lon": -77.9433313
+      },
+      "tags": {
+        "addr:city": "Brockport",
+        "addr:housenumber": "4675",
+        "addr:postcode": "14420",
+        "addr:state": "NY",
+        "addr:street": "Lake Road South",
+        "alt_name": "Dunkin' Donuts",
+        "amenity": "fast_food",
+        "brand": "Dunkin'",
+        "brand:wikidata": "Q847743",
+        "building": "yes",
+        "contact:website": "https://locations.dunkindonuts.com/en/ny/brockport/4675-lake-rd-s/352210",
+        "cuisine": "donut;coffee_shop",
+        "drive_through": "yes",
+        "name": "Dunkin'",
+        "opening_hours": "04:30-21:00",
+        "phone": "+1 585-637-2988",
+        "ref": "352210",
+        "takeaway": "yes",
+        "website": "https://locations.dunkindonuts.com/en/ny/brockport/4675-lake-rd-s/352210"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1193781045,
+      "center": {
+        "lat": 43.2101646,
+        "lon": -77.9532361
+      },
+      "tags": {
+        "addr:city": "Brockport",
+        "addr:door": "B111;B112",
+        "addr:floor": "Floor 1",
+        "addr:housenumber": "142",
+        "addr:postcode": "14420",
+        "addr:state": "NY",
+        "addr:street": "Townhome Terrace",
+        "building": "dormitory",
+        "name": "Eagle Hall",
+        "nysgissam:nysaddresspointid": "MONR412876;MONR413167;MONR410612",
+        "nysgissam:review": "no matching street nearby",
+        "source": "microsoft/BuildingFootprints"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1200906556,
+      "center": {
+        "lat": 43.2085955,
+        "lon": -77.9510129
+      },
+      "tags": {
+        "addr:city": "Brockport",
+        "addr:housenumber": "321",
+        "addr:postcode": "14420",
+        "addr:state": "NY",
+        "addr:street": "New Campus Drive",
+        "building": "university",
+        "ele": "166",
+        "gnis:feature_id": "2434704",
+        "leisure": "sports_centre",
+        "name": "Tuttle North Athletic Complex",
+        "nysgissam:nysaddresspointid": "MONR015870",
+        "source": "USGS Geonames;esri/USA_NAD_Addresses"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1257920489,
+      "center": {
+        "lat": 43.1978089,
+        "lon": -77.9459808
+      },
+      "tags": {
+        "addr:city": "Brockport",
+        "addr:housenumber": "6573",
+        "addr:postcode": "14420",
+        "addr:state": "NY",
+        "addr:street": "Fourth Section Road",
+        "amenity": "cafe",
+        "brand": "Tim Hortons",
+        "brand:wikidata": "Q175106",
+        "building": "yes",
+        "cuisine": "coffee_shop",
+        "delivery": "yes",
+        "drive_through": "yes",
+        "indoor_seating": "yes",
+        "internet_access": "wlan",
+        "name": "Tim Hortons",
+        "opening_hours": "Mo-Su 05:00-20:00",
+        "phone": "+1 585-637-3150",
+        "takeaway": "yes"
+      }
+    },
+    {
+      "type": "relation",
+      "id": 6655559,
+      "center": {
+        "lat": 43.2099001,
+        "lon": -77.9693065
+      },
+      "tags": {
+        "building": "dormitory",
+        "name": "College Suites",
+        "type": "multipolygon"
+      }
+    },
+    {
+      "type": "relation",
+      "id": 15096743,
+      "center": {
+        "lat": 43.2005242,
+        "lon": -77.9475517
+      },
+      "tags": {
+        "addr:city": "Brockport",
+        "addr:housenumber": "6660",
+        "addr:postcode": "14420",
+        "addr:state": "NY",
+        "addr:street": "Fourth Section Road",
+        "brand": "Wegmans",
+        "brand:wikidata": "Q11288478",
+        "building": "yes",
+        "layer": "1",
+        "name": "Wegmans",
+        "nysgissam:nysaddresspointid": "MONR280669",
+        "operator": "Wegmans Food Markets",
+        "ref": "65",
+        "shop": "supermarket",
+        "type": "multipolygon"
+      }
+    },
+    {
+      "type": "relation",
+      "id": 15096748,
+      "center": {
+        "lat": 43.1990893,
+        "lon": -77.9441136
+      },
+      "tags": {
+        "addr:city": "Brockport",
+        "addr:housenumber": "4765",
+        "addr:postcode": "14420",
+        "addr:state": "NY",
+        "addr:street": "Lake Road",
+        "amenity": "bank",
+        "branch": "Brockport",
+        "brand": "Canandaigua National Bank & Trust",
+        "brand:wikidata": "Q113587210",
+        "building": "yes",
+        "drive_through": "yes",
+        "name": "Canandaigua National Bank & Trust",
+        "type": "multipolygon",
+        "website": "https://www.cnbank.com/Your_Bank/Locations/Branch_Pages/Brockport/"
+      }
+    },
+    {
+      "type": "relation",
+      "id": 15096750,
+      "center": {
+        "lat": 43.1987993,
+        "lon": -77.9451445
+      },
+      "tags": {
+        "amenity": "bank",
+        "brand": "M&T Bank",
+        "brand:wikidata": "Q3272257",
+        "building": "yes",
+        "name": "M&T Bank",
+        "type": "multipolygon",
+        "website": "https://locations.mtb.com/ny/brockport/bank-branches-and-atms-brockport-ny-3504.html"
+      }
+    },
+    {
+      "type": "relation",
+      "id": 15096779,
+      "center": {
+        "lat": 43.1995684,
+        "lon": -77.943804
+      },
+      "tags": {
+        "addr:city": "Brockport",
+        "addr:housenumber": "4721",
+        "addr:postcode": "14420",
+        "addr:state": "NY",
+        "addr:street": "Lake Road",
+        "amenity": "fast_food",
+        "brand": "Taco Bell",
+        "brand:wikidata": "Q752941",
+        "building": "yes",
+        "cuisine": "tex-mex",
+        "drive_through": "yes",
+        "name": "Taco Bell",
+        "outdoor_seating": "yes",
+        "takeaway": "yes",
+        "type": "multipolygon",
+        "website": "https://locations.tacobell.com/ny/brockport/4721-lake-rd.html"
+      }
+    },
+    {
+      "type": "relation",
+      "id": 15099609,
+      "center": {
+        "lat": 43.1988967,
+        "lon": -77.9493513
+      },
+      "tags": {
+        "addr:city": "Brockport",
+        "addr:housenumber": "6670",
+        "addr:postcode": "14420",
+        "addr:state": "NY",
+        "addr:street": "Fourth Section Road",
+        "amenity": "bank",
+        "branch": "Brockport",
+        "brand": "ESL Federal Credit Union",
+        "brand:wikidata": "Q5324174",
+        "building": "yes",
+        "drive_through": "yes",
+        "name": "ESL Federal Credit Union",
+        "nysgissam:nysaddresspointid": "MONR013106",
+        "type": "multipolygon",
+        "website": "https://www.esl.org/"
+      }
+    },
+    {
+      "type": "relation",
+      "id": 15099610,
+      "center": {
+        "lat": 43.1995105,
+        "lon": -77.9495918
+      },
+      "tags": {
+        "addr:city": "Brockport",
+        "addr:housenumber": "6668",
+        "addr:postcode": "14420",
+        "addr:state": "NY",
+        "addr:street": "Fourth Section Road",
+        "amenity": "clinic",
+        "building": "yes",
+        "healthcare": "clinic",
+        "name": "Brockport Medical Campus",
+        "nysgissam:nysaddresspointid": "MONR296939",
+        "operator": "Rochester Regional Health",
+        "operator:type": "private_non_profit",
+        "operator:wikidata": "Q7353978",
+        "type": "multipolygon"
+      }
+    }
+  ],
+  "_collected_at": "2026-11-17T18:08:46.064320+00:00",
+  "_query": "[out:json][timeout:90];(nwr(around:2000,43.2097,-77.9519)[\"amenity\"~\"^(restaurant|cafe|fast_food|food_court|ice_cream|library|bank|atm|post_office|pharmacy|clinic)$\"];nwr(around:2000,43.2097,-77.9519)[\"shop\"~\"^(chemist|supermarket|convenience)$\"][\"name\"];nwr(around:2000,43.2097,-77.9519)[\"leisure\"~\"^(sports_centre|fitness_centre|stadium)$\"][\"name\"];nwr(around:2000,43.2097,-77.9519)[\"building\"~\"^(university|dormitory)$\"][\"name\"];);out center tags;",
+  "_endpoint": "https://overpass-api.de/api/interpreter"
+}

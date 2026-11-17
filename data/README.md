@@ -6,21 +6,28 @@
 | --- | --- |
 | Source | OpenStreetMap via the Overpass API (`overpass-api.de`) |
 | License | ODbL — © OpenStreetMap contributors |
-| Collected | 2026-11-11 |
+| Collected | 2026-11-17 (first import 2026-11-11) |
 | Area | 2 km radius around the SUNY Brockport campus (43.2097, -77.9519 — approximate search origin) |
-| Query | `amenity` ∈ restaurant, cafe, fast_food, food_court, ice_cream, library (see `_query` in the raw file) |
-| Records | 17 (16 food, 1 library); 1 element skipped (no name) |
-| Human-verified | **0** — every record has `verified_at = null` and is shown as "Unverified" in the UI |
+| Query | food (`amenity` restaurant, cafe, fast_food, food_court, ice_cream), `amenity=library`, services (`amenity` bank, atm, post_office, pharmacy, clinic; `shop` chemist, supermarket, convenience), recreation (`leisure` sports_centre, fitness_centre, stadium), named `building=university` / `building=dormitory` — see `_query` in the raw file |
+| Records | 69: 16 food, 1 library, 14 service, 3 recreation, 20 campus_building, 15 residence; 1 element skipped (no name) |
+| Human-verified | **71 of 73** (2026-11-17) — checked by hand against the campus map, basc1.org, official store pages and business listings (see `manual/`). Not verified: Burlingame House, College Suites |
 
-Below the README target of 30 verified destinations. To close the gap: verify existing
-records, and add missing places (correct them in OSM upstream, or add a manually
-collected source file with its own provenance).
+`residence` and `campus_building` records are mapped for search and routing, but they are never
+recommended for a `general` request (`NOT_DESTINATIONS` in `recommendation/filters.py`).
 
-### Known data issues to check
+The README target of 30 verified destinations is met. Manual data lives in
+[`manual/campus_verification_filled.csv`](manual/README.md) and is merged onto the OSM records by
+`scripts.apply_manual`. Two duplicate OSM points were dropped (second Pizza Hut node, Briggs Hall node).
 
-- Two separate `Pizza Hut` nodes (`osm:node/11957733307`, `osm:node/12571674334`) — two stores, or a duplicate in OSM?
-- Only 3 of 17 records have opening hours; none have price data. These are stored as unknown, not guessed.
-- Campus dining (`Brockway Hall`, `Harrison Dining Hall`) is mapped as `food_court` with no hours or cuisine.
+"Verified" means a person checked the record against the cited source on `date_checked`. It
+doesn't mean every field is known: missing hours or prices stay unknown. Several hours come from
+third-party listings and are flagged in each record's `notes`.
+
+### Known data issues
+
+- Some opening hours are only partly known. Unconfirmed days are written as `unknown` (e.g. `Fr-Su unknown`), so they aren't read as closed.
+- Hours with seasonal or holiday exceptions (Thanksgiving week, semester breaks) are kept in `notes`, not in `hours`. The parser does not support dates.
+- Food places inside campus buildings (Jitterbugs, The Square, Subway, Raj Madan Cafe, The Nest, TRAX) were added as separate manual records (`source_ref` `manual:*`). They use the coordinates of their building, so their pins sit on top of the building pin.
 
 ## Layout
 
@@ -28,6 +35,8 @@ collected source file with its own provenance).
 | --- | --- |
 | `raw/overpass_brockport_<date>.json` | Untouched Overpass export, plus `_collected_at`, `_query`, `_endpoint` |
 | `processed/locations.json` | Records ready to import (output of `scripts.fetch_osm`) |
+| `manual/campus_verification_filled.csv` | Hand-collected hours, prices, accessibility, study spaces, services |
+| `processed/locations_verified.json` | OSM records merged with the manual CSV (output of `scripts.apply_manual`); imported by default |
 | `graph/` | Campus pedestrian graph (Phase 5) |
 
 ## Record provenance
@@ -47,7 +56,8 @@ hours are kept verbatim as `{"format": "osm", "raw": "..."}`.
 ```bash
 docker compose exec backend python -m scripts.fetch_osm                 # fetch + process (retries with backoff)
 docker compose exec backend python -m scripts.fetch_osm --from-raw /data/raw/overpass_brockport_2026-11-11.json
-docker compose exec backend python -m scripts.import_locations          # upsert into the database
+docker compose exec backend python -m scripts.apply_manual              # merge manual CSV → locations_verified.json
+docker compose exec backend python -m scripts.import_locations --prune  # upsert into the database; delete dropped records
 ```
 
 The public Overpass server is often at capacity (HTTP 502/504). The script retries with

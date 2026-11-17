@@ -134,6 +134,36 @@ Findings and fixes:
 - **For gibberish, the model returned `reset` plus a clarification question.** The question is handled first, so the context is *not* cleared. That's the intended behaviour.
 - **For "pizza", the dining halls still rank above the pizza places** (known Phase 3 issue: unknown cuisine scores 0.5 and they're much closer). Leave until the Phase 6 evaluation.
 
+## UI theme (branch `ui-school-theme`, 2026-11-17)
+
+- School green `#00533E` (`brand-700`) plus a gold accent are defined as Tailwind `@theme` tokens in `frontend/src/index.css`.
+- Header is green with a gold underline. The sidebar tabs use green as the active state.
+- Chat has bubble messages, an assistant avatar, a typing indicator, example chips and a rounded input with an icon send button.
+- Recommendation cards have a rank badge (gold for #1) and a score bar.
+- No behaviour changes, and all frontend tests still pass. The map marker colours were left alone.
+
+## Dataset expansion (branch `ui-school-theme`, 2026-11-17)
+
+- The OSM import now also pulls:
+  - services: banks, ATMs, the post office, pharmacies, clinics, grocery stores
+  - recreation
+  - named campus buildings
+  - residence halls
+- Dataset went from 17 to 69 records. Category rules are in `services/locations/osm.py` (`classify`).
+- The `general` intent no longer recommends `residence` or `campus_building` records (`NOT_DESTINATIONS`).
+- `find_service` now returns results, and its warning says what services cover.
+- Map pins are coloured by category.
+- `data/manual/campus_verification.csv` (one row per record) is a checklist for collecting hours, prices, accessibility and study spaces by hand. Instructions are in `data/manual/README.md`. Filled in by hand the same day.
+- `scripts.apply_manual` (`services/locations/manual.py`) merges the CSV onto the OSM records and validates hours, prices and dates.
+  - A record is verified only with `still_exists = yes`, a source and a date.
+  - Result: 73 records, 71 verified, 2 duplicates dropped, 6 campus food spots added from the building notes.
+- `scripts.import_locations --prune` removes dropped records from the DB.
+- Hours parser now supports `<days> unknown`, so partly known hours aren't read as closed.
+- Study spaces are now libraries plus anything marked `study_space = yes` (Seymour Union, Fannie Barrier Williams).
+- `typical_meal_usd` now decides budget fit when present.
+- Nearby list details show what's inside, accessibility and study notes, and the checked source.
+- Tests: backend 107, frontend 23, all passing.
+
 ## Next
 
 Phase 5: routing and map integration.

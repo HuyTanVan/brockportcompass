@@ -30,7 +30,7 @@ function DestinationItem({
   return (
     <li>
       <article
-        className={`rounded-md border p-3 text-sm transition ${selected ? "border-blue-500 bg-blue-50" : "border-slate-200 bg-white hover:border-slate-300"}`}
+        className={`rounded-xl border p-3 text-sm shadow-sm transition ${selected ? "border-brand-600 bg-brand-50 ring-2 ring-brand-200" : "border-slate-200 bg-white hover:border-brand-300"}`}
       >
         <button type="button" onClick={onSelect} className="block w-full text-left" aria-pressed={selected}>
           <div className="flex items-start justify-between gap-2">
@@ -59,10 +59,43 @@ function DestinationItem({
                 <dd>{d.attributes.wheelchair}</dd>
               </>
             )}
-            <dt className="text-slate-500">Source</dt>
+            {Array.isArray(d.attributes.services_offered) && d.attributes.services_offered.length > 0 && (
+              <>
+                <dt className="text-slate-500">Inside</dt>
+                <dd>{(d.attributes.services_offered as string[]).join(" · ")}</dd>
+              </>
+            )}
+            {typeof d.attributes.study_notes === "string" && (
+              <>
+                <dt className="text-slate-500">Study</dt>
+                <dd>{d.attributes.study_notes}</dd>
+              </>
+            )}
+            {typeof d.attributes.accessibility_notes === "string" && (
+              <>
+                <dt className="text-slate-500">Access</dt>
+                <dd>{d.attributes.accessibility_notes}</dd>
+              </>
+            )}
+            {typeof d.attributes.notes === "string" && (
+              <>
+                <dt className="text-slate-500">Notes</dt>
+                <dd>{d.attributes.notes}</dd>
+              </>
+            )}
+            {typeof d.attributes.checked_source === "string" && (
+              <>
+                <dt className="text-slate-500">Checked</dt>
+                <dd>
+                  {d.attributes.checked_source}
+                  {d.verified_at && ` (${new Date(d.verified_at).toLocaleDateString()})`}
+                </dd>
+              </>
+            )}
+            <dt className="text-slate-500">Map data</dt>
             <dd>
               {d.source_url ? (
-                <a href={d.source_url} target="_blank" rel="noreferrer" className="text-blue-700 underline">
+                <a href={d.source_url} target="_blank" rel="noreferrer" className="text-brand-700 underline">
                   {d.source_name}
                 </a>
               ) : (
@@ -92,7 +125,7 @@ export default function DestinationList({ state, selectedId, onSelect }: Destina
   return (
     <section aria-labelledby="destinations-heading" className="space-y-3">
       <div className="flex items-baseline justify-between">
-        <h2 id="destinations-heading" className="text-base font-semibold">
+        <h2 id="destinations-heading" className="text-base font-semibold text-brand-900">
           {heading}
         </h2>
         {state.items.length > 0 && <span className="text-xs text-slate-500">{state.items.length}</span>}

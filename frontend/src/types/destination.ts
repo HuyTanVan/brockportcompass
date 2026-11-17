@@ -1,4 +1,4 @@
-export type DestinationCategory = "food" | "library";
+export type DestinationCategory = "food" | "library" | "service" | "recreation" | "campus_building" | "residence";
 
 export interface Destination {
   id: string;
