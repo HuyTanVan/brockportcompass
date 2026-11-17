@@ -13,7 +13,7 @@ interface LocationPanelProps {
 }
 
 const button =
-  "rounded-md px-3 py-2 text-sm font-medium transition disabled:cursor-not-allowed disabled:opacity-50";
+  "rounded-lg px-3 py-2 text-sm font-medium transition disabled:cursor-not-allowed disabled:opacity-50";
 
 function formatCoord(value: number): string {
   return value.toFixed(5);
@@ -33,7 +33,7 @@ export default function LocationPanel({
 
   return (
     <section aria-labelledby="location-heading" className="space-y-3">
-      <h2 id="location-heading" className="text-base font-semibold">
+      <h2 id="location-heading" className="text-base font-semibold text-brand-900">
         Your location
       </h2>
 
@@ -74,7 +74,7 @@ export default function LocationPanel({
             Stop sharing location
           </button>
         ) : (
-          <button type="button" onClick={onUseGps} className={`${button} bg-blue-600 text-white hover:bg-blue-700`}>
+          <button type="button" onClick={onUseGps} className={`${button} bg-brand-700 text-white hover:bg-brand-800`}>
             {gpsStatus === "error" ? "Try again" : "Use my location"}
           </button>
         )}

@@ -1,1 +1,36 @@
 @import "tailwindcss";
+
+/* School palette. brand-700 is the official Brockport green (#00533E). */
+@theme {
+  --color-brand-50: #eef7f3;
+  --color-brand-100: #d6ece3;
+  --color-brand-200: #acd8c6;
+  --color-brand-300: #77bba0;
+  --color-brand-400: #3f9a7a;
+  --color-brand-500: #167c5e;
+  --color-brand-600: #00664c;
+  --color-brand-700: #00533e;
+  --color-brand-800: #00402f;
+  --color-brand-900: #002e22;
+  --color-gold-300: #fcd770;
+  --color-gold-400: #f6c343;
+}
+
+@keyframes typing-dot {
+  0%, 80%, 100% { opacity: 0.25; transform: translateY(0); }
+  40% { opacity: 1; transform: translateY(-3px); }
+}
+
+.typing-dot {
+  animation: typing-dot 1.2s infinite ease-in-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .typing-dot { animation: none; opacity: 0.6; }
+}
+
+/* Thin, unobtrusive scrollbars for the sidebar. */
+.scroll-thin {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-brand-200) transparent;
+}

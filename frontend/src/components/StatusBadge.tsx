@@ -33,7 +33,7 @@ export default function StatusBadge() {
   }
 
   return (
-    <span className="inline-flex items-center gap-1.5 text-xs text-slate-600" role="status">
+    <span className="inline-flex items-center gap-1.5 rounded-full bg-white/10 px-2.5 py-1 text-xs text-white/90 ring-1 ring-white/20" role="status">
       <span className={`h-2 w-2 rounded-full ${dot}`} aria-hidden="true" />
       {label}
     </span>

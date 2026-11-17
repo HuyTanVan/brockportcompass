@@ -49,17 +49,26 @@ export default function App() {
   );
 
   return (
-    <div className="flex h-dvh flex-col bg-slate-50 text-slate-900">
-      <header className="flex items-center justify-between border-b border-slate-200 bg-white px-4 py-3">
-        <div>
-          <h1 className="text-lg font-bold leading-tight">BrockportAI</h1>
-          <p className="text-xs text-slate-500">Your Campus. Your AI. Your Way.</p>
+    <div className="flex h-dvh flex-col bg-slate-100 text-slate-900">
+      <header className="relative flex items-center justify-between bg-brand-700 px-4 py-3 text-white shadow-md">
+        <div className="flex items-center gap-3">
+          <span
+            aria-hidden="true"
+            className="flex h-9 w-9 items-center justify-center rounded-xl bg-white/10 text-lg font-extrabold text-gold-300 ring-1 ring-white/25"
+          >
+            B
+          </span>
+          <div>
+            <h1 className="text-lg font-bold leading-tight tracking-tight">BrockportAI</h1>
+            <p className="text-xs text-brand-100">Your Campus. Your AI. Your Way.</p>
+          </div>
         </div>
         <StatusBadge />
+        <span aria-hidden="true" className="absolute inset-x-0 bottom-0 h-0.5 bg-gold-400" />
       </header>
 
       <div className="flex min-h-0 flex-1 flex-col md:flex-row">
-        <aside className="order-2 max-h-[45dvh] overflow-y-auto border-t border-slate-200 bg-white p-4 md:order-1 md:max-h-none md:w-96 md:border-r md:border-t-0">
+        <aside className="scroll-thin order-2 max-h-[45dvh] overflow-y-auto border-t border-slate-200 bg-white p-4 shadow-[4px_0_12px_-6px_rgba(0,0,0,0.12)] md:order-1 md:max-h-none md:w-[26rem] md:border-r md:border-t-0">
           <LocationPanel
             gpsStatus={gps.status}
             gpsError={gps.error}
@@ -70,8 +79,8 @@ export default function App() {
             onTogglePick={() => setPickingLocation((p) => !p)}
             onClearManual={() => setManualPosition(null)}
           />
-          <hr className="my-4 border-slate-200" />
-          <div role="tablist" aria-label="Sidebar" className="mb-3 flex gap-1 rounded-md bg-slate-100 p-1 text-sm">
+          <hr className="my-5 border-slate-200" />
+          <div role="tablist" aria-label="Sidebar" className="mb-4 flex gap-1 rounded-xl bg-brand-50 p-1 text-sm ring-1 ring-brand-100">
             {(["chat", "nearby"] as const).map((t) => (
               <button
                 key={t}
@@ -84,7 +93,7 @@ export default function App() {
                   setTab(t);
                   setSelectedId(null);
                 }}
-                className={`flex-1 rounded px-2 py-1 ${tab === t ? "bg-white font-medium shadow-sm" : "text-slate-600"}`}
+                className={`flex-1 rounded-lg px-2 py-1.5 font-medium transition ${tab === t ? "bg-brand-700 text-white shadow-sm" : "text-brand-800 hover:bg-brand-100"}`}
               >
                 {t === "chat" ? "Chat" : "Nearby"}
               </button>
