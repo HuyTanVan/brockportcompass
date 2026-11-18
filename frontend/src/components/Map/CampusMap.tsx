@@ -2,13 +2,18 @@ import maplibregl from "maplibre-gl";
 import "maplibre-gl/dist/maplibre-gl.css";
 import { useEffect, useRef, useState } from "react";
 
+import { getLocation } from "../../services/api";
 import type { Destination } from "../../types/destination";
-
-/** What the map needs to draw a destination; full Destination records and chat recommendations both fit. */
-export type MapPoint = Pick<Destination, "id" | "name" | "category" | "latitude" | "longitude">;
 import type { Coordinates, UserPosition } from "../../types/location";
 import { circlePolygon } from "./geo";
 import { CAMPUS_CENTER, CAMPUS_ZOOM, MAP_STYLE_URL, USER_ZOOM } from "./mapConfig";
+import { buildPlacePopup, type PopupPlace } from "./placePopup";
+
+/**
+ * What the map needs to draw a destination; full Destination records and chat recommendations both fit.
+ * Points without `attributes` (chat results) get their details fetched when clicked.
+ */
+export type MapPoint = PopupPlace & Pick<Destination, "latitude" | "longitude">;
 
 const ACCURACY_SOURCE = "user-accuracy";
 const DEST_SOURCE = "destinations";
@@ -25,6 +30,8 @@ interface CampusMapProps {
   destinations: MapPoint[];
   selectedId: string | null;
   onSelectDestination: (id: string) => void;
+  /** Called when the popup is closed or the empty map is clicked. */
+  onClearSelection: () => void;
 }
 
 function destinationsGeoJson(destinations: MapPoint[], selectedId: string | null): GeoJSON.FeatureCollection {
@@ -64,11 +71,15 @@ export default function CampusMap({
   destinations,
   selectedId,
   onSelectDestination,
+  onClearSelection,
 }: CampusMapProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const popupRef = useRef<maplibregl.Popup | null>(null);
+  const detailsCacheRef = useRef(new Map<string, Destination>());
   const onSelectRef = useRef(onSelectDestination);
   onSelectRef.current = onSelectDestination;
+  const onClearRef = useRef(onClearSelection);
+  onClearRef.current = onClearSelection;
   const mapRef = useRef<maplibregl.Map | null>(null);
   const markerRef = useRef<{ marker: maplibregl.Marker; source: UserPosition["source"] } | null>(null);
   const hadPositionRef = useRef(false);
@@ -145,13 +156,19 @@ export default function CampusMap({
     map.on("click", (e) => {
       if (pickingRef.current) {
         onPickRef.current({ latitude: e.lngLat.lat, longitude: e.lngLat.lng });
+        return;
       }
+      // Clicking empty map closes the popup. (The popup's own closeOnClick is off: it would
+      // also fire when clicking another dot and undo that selection.)
+      const onDot = map.getLayer(DEST_LAYER) && map.queryRenderedFeatures(e.point, { layers: [DEST_LAYER] }).length > 0;
+      if (!onDot && popupRef.current) onClearRef.current();
     });
 
     mapRef.current = map;
     return () => {
-      popupRef.current?.remove();
+      const popup = popupRef.current;
       popupRef.current = null;
+      popup?.remove();
       markerRef.current?.marker.remove();
       markerRef.current = null;
       map.remove();
@@ -213,23 +230,47 @@ export default function CampusMap({
     );
   }, [destinations, selectedId]);
 
-  // Show the selected destination: fly to it and open a popup with its name.
+  // Show the selected destination: fly to it and open a popup with its details.
   useEffect(() => {
     const map = mapRef.current;
-    popupRef.current?.remove();
-    popupRef.current = null;
+    const previous = popupRef.current;
+    popupRef.current = null; // cleared first so its "close" event isn't treated as the user closing it
+    previous?.remove();
     const selected = destinations.find((d) => d.id === selectedId);
     if (!map || !selected) return;
 
+    // Nearby results are full records; chat results need a fetch (cached per id).
+    const cached = detailsCacheRef.current.get(selected.id);
+    const place: PopupPlace = cached ? { ...selected, ...cached } : selected;
+    const needsFetch = place.attributes === undefined;
+
     const lngLat: [number, number] = [selected.longitude, selected.latitude];
-    const content = document.createElement("div");
-    content.className = "text-sm font-medium";
-    content.textContent = selected.name; // textContent: never inject source data as HTML
-    popupRef.current = new maplibregl.Popup({ offset: 12, closeButton: false })
+    const popup = new maplibregl.Popup({ offset: 12, maxWidth: "300px", closeOnClick: false, focusAfterOpen: false })
       .setLngLat(lngLat)
-      .setDOMContent(content)
+      .setDOMContent(buildPlacePopup(place, needsFetch ? "loading" : "ready"))
       .addTo(map);
+    popup.on("close", () => {
+      if (popupRef.current === popup) {
+        popupRef.current = null;
+        onClearRef.current();
+      }
+    });
+    popupRef.current = popup;
     map.easeTo({ center: lngLat, zoom: Math.max(map.getZoom(), 16) });
+
+    if (!needsFetch) return;
+    const controller = new AbortController();
+    getLocation(selected.id, controller.signal)
+      .then((details) => {
+        detailsCacheRef.current.set(selected.id, details);
+        if (popupRef.current === popup) popup.setDOMContent(buildPlacePopup({ ...selected, ...details }));
+      })
+      .catch(() => {
+        if (!controller.signal.aborted && popupRef.current === popup) {
+          popup.setDOMContent(buildPlacePopup(selected, "error"));
+        }
+      });
+    return () => controller.abort();
     // Only when the selection changes, not on every destination refresh.
   }, [selectedId]);
 
