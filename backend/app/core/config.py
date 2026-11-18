@@ -14,6 +14,8 @@ class Settings(BaseSettings):
     openai_model: str = ""
     # Comma-separated list of allowed origins.
     cors_origins: str = "http://localhost:5173"
+    # Local time zone used to evaluate destination opening hours.
+    campus_timezone: str = "America/New_York"
 
     @property
     def cors_origin_list(self) -> list[str]:

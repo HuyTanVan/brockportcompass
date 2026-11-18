@@ -9,8 +9,8 @@ when looking back.
 | --- | --- | --- | --- |
 | 0 — Project setup | Done | `5a6b425` (2026-11-11) | [phase-0-setup.md](phase-0-setup.md) |
 | 1 — Map and location | Done | `3877316` (2026-11-11) | [phase-1-map-location.md](phase-1-map-location.md) |
-| 2 — Dataset and database | In progress (uncommitted) | — | [phase-2-dataset-db.md](phase-2-dataset-db.md) |
-| 3 — Recommendation baseline | Not started | — | — |
+| 2 — Dataset and database | Done (data checking pending) | `5738c73` (2026-11-13) | [phase-2-dataset-db.md](phase-2-dataset-db.md) |
+| 3 — Recommendation baseline | Code done (uncommitted) | — | [phase-3-recommendation.md](phase-3-recommendation.md) |
 | 4 — LLM + conversation | Not started | — | — |
 | 5 — Routing | Not started | — | — |
 | 6 — Evaluation | Not started | — | — |
