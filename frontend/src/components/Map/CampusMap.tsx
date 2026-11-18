@@ -6,7 +6,7 @@ import { getLocation } from "../../services/api";
 import type { Destination } from "../../types/destination";
 import type { Coordinates, UserPosition } from "../../types/location";
 import { circlePolygon } from "./geo";
-import { CAMPUS_CENTER, CAMPUS_ZOOM, MAP_STYLE_URL, USER_ZOOM } from "./mapConfig";
+import { CAMPUS_CENTER, CAMPUS_ZOOM, MAP_BOUNDS, MAP_STYLE_URL, MAX_ZOOM, MIN_ZOOM, USER_ZOOM } from "./mapConfig";
 import { buildPlacePopup, type PopupPlace } from "./placePopup";
 
 /**
@@ -98,6 +98,10 @@ export default function CampusMap({
       style: MAP_STYLE_URL,
       center: [CAMPUS_CENTER.longitude, CAMPUS_CENTER.latitude],
       zoom: CAMPUS_ZOOM,
+      // Keep the view on campus and nearby businesses: no panning past the box, no zooming out to the region.
+      maxBounds: MAP_BOUNDS,
+      minZoom: MIN_ZOOM,
+      maxZoom: MAX_ZOOM,
     });
     map.addControl(new maplibregl.NavigationControl({ showCompass: true }), "top-right");
     map.addControl(new maplibregl.ScaleControl({ unit: "imperial" }), "bottom-left");
