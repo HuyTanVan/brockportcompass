@@ -42,6 +42,8 @@ Common commands:
 
 ```bash
 docker compose exec backend pytest            # run backend tests
+docker compose exec frontend npm test         # run frontend tests
+docker compose up -d --build -V frontend      # after changing package.json (refreshes node_modules volume)
 docker compose exec backend alembic revision --autogenerate -m "msg"
 docker compose down                           # stop
 docker compose down -v                        # stop and delete database data
@@ -932,12 +934,12 @@ the README, start the app, and access the health endpoint.
 
 ### Phase 1 — Map and location
 
-- [ ] Add MapLibre map.
-- [ ] Display the SUNY Brockport area.
-- [ ] Implement a geolocation hook using `watchPosition`.
-- [ ] Display and update the current-location marker.
-- [ ] Add permission-denied and manual-location fallback states.
-- [ ] Stop geolocation watching when navigation ends.
+- [x] Add MapLibre map.
+- [x] Display the SUNY Brockport area.
+- [x] Implement a geolocation hook using `watchPosition`.
+- [x] Display and update the current-location marker.
+- [x] Add permission-denied and manual-location fallback states.
+- [x] Stop geolocation watching when navigation ends.
 
 **Acceptance criteria:** The map displays the user's location after
 permission is granted and handles denied permission without crashing.
