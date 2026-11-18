@@ -37,11 +37,15 @@ clash with a locally installed PostgreSQL. Override with
 
 Source folders are bind-mounted, so backend and frontend code changes
 reload automatically. The backend runs `alembic upgrade head` on start.
+The database starts empty: load the committed destination data once with
+`docker compose exec backend python -m scripts.import_locations`.
 
 Common commands:
 
 ```bash
-docker compose exec backend pytest            # run backend tests
+docker compose exec backend pytest            # run backend tests (unit + integration on a separate brockportai_test DB)
+docker compose exec backend python -m scripts.fetch_osm         # fetch OSM destinations (see data/README.md)
+docker compose exec backend python -m scripts.import_locations  # load data/processed/locations.json into the DB
 docker compose exec frontend npm test         # run frontend tests
 docker compose up -d --build -V frontend      # after changing package.json (refreshes node_modules volume)
 docker compose exec backend alembic revision --autogenerate -m "msg"
@@ -696,6 +700,8 @@ erDiagram
 | `attributes` | JSONB | Cuisine, amenities, accessibility, etc. |
 | `source_name` | VARCHAR | Data source |
 | `source_url` | TEXT | Optional provenance URL |
+| `source_ref` | VARCHAR, unique | Stable source ID (e.g. `osm:node/123`); makes imports idempotent. *Added in Phase 2.* |
+| `provenance` | JSONB | Collection date, source timestamp, verified/missing fields. *Added in Phase 2.* |
 | `verified_at` | TIMESTAMPTZ, nullable | Last verification |
 | `created_at` | TIMESTAMPTZ | Creation time |
 | `updated_at` | TIMESTAMPTZ | Last update |
@@ -946,12 +952,12 @@ permission is granted and handles denied permission without crashing.
 
 ### Phase 2 — Destination dataset and database
 
-- [ ] Collect and verify initial destinations.
-- [ ] Create SQLAlchemy models.
-- [ ] Create Alembic migrations.
-- [ ] Add PostGIS spatial index.
-- [ ] Import destination data.
-- [ ] Implement location list and nearby-search endpoints.
+- [ ] Collect and verify initial destinations. *(17 collected from OSM, 0 verified — see `data/README.md`)*
+- [x] Create SQLAlchemy models.
+- [x] Create Alembic migrations.
+- [x] Add PostGIS spatial index.
+- [x] Import destination data.
+- [x] Implement location list and nearby-search endpoints.
 - [ ] Display database locations as map markers.
 
 **Acceptance criteria:** Nearby search returns real stored destinations in

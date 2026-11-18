@@ -3,7 +3,7 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
-from app.api.routes import health
+from app.api.routes import health, locations
 from app.core.config import get_settings
 from app.core.logging import configure_logging
 
@@ -14,7 +14,7 @@ def create_app() -> FastAPI:
     configure_logging()
     settings = get_settings()
 
-    app = FastAPI(title="BrockportAI API", version="0.1.0")
+    app = FastAPI(title="BrockportAI API", version="1.0")
     app.add_middleware(
         CORSMiddleware,
         allow_origins=settings.cors_origin_list,
@@ -22,8 +22,12 @@ def create_app() -> FastAPI:
         allow_methods=["*"],
         allow_headers=["*"],
     )
+
+    # registrer routers
     app.include_router(health.router, prefix=API_PREFIX)
+    app.include_router(locations.router, prefix=API_PREFIX)
+    
     return app
 
-
+# this returns a FastAPI instance that can be used by uvicorn to run the application
 app = create_app()

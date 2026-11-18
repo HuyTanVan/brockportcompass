@@ -3,7 +3,9 @@ import { useCallback, useState } from "react";
 import LocationPanel from "./components/LocationPermission/LocationPanel";
 import CampusMap from "./components/Map/CampusMap";
 import RecenterButton from "./components/NavigationControls/RecenterButton";
+import DestinationList from "./components/RecommendationCard/DestinationList";
 import StatusBadge from "./components/StatusBadge";
+import { useDestinations } from "./hooks/useDestinations";
 import { useGeolocation } from "./hooks/useGeolocation";
 import type { Coordinates, UserPosition } from "./types/location";
 
@@ -15,6 +17,8 @@ export default function App() {
 
   // GPS wins while it's active; otherwise fall back to a manually picked spot.
   const position = gps.position ?? manualPosition;
+  const destinations = useDestinations(position);
+  const [selectedId, setSelectedId] = useState<string | null>(null);
 
   const useGps = useCallback(() => {
     setPickingLocation(false);
@@ -53,6 +57,12 @@ export default function App() {
             onTogglePick={() => setPickingLocation((p) => !p)}
             onClearManual={() => setManualPosition(null)}
           />
+          <hr className="my-4 border-slate-200" />
+          <DestinationList
+            state={destinations}
+            selectedId={selectedId}
+            onSelect={(id) => setSelectedId((current) => (current === id ? null : id))}
+          />
         </aside>
 
         <main className="relative order-1 min-h-0 flex-1 md:order-2">
@@ -61,6 +71,9 @@ export default function App() {
             pickingLocation={pickingLocation}
             onPickLocation={pickLocation}
             recenterToken={recenterToken}
+            destinations={destinations.items}
+            selectedId={selectedId}
+            onSelectDestination={setSelectedId}
           />
           <div className="absolute bottom-8 right-3">
             <RecenterButton hasPosition={position !== null} onRecenter={() => setRecenterToken((t) => t + 1)} />

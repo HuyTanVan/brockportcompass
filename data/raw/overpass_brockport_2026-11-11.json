@@ -1,0 +1,411 @@
+{
+  "version": 0.6,
+  "generator": "Overpass API 0.7.62.11 87bfad18",
+  "osm3s": {
+    "timestamp_osm_base": "2026-11-11T17:36:26Z",
+    "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
+  },
+  "elements": [
+    {
+      "type": "node",
+      "id": 8785765721,
+      "lat": 43.2015692,
+      "lon": -77.9432179,
+      "tags": {
+        "addr:city": "Brockport",
+        "addr:country": "US",
+        "addr:housenumber": "4665",
+        "addr:postcode": "14420",
+        "addr:state": "NY",
+        "addr:street": "Lake Road",
+        "alt_name": "Kentucky Fried Chicken",
+        "amenity": "fast_food",
+        "brand": "KFC",
+        "brand:wikidata": "Q524757",
+        "cuisine": "chicken",
+        "name": "KFC",
+        "nysgissam:nysaddresspointid": "MONR012771",
+        "takeaway": "yes",
+        "website": "https://locations.kfc.com/ny/brockport/4665-lake-road-south"
+      }
+    },
+    {
+      "type": "node",
+      "id": 8785886498,
+      "lat": 43.2028736,
+      "lon": -77.9417058,
+      "tags": {
+        "addr:city": "Brockport",
+        "addr:housenumber": "4640",
+        "addr:postcode": "14420",
+        "addr:state": "NY",
+        "addr:street": "Lake Road",
+        "amenity": "fast_food",
+        "brand": "Wendy's",
+        "brand:wikidata": "Q550258",
+        "cuisine": "burger",
+        "name": "Wendy's",
+        "nysgissam:nysaddresspointid": "MONR015832",
+        "takeaway": "yes"
+      }
+    },
+    {
+      "type": "node",
+      "id": 11932155722,
+      "lat": 43.2180682,
+      "lon": -77.9379581,
+      "tags": {
+        "addr:city": "Brockport",
+        "addr:housenumber": "39",
+        "addr:postcode": "14420",
+        "addr:state": "NY",
+        "addr:street": "North Main Street",
+        "amenity": "restaurant",
+        "branch": "Brockport Village",
+        "brand": "Salvatore's Old Fashioned Pizzeria",
+        "brand:wikidata": "Q132736322",
+        "cuisine": "pizza",
+        "name": "Salvatore's Old Fashioned Pizzeria",
+        "phone": "+1 585-637-5555",
+        "short_name": "Salvatore's",
+        "website": "https://www.salvatores.com/locations/brockport"
+      }
+    },
+    {
+      "type": "node",
+      "id": 11947468844,
+      "lat": 43.2136582,
+      "lon": -77.9388704,
+      "tags": {
+        "addr:city": "Brockport",
+        "addr:housenumber": "121",
+        "addr:postcode": "14420",
+        "addr:state": "NY",
+        "addr:street": "Main Street",
+        "amenity": "restaurant",
+        "branch": "Brockport",
+        "brand": "Mark's Pizzeria",
+        "brand:wikidata": "Q132736386",
+        "cuisine": "pizza",
+        "name": "Mark's Pizzeria",
+        "phone": "+1 585-637-7230",
+        "website": "https://www.markspizzeria.com/locations/brockport"
+      }
+    },
+    {
+      "type": "node",
+      "id": 11957733307,
+      "lat": 43.2192481,
+      "lon": -77.9365268,
+      "tags": {
+        "addr:city": "Brockport",
+        "addr:housenumber": "64",
+        "addr:postcode": "14420",
+        "addr:state": "NY",
+        "addr:street": "North Main Street",
+        "amenity": "restaurant",
+        "brand": "Pizza Hut",
+        "brand:wikidata": "Q191615",
+        "cuisine": "pizza",
+        "name": "Pizza Hut",
+        "phone": "+1 585-637-2154",
+        "website": "https://www.pizzahut.com/"
+      }
+    },
+    {
+      "type": "node",
+      "id": 11957733314,
+      "lat": 43.2029174,
+      "lon": -77.9435704,
+      "tags": {
+        "addr:city": "Brockport",
+        "addr:housenumber": "4647",
+        "addr:postcode": "14420",
+        "addr:state": "NY",
+        "addr:street": "Lake Road",
+        "amenity": "restaurant",
+        "bar": "yes",
+        "branch": "Brockport",
+        "brand": "Bill Gray's",
+        "brand:wikidata": "Q4909199",
+        "cuisine": "burger",
+        "name": "Bill Gray's",
+        "phone": "+1 585-431-0079",
+        "website": "https://www.billgrays.com/index.cfm?Page=Brockport"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12571674334,
+      "lat": 43.2189279,
+      "lon": -77.9377991,
+      "tags": {
+        "amenity": "restaurant",
+        "brand": "Pizza Hut",
+        "brand:wikidata": "Q191615",
+        "cuisine": "pizza",
+        "name": "Pizza Hut"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12661072102,
+      "lat": 43.215513,
+      "lon": -77.938754,
+      "tags": {
+        "addr:housenumber": "56",
+        "addr:postcode": "14420",
+        "addr:street": "Main Street",
+        "amenity": "cafe",
+        "cuisine": "coffee_shop",
+        "name": "Java Junction Cafe",
+        "opening_hours": "Mo-Su 07:00-16:00",
+        "phone": "+1-585-637-9330",
+        "website": "https://javajunction.cafe/",
+        "website:menu": "https://javajunction.cafe/menu/"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13899797091,
+      "lat": 43.1979675,
+      "lon": -77.9371355,
+      "tags": {
+        "amenity": "fast_food",
+        "brand": "Burger King",
+        "brand:wikidata": "Q177054",
+        "cuisine": "burger",
+        "name": "Burger King",
+        "takeaway": "yes"
+      }
+    },
+    {
+      "type": "way",
+      "id": 145043642,
+      "center": {
+        "lat": 43.2097797,
+        "lon": -77.9511973
+      },
+      "tags": {
+        "addr:city": "Brockport",
+        "addr:housenumber": "330",
+        "addr:postcode": "14420",
+        "addr:state": "NY",
+        "addr:street": "New Campus Drive",
+        "amenity": "library",
+        "building": "university",
+        "ele": "166",
+        "gnis:feature_id": "2434700",
+        "name": "Drake Memorial Library",
+        "nysgissam:nysaddresspointid": "MONR014686",
+        "operator": "State University of New York at Brockport",
+        "operator:type": "university",
+        "operator:wikidata": "Q7603617",
+        "source": "USGS Geonames"
+      }
+    },
+    {
+      "type": "way",
+      "id": 366639280,
+      "center": {
+        "lat": 43.1970297,
+        "lon": -77.943176
+      },
+      "tags": {
+        "addr:city": "Brockport",
+        "addr:housenumber": "4820",
+        "addr:postcode": "14420",
+        "addr:state": "NY",
+        "addr:street": "Lake Road",
+        "amenity": "restaurant",
+        "building": "yes",
+        "cuisine": "american",
+        "nysgissam:nysaddresspointid": "MONR206790"
+      }
+    },
+    {
+      "type": "way",
+      "id": 569122988,
+      "center": {
+        "lat": 43.2113806,
+        "lon": -77.9488443
+      },
+      "tags": {
+        "addr:city": "Brockport",
+        "addr:housenumber": "210",
+        "addr:postcode": "14420",
+        "addr:state": "NY",
+        "addr:street": "Residence Drive",
+        "amenity": "food_court",
+        "building": "yes",
+        "ele": "163",
+        "gnis:feature_id": "2434706",
+        "name": "Brockway Hall",
+        "nysgissam:nysaddresspointid": "MONR014069",
+        "operator": "BASC",
+        "outdoor_seating": "yes",
+        "smoking": "no",
+        "source": "USGS Geonames"
+      }
+    },
+    {
+      "type": "way",
+      "id": 569123003,
+      "center": {
+        "lat": 43.2119458,
+        "lon": -77.9547942
+      },
+      "tags": {
+        "addr:city": "Brockport",
+        "addr:housenumber": "500",
+        "addr:postcode": "14420",
+        "addr:state": "NY",
+        "addr:street": "Residence Drive",
+        "amenity": "food_court",
+        "building": "yes",
+        "building:levels": "2",
+        "ele": "162",
+        "gnis:feature_id": "2434707",
+        "name": "Harrison Dining Hall",
+        "nysgissam:nysaddresspointid": "MONR013049",
+        "operator": "BASC",
+        "outdoor_seating": "yes",
+        "smoking": "no",
+        "source": "esri/USA_NAD_Addresses;USGS Geonames"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1088014350,
+      "center": {
+        "lat": 43.2044186,
+        "lon": -77.9422352
+      },
+      "tags": {
+        "addr:city": "Brockport",
+        "addr:housenumber": "4599",
+        "addr:postcode": "14420",
+        "addr:state": "NY",
+        "addr:street": "Lake Road",
+        "amenity": "ice_cream",
+        "brand": "Abbott's Frozen Custard",
+        "brand:wikidata": "Q4664334",
+        "building": "retail",
+        "name": "Abbott's Frozen Custard",
+        "nysgissam:nysaddresspointid": "MONR270477",
+        "short_name": "Abbott's"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1133349449,
+      "center": {
+        "lat": 43.1987662,
+        "lon": -77.9418618
+      },
+      "tags": {
+        "addr:city": "Brockport",
+        "addr:housenumber": "6500",
+        "addr:postcode": "14420",
+        "addr:state": "NY",
+        "addr:street": "Brockport Spencerport Road",
+        "amenity": "fast_food",
+        "brand": "McDonald's",
+        "brand:wikidata": "Q38076",
+        "building": "yes",
+        "cuisine": "burger",
+        "name": "McDonald's",
+        "nysgissam:nysaddresspointid": "MONR013931",
+        "nysgissam:review": "no matching street nearby",
+        "takeaway": "yes",
+        "website": "https://www.mcdonalds.com/us/en-us/location/ny/brockport/6500-brockport-spencer-port-rd/1708.html"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1133349462,
+      "center": {
+        "lat": 43.2012368,
+        "lon": -77.9433313
+      },
+      "tags": {
+        "addr:city": "Brockport",
+        "addr:housenumber": "4675",
+        "addr:postcode": "14420",
+        "addr:state": "NY",
+        "addr:street": "Lake Road South",
+        "alt_name": "Dunkin' Donuts",
+        "amenity": "fast_food",
+        "brand": "Dunkin'",
+        "brand:wikidata": "Q847743",
+        "building": "yes",
+        "contact:website": "https://locations.dunkindonuts.com/en/ny/brockport/4675-lake-rd-s/352210",
+        "cuisine": "donut;coffee_shop",
+        "drive_through": "yes",
+        "name": "Dunkin'",
+        "opening_hours": "04:30-21:00",
+        "phone": "+1 585-637-2988",
+        "ref": "352210",
+        "takeaway": "yes",
+        "website": "https://locations.dunkindonuts.com/en/ny/brockport/4675-lake-rd-s/352210"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1257920489,
+      "center": {
+        "lat": 43.1978089,
+        "lon": -77.9459808
+      },
+      "tags": {
+        "addr:city": "Brockport",
+        "addr:housenumber": "6573",
+        "addr:postcode": "14420",
+        "addr:state": "NY",
+        "addr:street": "Fourth Section Road",
+        "amenity": "cafe",
+        "brand": "Tim Hortons",
+        "brand:wikidata": "Q175106",
+        "building": "yes",
+        "cuisine": "coffee_shop",
+        "delivery": "yes",
+        "drive_through": "yes",
+        "indoor_seating": "yes",
+        "internet_access": "wlan",
+        "name": "Tim Hortons",
+        "opening_hours": "Mo-Su 05:00-20:00",
+        "phone": "+1 585-637-3150",
+        "takeaway": "yes"
+      }
+    },
+    {
+      "type": "relation",
+      "id": 15096779,
+      "center": {
+        "lat": 43.1995684,
+        "lon": -77.943804
+      },
+      "tags": {
+        "addr:city": "Brockport",
+        "addr:housenumber": "4721",
+        "addr:postcode": "14420",
+        "addr:state": "NY",
+        "addr:street": "Lake Road",
+        "amenity": "fast_food",
+        "brand": "Taco Bell",
+        "brand:wikidata": "Q752941",
+        "building": "yes",
+        "cuisine": "tex-mex",
+        "drive_through": "yes",
+        "name": "Taco Bell",
+        "outdoor_seating": "yes",
+        "takeaway": "yes",
+        "type": "multipolygon",
+        "website": "https://locations.tacobell.com/ny/brockport/4721-lake-rd.html"
+      }
+    }
+  ],
+  "_collected_at": "2026-11-11T17:37:37.018218+00:00",
+  "_query": "[out:json][timeout:60];(nwr(around:2000,43.2097,-77.9519)[\"amenity\"~\"^(restaurant|cafe|fast_food|food_court|ice_cream|library)$\"];);out center tags;",
+  "_endpoint": "https://overpass-api.de/api/interpreter"
+}
