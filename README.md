@@ -59,13 +59,36 @@ Both are git-ignored. Restart the backend after changing them.
 
 ### Running without Docker (optional)
 
+The backend uses a virtual environment in `backend/.venv` (git-ignored).
+Docker runs Python 3.12; any 3.11+ works locally.
+
 ```bash
 docker compose up -d db                       # still need PostGIS
-cd backend && python -m venv .venv && .venv/Scripts/activate   # macOS/Linux: source .venv/bin/activate
-pip install -r requirements.txt && cp .env.example .env
+
+cd backend
+python -m venv .venv                          # once
+.venv\Scripts\Activate.ps1                    # Windows PowerShell (Git Bash: source .venv/Scripts/activate,
+                                              #   macOS/Linux: source .venv/bin/activate)
+pip install -r requirements.txt               # once, and after requirements.txt changes
+cp .env.example .env                          # once
 alembic upgrade head && uvicorn app.main:app --reload
+pytest                                        # tests
+
 cd ../frontend && npm install && npm run dev
 ```
+
+With [uv](https://docs.astral.sh/uv/) instead (same `.venv`, much faster installs):
+
+```bash
+cd backend
+uv venv --python 3.12                         # downloads 3.12 if needed, matches Docker
+uv pip install -r requirements.txt
+uv run uvicorn app.main:app --reload          # uv run uses .venv without activating
+uv run pytest
+```
+
+If PowerShell refuses to run `Activate.ps1`, run
+`Set-ExecutionPolicy -Scope CurrentUser RemoteSigned` once.
 
 ---
 
