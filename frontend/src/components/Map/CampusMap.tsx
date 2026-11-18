@@ -3,6 +3,9 @@ import "maplibre-gl/dist/maplibre-gl.css";
 import { useEffect, useRef, useState } from "react";
 
 import type { Destination } from "../../types/destination";
+
+/** What the map needs to draw a destination; full Destination records and chat recommendations both fit. */
+export type MapPoint = Pick<Destination, "id" | "name" | "category" | "latitude" | "longitude">;
 import type { Coordinates, UserPosition } from "../../types/location";
 import { circlePolygon } from "./geo";
 import { CAMPUS_CENTER, CAMPUS_ZOOM, MAP_STYLE_URL, USER_ZOOM } from "./mapConfig";
@@ -19,12 +22,12 @@ interface CampusMapProps {
   onPickLocation: (coords: Coordinates) => void;
   /** Increment to recenter the map on the user's position (or campus if none). */
   recenterToken: number;
-  destinations: Destination[];
+  destinations: MapPoint[];
   selectedId: string | null;
   onSelectDestination: (id: string) => void;
 }
 
-function destinationsGeoJson(destinations: Destination[], selectedId: string | null): GeoJSON.FeatureCollection {
+function destinationsGeoJson(destinations: MapPoint[], selectedId: string | null): GeoJSON.FeatureCollection {
   return {
     type: "FeatureCollection",
     features: destinations.map((d) => ({
