@@ -20,10 +20,14 @@ from app.services.recommendation import opening_hours
 
 INTENT_CATEGORY: dict[str, str | None] = {
     "find_food": "food",
-    "find_study_space": "library",  # only libraries exist in the dataset so far
-    "find_service": "service",  # no service records yet
-    "general": None,  # any category
+    "find_study_space": "library",  # plus anything marked study_space=yes (see in_category)
+    "find_service": "service",
+    "general": None,  # any category except NOT_DESTINATIONS
 }
+
+# Places that are mapped (for search and routing) but are not something to recommend on their own:
+# a residence hall or an unclassified campus building is not an answer to "where should I go?".
+NOT_DESTINATIONS = frozenset({"residence", "campus_building"})
 
 # Average adult walking speed (~1.4 m/s). Straight-line time is a lower bound on real walking time,
 # so it can only prove a destination is unreachable, never that it is reachable.
@@ -43,6 +47,19 @@ def category_for(intent: Intent) -> str | None:
     return INTENT_CATEGORY[intent]
 
 
+def in_category(candidate: NearbyLocationOut, category: str | None) -> bool:
+    """Whether a candidate belongs to the requested category.
+
+    Study spaces are libraries plus any place a person marked `study_space = yes` during
+    manual verification. Places only for residents (`study_space = residents`) don't count.
+    """
+    if category is None:
+        return candidate.category not in NOT_DESTINATIONS
+    if category == "library" and candidate.attributes.get("study_space") == "yes":
+        return True
+    return candidate.category == category
+
+
 def walking_minutes(distance_meters: float) -> float:
     return distance_meters / WALKING_METERS_PER_MINUTE
 
@@ -50,6 +67,10 @@ def walking_minutes(distance_meters: float) -> float:
 def price_status(candidate: NearbyLocationOut, budget: float | None) -> PriceStatus:
     if budget is None:
         return "not_requested"
+    # A typical meal price a person recorded is more precise than the price-level band.
+    typical = candidate.attributes.get("typical_meal_usd")
+    if isinstance(typical, (int, float)):
+        return "within_budget" if typical <= budget else "over_budget"
     band = PRICE_LEVEL_USD.get(candidate.price_level) if candidate.price_level is not None else None
     if band is None:
         return "unknown"
@@ -113,7 +134,7 @@ def evaluate(
     strict = request.strict
 
     excluded_by: str | None = None
-    if category is not None and candidate.category != category:
+    if not in_category(candidate, category):
         excluded_by = "category_mismatch"
     elif time == "too_far":
         excluded_by = "beyond_available_time"

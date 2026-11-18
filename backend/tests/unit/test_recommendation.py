@@ -58,6 +58,24 @@ def test_general_intent_keeps_all_categories() -> None:
     assert {r.name for r in results} == {"Food", "Lib"}
 
 
+def test_general_intent_skips_residences_and_plain_buildings() -> None:
+    candidates = [cand("Food", 100), cand("Dorm", 10, category="residence"), cand("Hall", 20, category="campus_building")]
+    results, _, excluded = run(candidates, req(intent="general"), None)
+    assert [r.name for r in results] == ["Food"]
+    assert excluded == {"category_mismatch": 2}
+
+
+def test_study_spaces_include_places_marked_as_study_spaces() -> None:
+    candidates = [
+        cand("Lib", 50, category="library"),
+        cand("Union", 60, category="campus_building", attributes={"study_space": "yes"}),
+        cand("Dorm lounge", 10, category="residence", attributes={"study_space": "residents"}),
+        cand("Food", 5),
+    ]
+    results, _, _ = run(candidates, req(intent="find_study_space"), "library")
+    assert {r.name for r in results} == {"Lib", "Union"}
+
+
 def test_beyond_available_time_uses_straight_line_lower_bound() -> None:
     # 84 m/min: 840 m needs >= 10 min even in a straight line.
     results, _, excluded = run([cand("Near", 500), cand("Far", 1700)], req(available_time_minutes=10))
@@ -191,3 +209,11 @@ def test_request_validation() -> None:
     with pytest.raises(ValidationError):
         req(accessibility_requirements=["teleporter"])
     assert req(food_preference=["  pizza ", ""]).food_preference == ["pizza"]
+
+
+def test_typical_meal_price_decides_budget_fit() -> None:
+    meal = {"attributes": {"typical_meal_usd": 9.99}}
+    results, _, excluded = run([cand("Hall", 100, **meal)], req(budget=12))
+    assert results[0].price_status == "within_budget"
+    _, _, excluded = run([cand("Hall", 100, **meal)], req(budget=8))
+    assert excluded == {"over_budget": 1}

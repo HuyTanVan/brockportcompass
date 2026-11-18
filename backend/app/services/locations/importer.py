@@ -2,7 +2,7 @@
 
 from typing import Any
 
-from sqlalchemy import func
+from sqlalchemy import delete, func
 from sqlalchemy.dialects.postgresql import insert
 from sqlalchemy.orm import Session
 
@@ -58,3 +58,11 @@ def import_records(db: Session, records: list[dict[str, Any]]) -> int:
     db.execute(stmt)
     db.commit()
     return len(rows)
+
+
+def prune_missing(db: Session, keep_source_refs: set[str]) -> list[str]:
+    """Deletes locations whose source_ref is not in `keep_source_refs`. Returns the deleted names."""
+    stmt = delete(Location).where(Location.source_ref.not_in(keep_source_refs)).returning(Location.name)
+    names = list(db.execute(stmt).scalars())
+    db.commit()
+    return names

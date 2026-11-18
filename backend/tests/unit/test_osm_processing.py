@@ -54,7 +54,7 @@ def test_unusable_elements_are_skipped() -> None:
     export = {
         "elements": [
             node(4, amenity="restaurant"),  # no name
-            node(5, amenity="bank", name="Not food"),  # unsupported category
+            node(5, amenity="place_of_worship", name="Unsupported"),  # unsupported category
             {"type": "way", "id": 6, "tags": {"amenity": "cafe", "name": "No coords"}},
             node(7, amenity="fast_food", name="Keep Me"),
             node(7, amenity="fast_food", name="Keep Me"),  # duplicate
@@ -63,3 +63,27 @@ def test_unusable_elements_are_skipped() -> None:
     records, skipped = process_overpass(export, collected_at=COLLECTED)
     assert [r["name"] for r in records] == ["Keep Me"]
     assert skipped == 3
+
+
+def test_non_food_categories() -> None:
+    cases = {
+        "Bank": ({"amenity": "bank"}, "service", "bank"),
+        "Pharmacy": ({"shop": "chemist"}, "service", "chemist"),
+        "Gym": ({"leisure": "sports_centre", "building": "university"}, "recreation", "sports_centre"),
+        "Hall": ({"building": "university"}, "campus_building", "university"),
+        "Dorm": ({"building": "dormitory"}, "residence", "dormitory"),
+        # amenity wins over building: a library inside a university building is a library.
+        "Library": ({"amenity": "library", "building": "university"}, "library", "library"),
+    }
+    for i, (name, (tags, category, kind)) in enumerate(cases.items()):
+        record = element_to_record(node(10 + i, name=name, **tags), collected_at=COLLECTED, source_timestamp=None)
+        assert record is not None, name
+        assert record["category"] == category, name
+        assert record["attributes"]["kind"] == kind, name
+        # Price and cuisine are only tracked for food.
+        assert record["provenance"]["missing_fields"] == ["opening_hours"], name
+
+
+def test_unnamed_buildings_and_other_buildings_are_skipped() -> None:
+    assert element_to_record(node(20, building="university"), collected_at=COLLECTED, source_timestamp=None) is None
+    assert element_to_record(node(21, building="house", name="A House"), collected_at=COLLECTED, source_timestamp=None) is None

@@ -49,3 +49,13 @@ def test_unsupported_or_invalid_is_unknown(raw: str) -> None:
 def test_missing_or_other_format_is_unknown() -> None:
     assert is_open(None, MON_NOON) is None
     assert is_open({"format": "text", "raw": "9-5"}, MON_NOON) is None
+
+
+def test_unknown_days_are_not_read_as_closed() -> None:
+    hours = osm("Mo-Th 10:00-22:00; Fr-Su unknown")
+    assert is_open(hours, MON_NOON) is True
+    assert is_open(hours, SAT_NOON) is None  # unknown, not closed
+    # Still answers from yesterday's overnight hours even when today is unknown.
+    overnight = osm("Fr 20:00-02:00; Sa unknown")
+    assert is_open(overnight, datetime(2026, 11, 21, 1, 0)) is True
+    assert is_open(overnight, datetime(2026, 11, 21, 3, 0)) is None

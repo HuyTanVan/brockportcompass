@@ -2,7 +2,8 @@
 
 Supported subset (anything else returns None = unknown, never a guess):
   - "24/7"
-  - rules separated by ";", each "[days] times" or "[days] off"
+  - rules separated by ";", each "[days] times", "[days] off" or "[days] unknown"
+    ("unknown" marks days whose hours nobody could confirm, so they aren't read as closed)
   - days: comma-separated "Mo" or ranges "Mo-Fr" (wrapping ranges like "Fr-Mo" allowed);
     a rule without days applies to every day
   - times: comma-separated "HH:MM-HH:MM"; an end at or before the start runs past midnight
@@ -17,8 +18,9 @@ _DAYS = ("Mo", "Tu", "We", "Th", "Fr", "Sa", "Su")
 _TIME_RANGE = re.compile(r"^(\d{2}):(\d{2})-(\d{2}):(\d{2})$")
 _DAY_ITEM = re.compile(r"^(Mo|Tu|We|Th|Fr|Sa|Su)(?:-(Mo|Tu|We|Th|Fr|Sa|Su))?$")
 
-# weekday index (0 = Monday) -> list of (start_minute, end_minute); end <= start means past midnight
-Schedule = dict[int, list[tuple[int, int]]]
+# weekday index (0 = Monday) -> list of (start_minute, end_minute); end <= start means past midnight.
+# None means the hours for that day are unknown.
+Schedule = dict[int, list[tuple[int, int]] | None]
 
 
 def _minutes(hours: str, minutes: str) -> int | None:
@@ -80,6 +82,10 @@ def parse(raw: str) -> Schedule | None:
             days, rest = list(range(7)), rule
         if days is None or not rest:
             return None
+        if rest == "unknown":
+            for day in days:
+                schedule[day] = None
+            continue
         if rest in ("off", "closed"):
             times: list[tuple[int, int]] | None = []
         else:
@@ -104,12 +110,15 @@ def is_open(opening_hours: dict | None, at: datetime) -> bool | None:
         return None
 
     today, minute = at.weekday(), at.hour * 60 + at.minute
-    for start, end in schedule[today]:
+    today_ranges, yesterday_ranges = schedule[today], schedule[(today - 1) % 7]
+    for start, end in today_ranges or []:
         if end > start and start <= minute < end:
             return True
         if end <= start and minute >= start:  # opened today, closes after midnight
             return True
-    for start, end in schedule[(today - 1) % 7]:
+    for start, end in yesterday_ranges or []:
         if end <= start and minute < end:  # opened yesterday, still open after midnight
             return True
+    if today_ranges is None:
+        return None  # not open past midnight from yesterday, and today's hours are unknown
     return False

@@ -8,8 +8,11 @@
     "price_level": null,
     "opening_hours": null,
     "attributes": {
+      "kind": "ice_cream",
+      "osm_tag": "amenity=ice_cream",
       "amenity": "ice_cream",
       "brand": "Abbott's Frozen Custard",
+      "short_name": "Abbott's",
       "address": {
         "city": "Brockport",
         "housenumber": "4599",
@@ -23,14 +26,150 @@
     "source_ref": "osm:way/1088014350",
     "verified_at": null,
     "provenance": {
-      "collected_at": "2026-11-11T17:37:37.018218+00:00",
-      "source_data_timestamp": "2026-11-11T17:36:26Z",
+      "collected_at": "2026-11-17T18:08:46.064320+00:00",
+      "source_data_timestamp": "2026-11-17T18:07:51Z",
       "license": "ODbL — © OpenStreetMap contributors",
       "verified_fields": [],
       "missing_fields": [
         "cuisine",
         "opening_hours",
         "price_level"
+      ]
+    }
+  },
+  {
+    "name": "Aldi",
+    "category": "service",
+    "description": null,
+    "latitude": 43.1949607,
+    "longitude": -77.9456014,
+    "price_level": null,
+    "opening_hours": {
+      "format": "osm",
+      "raw": "Mo, We, Fr-Su 09:00-20:00; Tu, Th 08:30-20:00"
+    },
+    "attributes": {
+      "kind": "supermarket",
+      "osm_tag": "shop=supermarket",
+      "delivery": "yes",
+      "website": "https://stores.aldi.us/ny/brockport/4899-lake-road",
+      "phone": "+1 833-746-5088",
+      "brand": "Aldi",
+      "address": {
+        "city": "Brockport",
+        "county": "Monroe, NY",
+        "housenumber": "4899",
+        "postcode": "14420-2460",
+        "state": "NY",
+        "street": "Lake Road"
+      }
+    },
+    "source_name": "OpenStreetMap",
+    "source_url": "https://www.openstreetmap.org/way/953616695",
+    "source_ref": "osm:way/953616695",
+    "verified_at": null,
+    "provenance": {
+      "collected_at": "2026-11-17T18:08:46.064320+00:00",
+      "source_data_timestamp": "2026-11-17T18:07:51Z",
+      "license": "ODbL — © OpenStreetMap contributors",
+      "verified_fields": [],
+      "missing_fields": []
+    }
+  },
+  {
+    "name": "Allen Administration Building",
+    "category": "campus_building",
+    "description": null,
+    "latitude": 43.2100073,
+    "longitude": -77.9521307,
+    "price_level": null,
+    "opening_hours": null,
+    "attributes": {
+      "kind": "university",
+      "osm_tag": "building=university",
+      "address": {
+        "city": "Brockport",
+        "housenumber": "350",
+        "postcode": "14420",
+        "state": "NY",
+        "street": "New Campus Drive"
+      }
+    },
+    "source_name": "OpenStreetMap",
+    "source_url": "https://www.openstreetmap.org/way/569122973",
+    "source_ref": "osm:way/569122973",
+    "verified_at": null,
+    "provenance": {
+      "collected_at": "2026-11-17T18:08:46.064320+00:00",
+      "source_data_timestamp": "2026-11-17T18:07:51Z",
+      "license": "ODbL — © OpenStreetMap contributors",
+      "verified_fields": [],
+      "missing_fields": [
+        "opening_hours"
+      ]
+    }
+  },
+  {
+    "name": "Alumni House",
+    "category": "campus_building",
+    "description": null,
+    "latitude": 43.2116149,
+    "longitude": -77.943144,
+    "price_level": null,
+    "opening_hours": null,
+    "attributes": {
+      "kind": "university",
+      "osm_tag": "building=university",
+      "website": "https://www.brockport.edu/alumni/about-us/alumni-house/",
+      "alt_name": "Edward Harrison House"
+    },
+    "source_name": "OpenStreetMap",
+    "source_url": "https://www.openstreetmap.org/way/569122975",
+    "source_ref": "osm:way/569122975",
+    "verified_at": null,
+    "provenance": {
+      "collected_at": "2026-11-17T18:08:46.064320+00:00",
+      "source_data_timestamp": "2026-11-17T18:07:51Z",
+      "license": "ODbL — © OpenStreetMap contributors",
+      "verified_fields": [],
+      "missing_fields": [
+        "opening_hours"
+      ]
+    }
+  },
+  {
+    "name": "Benedict Hall",
+    "category": "residence",
+    "description": null,
+    "latitude": 43.211551,
+    "longitude": -77.9527892,
+    "price_level": null,
+    "opening_hours": null,
+    "attributes": {
+      "kind": "dormitory",
+      "osm_tag": "building=dormitory",
+      "address": {
+        "city": "Brockport",
+        "door": "Rooms A,B",
+        "flats": "101-108;124-132;201-209;224-232;301-309;324-332",
+        "floor": "Floor 1;Floor 2;Floor 3",
+        "housenumber": "320",
+        "postcode": "14420",
+        "state": "NY",
+        "street": "Residence Drive"
+      }
+    },
+    "source_name": "OpenStreetMap",
+    "source_url": "https://www.openstreetmap.org/way/569122998",
+    "source_ref": "osm:way/569122998",
+    "verified_at": null,
+    "provenance": {
+      "collected_at": "2026-11-17T18:08:46.064320+00:00",
+      "source_data_timestamp": "2026-11-17T18:07:51Z",
+      "license": "ODbL — © OpenStreetMap contributors",
+      "verified_fields": [],
+      "missing_fields": [
+        "opening_hours"
       ]
     }
   },
@@ -43,6 +182,8 @@
     "price_level": null,
     "opening_hours": null,
     "attributes": {
+      "kind": "restaurant",
+      "osm_tag": "amenity=restaurant",
       "amenity": "restaurant",
       "cuisine": [
         "burger"
@@ -63,13 +204,186 @@
     "source_ref": "osm:node/11957733314",
     "verified_at": null,
     "provenance": {
-      "collected_at": "2026-11-11T17:37:37.018218+00:00",
-      "source_data_timestamp": "2026-11-11T17:36:26Z",
+      "collected_at": "2026-11-17T18:08:46.064320+00:00",
+      "source_data_timestamp": "2026-11-17T18:07:51Z",
       "license": "ODbL — © OpenStreetMap contributors",
       "verified_fields": [],
       "missing_fields": [
         "opening_hours",
         "price_level"
+      ]
+    }
+  },
+  {
+    "name": "Bramley Hall",
+    "category": "residence",
+    "description": null,
+    "latitude": 43.2113696,
+    "longitude": -77.9547266,
+    "price_level": null,
+    "opening_hours": null,
+    "attributes": {
+      "kind": "dormitory",
+      "osm_tag": "building=dormitory",
+      "address": {
+        "city": "Brockport",
+        "door": "Rooms A,B,C",
+        "flats": "1001-1004;701-704;301-304;801-804;601-604;901-904;501-504;401-404;201-204",
+        "floor": "Floor 10;Floor 7;Floor 3;Floor 8;Floor 6;Floor 9;Floor 5;Floor 4;Floor 2",
+        "housenumber": "420",
+        "postcode": "14420",
+        "state": "NY",
+        "street": "Residence Drive"
+      }
+    },
+    "source_name": "OpenStreetMap",
+    "source_url": "https://www.openstreetmap.org/way/569123000",
+    "source_ref": "osm:way/569123000",
+    "verified_at": null,
+    "provenance": {
+      "collected_at": "2026-11-17T18:08:46.064320+00:00",
+      "source_data_timestamp": "2026-11-17T18:07:51Z",
+      "license": "ODbL — © OpenStreetMap contributors",
+      "verified_fields": [],
+      "missing_fields": [
+        "opening_hours"
+      ]
+    }
+  },
+  {
+    "name": "Briggs Hall",
+    "category": "residence",
+    "description": null,
+    "latitude": 43.2117692,
+    "longitude": -77.9550392,
+    "price_level": null,
+    "opening_hours": null,
+    "attributes": {
+      "kind": "dormitory",
+      "osm_tag": "building=dormitory",
+      "address": {
+        "state": "NY"
+      }
+    },
+    "source_name": "OpenStreetMap",
+    "source_url": "https://www.openstreetmap.org/node/5474137231",
+    "source_ref": "osm:node/5474137231",
+    "verified_at": null,
+    "provenance": {
+      "collected_at": "2026-11-17T18:08:46.064320+00:00",
+      "source_data_timestamp": "2026-11-17T18:07:51Z",
+      "license": "ODbL — © OpenStreetMap contributors",
+      "verified_fields": [],
+      "missing_fields": [
+        "opening_hours"
+      ]
+    }
+  },
+  {
+    "name": "Briggs Hall",
+    "category": "residence",
+    "description": null,
+    "latitude": 43.2115398,
+    "longitude": -77.9543616,
+    "price_level": null,
+    "opening_hours": null,
+    "attributes": {
+      "kind": "dormitory",
+      "osm_tag": "building=dormitory",
+      "address": {
+        "city": "Brockport",
+        "door": "Rooms A,B,C",
+        "flats": "701-704;901-904;201-204;501-504;601-604;801-804;301-304;1001-1004;401-404",
+        "floor": "Floor 7;Floor 9;Floor 2;Floor 5;Floor 6;Floor 8;Floor 3;Floor 10;Floor 4",
+        "housenumber": "400;420",
+        "postcode": "14420",
+        "state": "NY",
+        "street": "Residence Drive"
+      }
+    },
+    "source_name": "OpenStreetMap",
+    "source_url": "https://www.openstreetmap.org/way/569123002",
+    "source_ref": "osm:way/569123002",
+    "verified_at": null,
+    "provenance": {
+      "collected_at": "2026-11-17T18:08:46.064320+00:00",
+      "source_data_timestamp": "2026-11-17T18:07:51Z",
+      "license": "ODbL — © OpenStreetMap contributors",
+      "verified_fields": [],
+      "missing_fields": [
+        "opening_hours"
+      ]
+    }
+  },
+  {
+    "name": "Brockport Medical Campus",
+    "category": "service",
+    "description": null,
+    "latitude": 43.1995105,
+    "longitude": -77.9495918,
+    "price_level": null,
+    "opening_hours": null,
+    "attributes": {
+      "kind": "clinic",
+      "osm_tag": "amenity=clinic",
+      "amenity": "clinic",
+      "operator": "Rochester Regional Health",
+      "address": {
+        "city": "Brockport",
+        "housenumber": "6668",
+        "postcode": "14420",
+        "state": "NY",
+        "street": "Fourth Section Road"
+      }
+    },
+    "source_name": "OpenStreetMap",
+    "source_url": "https://www.openstreetmap.org/relation/15099610",
+    "source_ref": "osm:relation/15099610",
+    "verified_at": null,
+    "provenance": {
+      "collected_at": "2026-11-17T18:08:46.064320+00:00",
+      "source_data_timestamp": "2026-11-17T18:07:51Z",
+      "license": "ODbL — © OpenStreetMap contributors",
+      "verified_fields": [],
+      "missing_fields": [
+        "opening_hours"
+      ]
+    }
+  },
+  {
+    "name": "Brockport Post Office",
+    "category": "service",
+    "description": null,
+    "latitude": 43.216269,
+    "longitude": -77.9386674,
+    "price_level": null,
+    "opening_hours": null,
+    "attributes": {
+      "kind": "post_office",
+      "osm_tag": "amenity=post_office",
+      "amenity": "post_office",
+      "website": "https://tools.usps.com/locations/details/1355953",
+      "operator": "United States Postal Service",
+      "short_name": "USPS",
+      "address": {
+        "city": "Brockport",
+        "housenumber": "14",
+        "postcode": "14420",
+        "state": "NY",
+        "street": "Main Street"
+      }
+    },
+    "source_name": "OpenStreetMap",
+    "source_url": "https://www.openstreetmap.org/way/1006814810",
+    "source_ref": "osm:way/1006814810",
+    "verified_at": null,
+    "provenance": {
+      "collected_at": "2026-11-17T18:08:46.064320+00:00",
+      "source_data_timestamp": "2026-11-17T18:07:51Z",
+      "license": "ODbL — © OpenStreetMap contributors",
+      "verified_fields": [],
+      "missing_fields": [
+        "opening_hours"
       ]
     }
   },
@@ -82,6 +396,8 @@
     "price_level": null,
     "opening_hours": null,
     "attributes": {
+      "kind": "food_court",
+      "osm_tag": "amenity=food_court",
       "amenity": "food_court",
       "outdoor_seating": "yes",
       "operator": "BASC",
@@ -98,8 +414,8 @@
     "source_ref": "osm:way/569122988",
     "verified_at": null,
     "provenance": {
-      "collected_at": "2026-11-11T17:37:37.018218+00:00",
-      "source_data_timestamp": "2026-11-11T17:36:26Z",
+      "collected_at": "2026-11-17T18:08:46.064320+00:00",
+      "source_data_timestamp": "2026-11-17T18:07:51Z",
       "license": "ODbL — © OpenStreetMap contributors",
       "verified_fields": [],
       "missing_fields": [
@@ -118,6 +434,8 @@
     "price_level": null,
     "opening_hours": null,
     "attributes": {
+      "kind": "fast_food",
+      "osm_tag": "amenity=fast_food",
       "amenity": "fast_food",
       "cuisine": [
         "burger"
@@ -130,13 +448,345 @@
     "source_ref": "osm:node/13899797091",
     "verified_at": null,
     "provenance": {
-      "collected_at": "2026-11-11T17:37:37.018218+00:00",
-      "source_data_timestamp": "2026-11-11T17:36:26Z",
+      "collected_at": "2026-11-17T18:08:46.064320+00:00",
+      "source_data_timestamp": "2026-11-17T18:07:51Z",
       "license": "ODbL — © OpenStreetMap contributors",
       "verified_fields": [],
       "missing_fields": [
         "opening_hours",
         "price_level"
+      ]
+    }
+  },
+  {
+    "name": "Burlingame House",
+    "category": "campus_building",
+    "description": null,
+    "latitude": 43.2134468,
+    "longitude": -77.9495764,
+    "price_level": null,
+    "opening_hours": null,
+    "attributes": {
+      "kind": "university",
+      "osm_tag": "building=university",
+      "address": {
+        "city": "Brockport",
+        "housenumber": "230",
+        "postcode": "14420",
+        "state": "NY",
+        "street": "Holley Street"
+      }
+    },
+    "source_name": "OpenStreetMap",
+    "source_url": "https://www.openstreetmap.org/way/1060149465",
+    "source_ref": "osm:way/1060149465",
+    "verified_at": null,
+    "provenance": {
+      "collected_at": "2026-11-17T18:08:46.064320+00:00",
+      "source_data_timestamp": "2026-11-17T18:07:51Z",
+      "license": "ODbL — © OpenStreetMap contributors",
+      "verified_fields": [],
+      "missing_fields": [
+        "opening_hours"
+      ]
+    }
+  },
+  {
+    "name": "Canandaigua National Bank & Trust",
+    "category": "service",
+    "description": null,
+    "latitude": 43.1990893,
+    "longitude": -77.9441136,
+    "price_level": null,
+    "opening_hours": null,
+    "attributes": {
+      "kind": "bank",
+      "osm_tag": "amenity=bank",
+      "amenity": "bank",
+      "website": "https://www.cnbank.com/Your_Bank/Locations/Branch_Pages/Brockport/",
+      "brand": "Canandaigua National Bank & Trust",
+      "address": {
+        "city": "Brockport",
+        "housenumber": "4765",
+        "postcode": "14420",
+        "state": "NY",
+        "street": "Lake Road"
+      }
+    },
+    "source_name": "OpenStreetMap",
+    "source_url": "https://www.openstreetmap.org/relation/15096748",
+    "source_ref": "osm:relation/15096748",
+    "verified_at": null,
+    "provenance": {
+      "collected_at": "2026-11-17T18:08:46.064320+00:00",
+      "source_data_timestamp": "2026-11-17T18:07:51Z",
+      "license": "ODbL — © OpenStreetMap contributors",
+      "verified_fields": [],
+      "missing_fields": [
+        "opening_hours"
+      ]
+    }
+  },
+  {
+    "name": "Chapman Service Center",
+    "category": "campus_building",
+    "description": null,
+    "latitude": 43.2137209,
+    "longitude": -77.9561238,
+    "price_level": null,
+    "opening_hours": null,
+    "attributes": {
+      "kind": "university",
+      "osm_tag": "building=university",
+      "address": {
+        "city": "Brockport",
+        "housenumber": "382",
+        "postcode": "14420",
+        "state": "NY",
+        "street": "Holley Street"
+      }
+    },
+    "source_name": "OpenStreetMap",
+    "source_url": "https://www.openstreetmap.org/way/569122924",
+    "source_ref": "osm:way/569122924",
+    "verified_at": null,
+    "provenance": {
+      "collected_at": "2026-11-17T18:08:46.064320+00:00",
+      "source_data_timestamp": "2026-11-17T18:07:51Z",
+      "license": "ODbL — © OpenStreetMap contributors",
+      "verified_fields": [],
+      "missing_fields": [
+        "opening_hours"
+      ]
+    }
+  },
+  {
+    "name": "College Suites",
+    "category": "residence",
+    "description": null,
+    "latitude": 43.2099001,
+    "longitude": -77.9693065,
+    "price_level": null,
+    "opening_hours": null,
+    "attributes": {
+      "kind": "dormitory",
+      "osm_tag": "building=dormitory"
+    },
+    "source_name": "OpenStreetMap",
+    "source_url": "https://www.openstreetmap.org/relation/6655559",
+    "source_ref": "osm:relation/6655559",
+    "verified_at": null,
+    "provenance": {
+      "collected_at": "2026-11-17T18:08:46.064320+00:00",
+      "source_data_timestamp": "2026-11-17T18:07:51Z",
+      "license": "ODbL — © OpenStreetMap contributors",
+      "verified_fields": [],
+      "missing_fields": [
+        "opening_hours"
+      ]
+    }
+  },
+  {
+    "name": "Commissary",
+    "category": "campus_building",
+    "description": null,
+    "latitude": 43.2132364,
+    "longitude": -77.95624,
+    "price_level": null,
+    "opening_hours": null,
+    "attributes": {
+      "kind": "university",
+      "osm_tag": "building=university",
+      "address": {
+        "city": "Brockport",
+        "housenumber": "380",
+        "postcode": "14420",
+        "state": "NY",
+        "street": "Holley Street"
+      }
+    },
+    "source_name": "OpenStreetMap",
+    "source_url": "https://www.openstreetmap.org/way/569122925",
+    "source_ref": "osm:way/569122925",
+    "verified_at": null,
+    "provenance": {
+      "collected_at": "2026-11-17T18:08:46.064320+00:00",
+      "source_data_timestamp": "2026-11-17T18:07:51Z",
+      "license": "ODbL — © OpenStreetMap contributors",
+      "verified_fields": [],
+      "missing_fields": [
+        "opening_hours"
+      ]
+    }
+  },
+  {
+    "name": "Conrad Welcome Center",
+    "category": "campus_building",
+    "description": null,
+    "latitude": 43.2098951,
+    "longitude": -77.9566916,
+    "price_level": null,
+    "opening_hours": null,
+    "attributes": {
+      "kind": "university",
+      "osm_tag": "building=university",
+      "address": {
+        "city": "Brockport",
+        "housenumber": "446",
+        "postcode": "14420",
+        "state": "NY",
+        "street": "New Campus Drive"
+      }
+    },
+    "source_name": "OpenStreetMap",
+    "source_url": "https://www.openstreetmap.org/way/569122963",
+    "source_ref": "osm:way/569122963",
+    "verified_at": null,
+    "provenance": {
+      "collected_at": "2026-11-17T18:08:46.064320+00:00",
+      "source_data_timestamp": "2026-11-17T18:07:51Z",
+      "license": "ODbL — © OpenStreetMap contributors",
+      "verified_fields": [],
+      "missing_fields": [
+        "opening_hours"
+      ]
+    }
+  },
+  {
+    "name": "Cooper Hall",
+    "category": "campus_building",
+    "description": null,
+    "latitude": 43.2099011,
+    "longitude": -77.9470108,
+    "price_level": null,
+    "opening_hours": null,
+    "attributes": {
+      "kind": "university",
+      "osm_tag": "building=university",
+      "address": {
+        "city": "Brockport",
+        "housenumber": "200",
+        "postcode": "14420",
+        "state": "NY",
+        "street": "New Campus Drive"
+      }
+    },
+    "source_name": "OpenStreetMap",
+    "source_url": "https://www.openstreetmap.org/way/569122974",
+    "source_ref": "osm:way/569122974",
+    "verified_at": null,
+    "provenance": {
+      "collected_at": "2026-11-17T18:08:46.064320+00:00",
+      "source_data_timestamp": "2026-11-17T18:07:51Z",
+      "license": "ODbL — © OpenStreetMap contributors",
+      "verified_fields": [],
+      "missing_fields": [
+        "opening_hours"
+      ]
+    }
+  },
+  {
+    "name": "CVS Pharmacy",
+    "category": "service",
+    "description": null,
+    "latitude": 43.1988481,
+    "longitude": -77.9425553,
+    "price_level": null,
+    "opening_hours": null,
+    "attributes": {
+      "kind": "chemist",
+      "osm_tag": "shop=chemist",
+      "website": "https://www.cvs.com/store-locator/brockport-ny-pharmacies/6510-brockport-spencerport-rd-brockport-ny-14420/storeid=5123",
+      "brand": "CVS Pharmacy",
+      "short_name": "CVS",
+      "address": {
+        "city": "Brockport",
+        "housenumber": "6510",
+        "postcode": "14420",
+        "state": "NY",
+        "street": "Brockport-Spencerport Road"
+      }
+    },
+    "source_name": "OpenStreetMap",
+    "source_url": "https://www.openstreetmap.org/way/1133349450",
+    "source_ref": "osm:way/1133349450",
+    "verified_at": null,
+    "provenance": {
+      "collected_at": "2026-11-17T18:08:46.064320+00:00",
+      "source_data_timestamp": "2026-11-17T18:07:51Z",
+      "license": "ODbL — © OpenStreetMap contributors",
+      "verified_fields": [],
+      "missing_fields": [
+        "opening_hours"
+      ]
+    }
+  },
+  {
+    "name": "Dailey Hall",
+    "category": "campus_building",
+    "description": null,
+    "latitude": 43.2123623,
+    "longitude": -77.9519243,
+    "price_level": null,
+    "opening_hours": null,
+    "attributes": {
+      "kind": "university",
+      "osm_tag": "building=university",
+      "address": {
+        "city": "Brockport",
+        "housenumber": "271",
+        "postcode": "14420",
+        "state": "NY",
+        "street": "Holley Street"
+      }
+    },
+    "source_name": "OpenStreetMap",
+    "source_url": "https://www.openstreetmap.org/way/569122993",
+    "source_ref": "osm:way/569122993",
+    "verified_at": null,
+    "provenance": {
+      "collected_at": "2026-11-17T18:08:46.064320+00:00",
+      "source_data_timestamp": "2026-11-17T18:07:51Z",
+      "license": "ODbL — © OpenStreetMap contributors",
+      "verified_fields": [],
+      "missing_fields": [
+        "opening_hours"
+      ]
+    }
+  },
+  {
+    "name": "Dobson Hall",
+    "category": "residence",
+    "description": null,
+    "latitude": 43.211551,
+    "longitude": -77.953677,
+    "price_level": null,
+    "opening_hours": null,
+    "attributes": {
+      "kind": "dormitory",
+      "osm_tag": "building=dormitory",
+      "address": {
+        "city": "Brockport",
+        "door": "Rooms A,B",
+        "flats": "1101;1128;1102-1109;1124-1127;1129-1132;1202-1209;1224-1227;1229-1232;1201;1228;1301;1328;1302-1309;1324-1327;1329-1332",
+        "floor": "Floor 1;Floor 2;Floor 3",
+        "housenumber": "330",
+        "postcode": "14420",
+        "state": "NY",
+        "street": "Residence Drive"
+      }
+    },
+    "source_name": "OpenStreetMap",
+    "source_url": "https://www.openstreetmap.org/way/569122999",
+    "source_ref": "osm:way/569122999",
+    "verified_at": null,
+    "provenance": {
+      "collected_at": "2026-11-17T18:08:46.064320+00:00",
+      "source_data_timestamp": "2026-11-17T18:07:51Z",
+      "license": "ODbL — © OpenStreetMap contributors",
+      "verified_fields": [],
+      "missing_fields": [
+        "opening_hours"
       ]
     }
   },
@@ -149,6 +799,8 @@
     "price_level": null,
     "opening_hours": null,
     "attributes": {
+      "kind": "library",
+      "osm_tag": "amenity=library",
       "amenity": "library",
       "operator": "State University of New York at Brockport",
       "address": {
@@ -164,13 +816,12 @@
     "source_ref": "osm:way/145043642",
     "verified_at": null,
     "provenance": {
-      "collected_at": "2026-11-11T17:37:37.018218+00:00",
-      "source_data_timestamp": "2026-11-11T17:36:26Z",
+      "collected_at": "2026-11-17T18:08:46.064320+00:00",
+      "source_data_timestamp": "2026-11-17T18:07:51Z",
       "license": "ODbL — © OpenStreetMap contributors",
       "verified_fields": [],
       "missing_fields": [
-        "opening_hours",
-        "price_level"
+        "opening_hours"
       ]
     }
   },
@@ -186,6 +837,8 @@
       "raw": "04:30-21:00"
     },
     "attributes": {
+      "kind": "fast_food",
+      "osm_tag": "amenity=fast_food",
       "amenity": "fast_food",
       "cuisine": [
         "donut",
@@ -195,6 +848,7 @@
       "website": "https://locations.dunkindonuts.com/en/ny/brockport/4675-lake-rd-s/352210",
       "phone": "+1 585-637-2988",
       "brand": "Dunkin'",
+      "alt_name": "Dunkin' Donuts",
       "address": {
         "city": "Brockport",
         "housenumber": "4675",
@@ -208,12 +862,324 @@
     "source_ref": "osm:way/1133349462",
     "verified_at": null,
     "provenance": {
-      "collected_at": "2026-11-11T17:37:37.018218+00:00",
-      "source_data_timestamp": "2026-11-11T17:36:26Z",
+      "collected_at": "2026-11-17T18:08:46.064320+00:00",
+      "source_data_timestamp": "2026-11-17T18:07:51Z",
       "license": "ODbL — © OpenStreetMap contributors",
       "verified_fields": [],
       "missing_fields": [
         "price_level"
+      ]
+    }
+  },
+  {
+    "name": "Eagle Hall",
+    "category": "residence",
+    "description": null,
+    "latitude": 43.2101646,
+    "longitude": -77.9532361,
+    "price_level": null,
+    "opening_hours": null,
+    "attributes": {
+      "kind": "dormitory",
+      "osm_tag": "building=dormitory",
+      "address": {
+        "city": "Brockport",
+        "door": "B111;B112",
+        "floor": "Floor 1",
+        "housenumber": "142",
+        "postcode": "14420",
+        "state": "NY",
+        "street": "Townhome Terrace"
+      }
+    },
+    "source_name": "OpenStreetMap",
+    "source_url": "https://www.openstreetmap.org/way/1193781045",
+    "source_ref": "osm:way/1193781045",
+    "verified_at": null,
+    "provenance": {
+      "collected_at": "2026-11-17T18:08:46.064320+00:00",
+      "source_data_timestamp": "2026-11-17T18:07:51Z",
+      "license": "ODbL — © OpenStreetMap contributors",
+      "verified_fields": [],
+      "missing_fields": [
+        "opening_hours"
+      ]
+    }
+  },
+  {
+    "name": "Edwards Hall",
+    "category": "campus_building",
+    "description": null,
+    "latitude": 43.2126995,
+    "longitude": -77.9490764,
+    "price_level": null,
+    "opening_hours": null,
+    "attributes": {
+      "kind": "university",
+      "osm_tag": "building=university",
+      "address": {
+        "city": "Brockport",
+        "housenumber": "191",
+        "postcode": "14420",
+        "state": "NY",
+        "street": "Holley Street"
+      }
+    },
+    "source_name": "OpenStreetMap",
+    "source_url": "https://www.openstreetmap.org/way/569122989",
+    "source_ref": "osm:way/569122989",
+    "verified_at": null,
+    "provenance": {
+      "collected_at": "2026-11-17T18:08:46.064320+00:00",
+      "source_data_timestamp": "2026-11-17T18:07:51Z",
+      "license": "ODbL — © OpenStreetMap contributors",
+      "verified_fields": [],
+      "missing_fields": [
+        "opening_hours"
+      ]
+    }
+  },
+  {
+    "name": "Emergency - Strong West",
+    "category": "service",
+    "description": null,
+    "latitude": 43.2213366,
+    "longitude": -77.944362,
+    "price_level": null,
+    "opening_hours": {
+      "format": "osm",
+      "raw": "24/7"
+    },
+    "attributes": {
+      "kind": "clinic",
+      "osm_tag": "amenity=clinic",
+      "amenity": "clinic",
+      "wheelchair": "yes",
+      "phone": "+1-585-758-1010",
+      "operator": "University of Rochester Medical Center",
+      "short_name": "Strong West ER",
+      "address": {
+        "city": "Brockport",
+        "housenumber": "156",
+        "postcode": "14420",
+        "state": "NY",
+        "street": "West Avenue"
+      }
+    },
+    "source_name": "OpenStreetMap",
+    "source_url": "https://www.openstreetmap.org/node/12695827474",
+    "source_ref": "osm:node/12695827474",
+    "verified_at": null,
+    "provenance": {
+      "collected_at": "2026-11-17T18:08:46.064320+00:00",
+      "source_data_timestamp": "2026-11-17T18:07:51Z",
+      "license": "ODbL — © OpenStreetMap contributors",
+      "verified_fields": [],
+      "missing_fields": []
+    }
+  },
+  {
+    "name": "ESL Federal Credit Union",
+    "category": "service",
+    "description": null,
+    "latitude": 43.1988967,
+    "longitude": -77.9493513,
+    "price_level": null,
+    "opening_hours": null,
+    "attributes": {
+      "kind": "bank",
+      "osm_tag": "amenity=bank",
+      "amenity": "bank",
+      "website": "https://www.esl.org/",
+      "brand": "ESL Federal Credit Union",
+      "address": {
+        "city": "Brockport",
+        "housenumber": "6670",
+        "postcode": "14420",
+        "state": "NY",
+        "street": "Fourth Section Road"
+      }
+    },
+    "source_name": "OpenStreetMap",
+    "source_url": "https://www.openstreetmap.org/relation/15099609",
+    "source_ref": "osm:relation/15099609",
+    "verified_at": null,
+    "provenance": {
+      "collected_at": "2026-11-17T18:08:46.064320+00:00",
+      "source_data_timestamp": "2026-11-17T18:07:51Z",
+      "license": "ODbL — © OpenStreetMap contributors",
+      "verified_fields": [],
+      "missing_fields": [
+        "opening_hours"
+      ]
+    }
+  },
+  {
+    "name": "Eunice Kennedy Shriver Stadium",
+    "category": "recreation",
+    "description": null,
+    "latitude": 43.2064378,
+    "longitude": -77.9515699,
+    "price_level": null,
+    "opening_hours": null,
+    "attributes": {
+      "kind": "stadium",
+      "osm_tag": "leisure=stadium",
+      "address": {
+        "city": "Brockport",
+        "housenumber": "325",
+        "postcode": "14420",
+        "state": "NY",
+        "street": "New Campus Drive"
+      }
+    },
+    "source_name": "OpenStreetMap",
+    "source_url": "https://www.openstreetmap.org/way/663486201",
+    "source_ref": "osm:way/663486201",
+    "verified_at": null,
+    "provenance": {
+      "collected_at": "2026-11-17T18:08:46.064320+00:00",
+      "source_data_timestamp": "2026-11-17T18:07:51Z",
+      "license": "ODbL — © OpenStreetMap contributors",
+      "verified_fields": [],
+      "missing_fields": [
+        "opening_hours"
+      ]
+    }
+  },
+  {
+    "name": "Fannie Barrier Williams Liberal Arts Building",
+    "category": "campus_building",
+    "description": null,
+    "latitude": 43.210273,
+    "longitude": -77.9501896,
+    "price_level": null,
+    "opening_hours": null,
+    "attributes": {
+      "kind": "university",
+      "osm_tag": "building=university",
+      "address": {
+        "city": "Brockport",
+        "housenumber": "300",
+        "postcode": "14420",
+        "state": "NY",
+        "street": "New Campus Drive"
+      }
+    },
+    "source_name": "OpenStreetMap",
+    "source_url": "https://www.openstreetmap.org/way/569122918",
+    "source_ref": "osm:way/569122918",
+    "verified_at": null,
+    "provenance": {
+      "collected_at": "2026-11-17T18:08:46.064320+00:00",
+      "source_data_timestamp": "2026-11-17T18:07:51Z",
+      "license": "ODbL — © OpenStreetMap contributors",
+      "verified_fields": [],
+      "missing_fields": [
+        "opening_hours"
+      ]
+    }
+  },
+  {
+    "name": "Five Star Bank",
+    "category": "service",
+    "description": null,
+    "latitude": 43.2205231,
+    "longitude": -77.9374208,
+    "price_level": null,
+    "opening_hours": null,
+    "attributes": {
+      "kind": "bank",
+      "osm_tag": "amenity=bank",
+      "amenity": "bank",
+      "website": "https://www.five-starbank.com/",
+      "phone": "+1 585-637-7761",
+      "brand": "Five Star Bank",
+      "address": {
+        "city": "Brockport",
+        "housenumber": "2",
+        "postcode": "14420",
+        "state": "NY",
+        "street": "West Avenue"
+      }
+    },
+    "source_name": "OpenStreetMap",
+    "source_url": "https://www.openstreetmap.org/way/1006390119",
+    "source_ref": "osm:way/1006390119",
+    "verified_at": null,
+    "provenance": {
+      "collected_at": "2026-11-17T18:08:46.064320+00:00",
+      "source_data_timestamp": "2026-11-17T18:07:51Z",
+      "license": "ODbL — © OpenStreetMap contributors",
+      "verified_fields": [],
+      "missing_fields": [
+        "opening_hours"
+      ]
+    }
+  },
+  {
+    "name": "Gordon Hall",
+    "category": "residence",
+    "description": null,
+    "latitude": 43.2123762,
+    "longitude": -77.9527811,
+    "price_level": null,
+    "opening_hours": null,
+    "attributes": {
+      "kind": "dormitory",
+      "osm_tag": "building=dormitory",
+      "address": {
+        "city": "Brockport",
+        "housenumber": "297",
+        "postcode": "14420",
+        "state": "NY",
+        "street": "Holley Street"
+      }
+    },
+    "source_name": "OpenStreetMap",
+    "source_url": "https://www.openstreetmap.org/way/569122997",
+    "source_ref": "osm:way/569122997",
+    "verified_at": null,
+    "provenance": {
+      "collected_at": "2026-11-17T18:08:46.064320+00:00",
+      "source_data_timestamp": "2026-11-17T18:07:51Z",
+      "license": "ODbL — © OpenStreetMap contributors",
+      "verified_fields": [],
+      "missing_fields": [
+        "opening_hours"
+      ]
+    }
+  },
+  {
+    "name": "Harmon Hall",
+    "category": "residence",
+    "description": null,
+    "latitude": 43.21238,
+    "longitude": -77.9536696,
+    "price_level": null,
+    "opening_hours": null,
+    "attributes": {
+      "kind": "dormitory",
+      "osm_tag": "building=dormitory",
+      "address": {
+        "city": "Brockport",
+        "housenumber": "311",
+        "postcode": "14420",
+        "state": "NY",
+        "street": "Holley Street"
+      }
+    },
+    "source_name": "OpenStreetMap",
+    "source_url": "https://www.openstreetmap.org/way/569122996",
+    "source_ref": "osm:way/569122996",
+    "verified_at": null,
+    "provenance": {
+      "collected_at": "2026-11-17T18:08:46.064320+00:00",
+      "source_data_timestamp": "2026-11-17T18:07:51Z",
+      "license": "ODbL — © OpenStreetMap contributors",
+      "verified_fields": [],
+      "missing_fields": [
+        "opening_hours"
       ]
     }
   },
@@ -226,6 +1192,8 @@
     "price_level": null,
     "opening_hours": null,
     "attributes": {
+      "kind": "food_court",
+      "osm_tag": "amenity=food_court",
       "amenity": "food_court",
       "outdoor_seating": "yes",
       "operator": "BASC",
@@ -242,14 +1210,113 @@
     "source_ref": "osm:way/569123003",
     "verified_at": null,
     "provenance": {
-      "collected_at": "2026-11-11T17:37:37.018218+00:00",
-      "source_data_timestamp": "2026-11-11T17:36:26Z",
+      "collected_at": "2026-11-17T18:08:46.064320+00:00",
+      "source_data_timestamp": "2026-11-17T18:07:51Z",
       "license": "ODbL — © OpenStreetMap contributors",
       "verified_fields": [],
       "missing_fields": [
         "cuisine",
         "opening_hours",
         "price_level"
+      ]
+    }
+  },
+  {
+    "name": "Hartwell Hall",
+    "category": "campus_building",
+    "description": null,
+    "latitude": 43.2119663,
+    "longitude": -77.9442155,
+    "price_level": null,
+    "opening_hours": null,
+    "attributes": {
+      "kind": "university",
+      "osm_tag": "building=university",
+      "address": {
+        "city": "Brockport",
+        "housenumber": "140",
+        "postcode": "14420",
+        "state": "NY",
+        "street": "Utica Street"
+      }
+    },
+    "source_name": "OpenStreetMap",
+    "source_url": "https://www.openstreetmap.org/way/569122977",
+    "source_ref": "osm:way/569122977",
+    "verified_at": null,
+    "provenance": {
+      "collected_at": "2026-11-17T18:08:46.064320+00:00",
+      "source_data_timestamp": "2026-11-17T18:07:51Z",
+      "license": "ODbL — © OpenStreetMap contributors",
+      "verified_fields": [],
+      "missing_fields": [
+        "opening_hours"
+      ]
+    }
+  },
+  {
+    "name": "Hazen Center for Integrated Care",
+    "category": "campus_building",
+    "description": null,
+    "latitude": 43.2127041,
+    "longitude": -77.9513295,
+    "price_level": null,
+    "opening_hours": null,
+    "attributes": {
+      "kind": "university",
+      "osm_tag": "building=university",
+      "address": {
+        "city": "Brockport",
+        "housenumber": "265",
+        "postcode": "14420",
+        "state": "NY",
+        "street": "Holley Street"
+      }
+    },
+    "source_name": "OpenStreetMap",
+    "source_url": "https://www.openstreetmap.org/way/569122992",
+    "source_ref": "osm:way/569122992",
+    "verified_at": null,
+    "provenance": {
+      "collected_at": "2026-11-17T18:08:46.064320+00:00",
+      "source_data_timestamp": "2026-11-17T18:07:51Z",
+      "license": "ODbL — © OpenStreetMap contributors",
+      "verified_fields": [],
+      "missing_fields": [
+        "opening_hours"
+      ]
+    }
+  },
+  {
+    "name": "Holmes Hall",
+    "category": "campus_building",
+    "description": null,
+    "latitude": 43.2126911,
+    "longitude": -77.950192,
+    "price_level": null,
+    "opening_hours": null,
+    "attributes": {
+      "kind": "university",
+      "osm_tag": "building=university",
+      "address": {
+        "city": "Brockport",
+        "housenumber": "245",
+        "postcode": "14420",
+        "state": "NY",
+        "street": "Holley Street"
+      }
+    },
+    "source_name": "OpenStreetMap",
+    "source_url": "https://www.openstreetmap.org/way/569122991",
+    "source_ref": "osm:way/569122991",
+    "verified_at": null,
+    "provenance": {
+      "collected_at": "2026-11-17T18:08:46.064320+00:00",
+      "source_data_timestamp": "2026-11-17T18:07:51Z",
+      "license": "ODbL — © OpenStreetMap contributors",
+      "verified_fields": [],
+      "missing_fields": [
+        "opening_hours"
       ]
     }
   },
@@ -265,6 +1332,8 @@
       "raw": "Mo-Su 07:00-16:00"
     },
     "attributes": {
+      "kind": "cafe",
+      "osm_tag": "amenity=cafe",
       "amenity": "cafe",
       "cuisine": [
         "coffee_shop"
@@ -282,12 +1351,49 @@
     "source_ref": "osm:node/12661072102",
     "verified_at": null,
     "provenance": {
-      "collected_at": "2026-11-11T17:37:37.018218+00:00",
-      "source_data_timestamp": "2026-11-11T17:36:26Z",
+      "collected_at": "2026-11-17T18:08:46.064320+00:00",
+      "source_data_timestamp": "2026-11-17T18:07:51Z",
       "license": "ODbL — © OpenStreetMap contributors",
       "verified_fields": [],
       "missing_fields": [
         "price_level"
+      ]
+    }
+  },
+  {
+    "name": "KeyBank",
+    "category": "service",
+    "description": null,
+    "latitude": 43.2005472,
+    "longitude": -77.9436254,
+    "price_level": null,
+    "opening_hours": null,
+    "attributes": {
+      "kind": "bank",
+      "osm_tag": "amenity=bank",
+      "amenity": "bank",
+      "website": "https://www.key.com/locations/ny/brockport/BRCH32900983/4707-lake-rd",
+      "phone": "+1 585-637-5247",
+      "brand": "KeyBank",
+      "address": {
+        "city": "Brockport",
+        "housenumber": "4707",
+        "postcode": "14420",
+        "state": "NY",
+        "street": "Lake Road"
+      }
+    },
+    "source_name": "OpenStreetMap",
+    "source_url": "https://www.openstreetmap.org/way/1128072408",
+    "source_ref": "osm:way/1128072408",
+    "verified_at": null,
+    "provenance": {
+      "collected_at": "2026-11-17T18:08:46.064320+00:00",
+      "source_data_timestamp": "2026-11-17T18:07:51Z",
+      "license": "ODbL — © OpenStreetMap contributors",
+      "verified_fields": [],
+      "missing_fields": [
+        "opening_hours"
       ]
     }
   },
@@ -300,6 +1406,8 @@
     "price_level": null,
     "opening_hours": null,
     "attributes": {
+      "kind": "fast_food",
+      "osm_tag": "amenity=fast_food",
       "amenity": "fast_food",
       "cuisine": [
         "chicken"
@@ -307,6 +1415,7 @@
       "takeaway": "yes",
       "website": "https://locations.kfc.com/ny/brockport/4665-lake-road-south",
       "brand": "KFC",
+      "alt_name": "Kentucky Fried Chicken",
       "address": {
         "city": "Brockport",
         "country": "US",
@@ -321,13 +1430,108 @@
     "source_ref": "osm:node/8785765721",
     "verified_at": null,
     "provenance": {
-      "collected_at": "2026-11-11T17:37:37.018218+00:00",
-      "source_data_timestamp": "2026-11-11T17:36:26Z",
+      "collected_at": "2026-11-17T18:08:46.064320+00:00",
+      "source_data_timestamp": "2026-11-17T18:07:51Z",
       "license": "ODbL — © OpenStreetMap contributors",
       "verified_fields": [],
       "missing_fields": [
         "opening_hours",
         "price_level"
+      ]
+    }
+  },
+  {
+    "name": "Lennon Hall",
+    "category": "campus_building",
+    "description": null,
+    "latitude": 43.2127288,
+    "longitude": -77.9460973,
+    "price_level": null,
+    "opening_hours": null,
+    "attributes": {
+      "kind": "university",
+      "osm_tag": "building=university",
+      "address": {
+        "city": "Brockport",
+        "housenumber": "151",
+        "postcode": "14420",
+        "state": "NY",
+        "street": "Monroe Avenue"
+      }
+    },
+    "source_name": "OpenStreetMap",
+    "source_url": "https://www.openstreetmap.org/way/569122983",
+    "source_ref": "osm:way/569122983",
+    "verified_at": null,
+    "provenance": {
+      "collected_at": "2026-11-17T18:08:46.064320+00:00",
+      "source_data_timestamp": "2026-11-17T18:07:51Z",
+      "license": "ODbL — © OpenStreetMap contributors",
+      "verified_fields": [],
+      "missing_fields": [
+        "opening_hours"
+      ]
+    }
+  },
+  {
+    "name": "M&T Bank",
+    "category": "service",
+    "description": null,
+    "latitude": 43.1987993,
+    "longitude": -77.9451445,
+    "price_level": null,
+    "opening_hours": null,
+    "attributes": {
+      "kind": "bank",
+      "osm_tag": "amenity=bank",
+      "amenity": "bank",
+      "website": "https://locations.mtb.com/ny/brockport/bank-branches-and-atms-brockport-ny-3504.html",
+      "brand": "M&T Bank"
+    },
+    "source_name": "OpenStreetMap",
+    "source_url": "https://www.openstreetmap.org/relation/15096750",
+    "source_ref": "osm:relation/15096750",
+    "verified_at": null,
+    "provenance": {
+      "collected_at": "2026-11-17T18:08:46.064320+00:00",
+      "source_data_timestamp": "2026-11-17T18:07:51Z",
+      "license": "ODbL — © OpenStreetMap contributors",
+      "verified_fields": [],
+      "missing_fields": [
+        "opening_hours"
+      ]
+    }
+  },
+  {
+    "name": "MacVicar Hall",
+    "category": "residence",
+    "description": null,
+    "latitude": 43.2114643,
+    "longitude": -77.9500553,
+    "price_level": null,
+    "opening_hours": null,
+    "attributes": {
+      "kind": "dormitory",
+      "osm_tag": "building=dormitory",
+      "address": {
+        "city": "Brockport",
+        "housenumber": "230",
+        "postcode": "14420",
+        "state": "NY",
+        "street": "Residence Drive"
+      }
+    },
+    "source_name": "OpenStreetMap",
+    "source_url": "https://www.openstreetmap.org/way/569122987",
+    "source_ref": "osm:way/569122987",
+    "verified_at": null,
+    "provenance": {
+      "collected_at": "2026-11-17T18:08:46.064320+00:00",
+      "source_data_timestamp": "2026-11-17T18:07:51Z",
+      "license": "ODbL — © OpenStreetMap contributors",
+      "verified_fields": [],
+      "missing_fields": [
+        "opening_hours"
       ]
     }
   },
@@ -340,6 +1544,8 @@
     "price_level": null,
     "opening_hours": null,
     "attributes": {
+      "kind": "restaurant",
+      "osm_tag": "amenity=restaurant",
       "amenity": "restaurant",
       "cuisine": [
         "pizza"
@@ -360,8 +1566,8 @@
     "source_ref": "osm:node/11947468844",
     "verified_at": null,
     "provenance": {
-      "collected_at": "2026-11-11T17:37:37.018218+00:00",
-      "source_data_timestamp": "2026-11-11T17:36:26Z",
+      "collected_at": "2026-11-17T18:08:46.064320+00:00",
+      "source_data_timestamp": "2026-11-17T18:07:51Z",
       "license": "ODbL — © OpenStreetMap contributors",
       "verified_fields": [],
       "missing_fields": [
@@ -379,6 +1585,8 @@
     "price_level": null,
     "opening_hours": null,
     "attributes": {
+      "kind": "fast_food",
+      "osm_tag": "amenity=fast_food",
       "amenity": "fast_food",
       "cuisine": [
         "burger"
@@ -399,13 +1607,203 @@
     "source_ref": "osm:way/1133349449",
     "verified_at": null,
     "provenance": {
-      "collected_at": "2026-11-11T17:37:37.018218+00:00",
-      "source_data_timestamp": "2026-11-11T17:36:26Z",
+      "collected_at": "2026-11-17T18:08:46.064320+00:00",
+      "source_data_timestamp": "2026-11-17T18:07:51Z",
       "license": "ODbL — © OpenStreetMap contributors",
       "verified_fields": [],
       "missing_fields": [
         "opening_hours",
         "price_level"
+      ]
+    }
+  },
+  {
+    "name": "McFarlane Hall",
+    "category": "residence",
+    "description": null,
+    "latitude": 43.2117064,
+    "longitude": -77.950781,
+    "price_level": null,
+    "opening_hours": null,
+    "attributes": {
+      "kind": "dormitory",
+      "osm_tag": "building=dormitory",
+      "address": {
+        "city": "Brockport",
+        "housenumber": "240",
+        "postcode": "14420",
+        "state": "NY",
+        "street": "Residence Drive"
+      }
+    },
+    "source_name": "OpenStreetMap",
+    "source_url": "https://www.openstreetmap.org/way/569122994",
+    "source_ref": "osm:way/569122994",
+    "verified_at": null,
+    "provenance": {
+      "collected_at": "2026-11-17T18:08:46.064320+00:00",
+      "source_data_timestamp": "2026-11-17T18:07:51Z",
+      "license": "ODbL — © OpenStreetMap contributors",
+      "verified_fields": [],
+      "missing_fields": [
+        "opening_hours"
+      ]
+    }
+  },
+  {
+    "name": "McLean Hall",
+    "category": "residence",
+    "description": null,
+    "latitude": 43.2118611,
+    "longitude": -77.9495551,
+    "price_level": null,
+    "opening_hours": null,
+    "attributes": {
+      "kind": "dormitory",
+      "osm_tag": "building=dormitory",
+      "address": {
+        "city": "Brockport",
+        "housenumber": "220",
+        "postcode": "14420",
+        "state": "NY",
+        "street": "Residence Drive"
+      }
+    },
+    "source_name": "OpenStreetMap",
+    "source_url": "https://www.openstreetmap.org/way/569122986",
+    "source_ref": "osm:way/569122986",
+    "verified_at": null,
+    "provenance": {
+      "collected_at": "2026-11-17T18:08:46.064320+00:00",
+      "source_data_timestamp": "2026-11-17T18:07:51Z",
+      "license": "ODbL — © OpenStreetMap contributors",
+      "verified_fields": [],
+      "missing_fields": [
+        "opening_hours"
+      ]
+    }
+  },
+  {
+    "name": "Morgan Hall",
+    "category": "campus_building",
+    "description": null,
+    "latitude": 43.211895,
+    "longitude": -77.9450492,
+    "price_level": null,
+    "opening_hours": null,
+    "attributes": {
+      "kind": "university",
+      "osm_tag": "building=university",
+      "address": {
+        "state": "NY"
+      }
+    },
+    "source_name": "OpenStreetMap",
+    "source_url": "https://www.openstreetmap.org/way/569122976",
+    "source_ref": "osm:way/569122976",
+    "verified_at": null,
+    "provenance": {
+      "collected_at": "2026-11-17T18:08:46.064320+00:00",
+      "source_data_timestamp": "2026-11-17T18:07:51Z",
+      "license": "ODbL — © OpenStreetMap contributors",
+      "verified_fields": [],
+      "missing_fields": [
+        "opening_hours"
+      ]
+    }
+  },
+  {
+    "name": "Mortimer Hall",
+    "category": "residence",
+    "description": null,
+    "latitude": 43.2124512,
+    "longitude": -77.9545822,
+    "price_level": null,
+    "opening_hours": null,
+    "attributes": {
+      "kind": "dormitory",
+      "osm_tag": "building=dormitory",
+      "address": {
+        "city": "Brockport",
+        "housenumber": "600",
+        "postcode": "14420",
+        "state": "NY",
+        "street": "Residence Drive"
+      }
+    },
+    "source_name": "OpenStreetMap",
+    "source_url": "https://www.openstreetmap.org/way/569122921",
+    "source_ref": "osm:way/569122921",
+    "verified_at": null,
+    "provenance": {
+      "collected_at": "2026-11-17T18:08:46.064320+00:00",
+      "source_data_timestamp": "2026-11-17T18:07:51Z",
+      "license": "ODbL — © OpenStreetMap contributors",
+      "verified_fields": [],
+      "missing_fields": [
+        "opening_hours"
+      ]
+    }
+  },
+  {
+    "name": "Neff Hall/Lathrop Hall",
+    "category": "campus_building",
+    "description": null,
+    "latitude": 43.2126694,
+    "longitude": -77.9450718,
+    "price_level": null,
+    "opening_hours": null,
+    "attributes": {
+      "kind": "university",
+      "osm_tag": "building=university",
+      "address": {
+        "state": "NY"
+      }
+    },
+    "source_name": "OpenStreetMap",
+    "source_url": "https://www.openstreetmap.org/way/569122979",
+    "source_ref": "osm:way/569122979",
+    "verified_at": null,
+    "provenance": {
+      "collected_at": "2026-11-17T18:08:46.064320+00:00",
+      "source_data_timestamp": "2026-11-17T18:07:51Z",
+      "license": "ODbL — © OpenStreetMap contributors",
+      "verified_fields": [],
+      "missing_fields": [
+        "opening_hours"
+      ]
+    }
+  },
+  {
+    "name": "Perry Hall",
+    "category": "residence",
+    "description": null,
+    "latitude": 43.2116422,
+    "longitude": -77.9549564,
+    "price_level": null,
+    "opening_hours": null,
+    "attributes": {
+      "kind": "dormitory",
+      "osm_tag": "building=dormitory",
+      "address": {
+        "city": "Brockport",
+        "housenumber": "430",
+        "postcode": "14420",
+        "state": "NY",
+        "street": "Residence Drive"
+      }
+    },
+    "source_name": "OpenStreetMap",
+    "source_url": "https://www.openstreetmap.org/way/569123001",
+    "source_ref": "osm:way/569123001",
+    "verified_at": null,
+    "provenance": {
+      "collected_at": "2026-11-17T18:08:46.064320+00:00",
+      "source_data_timestamp": "2026-11-17T18:07:51Z",
+      "license": "ODbL — © OpenStreetMap contributors",
+      "verified_fields": [],
+      "missing_fields": [
+        "opening_hours"
       ]
     }
   },
@@ -418,6 +1816,8 @@
     "price_level": null,
     "opening_hours": null,
     "attributes": {
+      "kind": "restaurant",
+      "osm_tag": "amenity=restaurant",
       "amenity": "restaurant",
       "cuisine": [
         "pizza"
@@ -438,8 +1838,8 @@
     "source_ref": "osm:node/11957733307",
     "verified_at": null,
     "provenance": {
-      "collected_at": "2026-11-11T17:37:37.018218+00:00",
-      "source_data_timestamp": "2026-11-11T17:36:26Z",
+      "collected_at": "2026-11-17T18:08:46.064320+00:00",
+      "source_data_timestamp": "2026-11-17T18:07:51Z",
       "license": "ODbL — © OpenStreetMap contributors",
       "verified_fields": [],
       "missing_fields": [
@@ -457,6 +1857,8 @@
     "price_level": null,
     "opening_hours": null,
     "attributes": {
+      "kind": "restaurant",
+      "osm_tag": "amenity=restaurant",
       "amenity": "restaurant",
       "cuisine": [
         "pizza"
@@ -468,13 +1870,46 @@
     "source_ref": "osm:node/12571674334",
     "verified_at": null,
     "provenance": {
-      "collected_at": "2026-11-11T17:37:37.018218+00:00",
-      "source_data_timestamp": "2026-11-11T17:36:26Z",
+      "collected_at": "2026-11-17T18:08:46.064320+00:00",
+      "source_data_timestamp": "2026-11-17T18:07:51Z",
       "license": "ODbL — © OpenStreetMap contributors",
       "verified_fields": [],
       "missing_fields": [
         "opening_hours",
         "price_level"
+      ]
+    }
+  },
+  {
+    "name": "Rakov Center For Student Services",
+    "category": "campus_building",
+    "description": null,
+    "latitude": 43.2117426,
+    "longitude": -77.946097,
+    "price_level": null,
+    "opening_hours": null,
+    "attributes": {
+      "kind": "university",
+      "osm_tag": "building=university",
+      "address": {
+        "city": "Brockport",
+        "housenumber": "60",
+        "postcode": "14420",
+        "state": "NY",
+        "street": "Kenyon Street"
+      }
+    },
+    "source_name": "OpenStreetMap",
+    "source_url": "https://www.openstreetmap.org/way/569122981",
+    "source_ref": "osm:way/569122981",
+    "verified_at": null,
+    "provenance": {
+      "collected_at": "2026-11-17T18:08:46.064320+00:00",
+      "source_data_timestamp": "2026-11-17T18:07:51Z",
+      "license": "ODbL — © OpenStreetMap contributors",
+      "verified_fields": [],
+      "missing_fields": [
+        "opening_hours"
       ]
     }
   },
@@ -487,6 +1922,8 @@
     "price_level": null,
     "opening_hours": null,
     "attributes": {
+      "kind": "restaurant",
+      "osm_tag": "amenity=restaurant",
       "amenity": "restaurant",
       "cuisine": [
         "pizza"
@@ -494,6 +1931,7 @@
       "website": "https://www.salvatores.com/locations/brockport",
       "phone": "+1 585-637-5555",
       "brand": "Salvatore's Old Fashioned Pizzeria",
+      "short_name": "Salvatore's",
       "address": {
         "city": "Brockport",
         "housenumber": "39",
@@ -507,13 +1945,112 @@
     "source_ref": "osm:node/11932155722",
     "verified_at": null,
     "provenance": {
-      "collected_at": "2026-11-11T17:37:37.018218+00:00",
-      "source_data_timestamp": "2026-11-11T17:36:26Z",
+      "collected_at": "2026-11-17T18:08:46.064320+00:00",
+      "source_data_timestamp": "2026-11-17T18:07:51Z",
       "license": "ODbL — © OpenStreetMap contributors",
       "verified_fields": [],
       "missing_fields": [
         "opening_hours",
         "price_level"
+      ]
+    }
+  },
+  {
+    "name": "Seymour College Union",
+    "category": "campus_building",
+    "description": null,
+    "latitude": 43.2117798,
+    "longitude": -77.9472094,
+    "price_level": null,
+    "opening_hours": null,
+    "attributes": {
+      "kind": "university",
+      "osm_tag": "building=university",
+      "address": {
+        "city": "Brockport",
+        "housenumber": "100",
+        "postcode": "14420",
+        "state": "NY",
+        "street": "Residence Drive"
+      }
+    },
+    "source_name": "OpenStreetMap",
+    "source_url": "https://www.openstreetmap.org/way/569122980",
+    "source_ref": "osm:way/569122980",
+    "verified_at": null,
+    "provenance": {
+      "collected_at": "2026-11-17T18:08:46.064320+00:00",
+      "source_data_timestamp": "2026-11-17T18:07:51Z",
+      "license": "ODbL — © OpenStreetMap contributors",
+      "verified_fields": [],
+      "missing_fields": [
+        "opening_hours"
+      ]
+    }
+  },
+  {
+    "name": "Smith Hall",
+    "category": "campus_building",
+    "description": null,
+    "latitude": 43.2128089,
+    "longitude": -77.9472596,
+    "price_level": null,
+    "opening_hours": null,
+    "attributes": {
+      "kind": "university",
+      "osm_tag": "building=university",
+      "address": {
+        "city": "Brockport",
+        "housenumber": "155",
+        "postcode": "14420",
+        "state": "NY",
+        "street": "Monroe Avenue"
+      }
+    },
+    "source_name": "OpenStreetMap",
+    "source_url": "https://www.openstreetmap.org/way/569122984",
+    "source_ref": "osm:way/569122984",
+    "verified_at": null,
+    "provenance": {
+      "collected_at": "2026-11-17T18:08:46.064320+00:00",
+      "source_data_timestamp": "2026-11-17T18:07:51Z",
+      "license": "ODbL — © OpenStreetMap contributors",
+      "verified_fields": [],
+      "missing_fields": [
+        "opening_hours"
+      ]
+    }
+  },
+  {
+    "name": "Special Events Recreation Center (SERC)",
+    "category": "campus_building",
+    "description": null,
+    "latitude": 43.2081131,
+    "longitude": -77.9528899,
+    "price_level": null,
+    "opening_hours": null,
+    "attributes": {
+      "kind": "university",
+      "osm_tag": "building=university",
+      "address": {
+        "city": "Brockport",
+        "housenumber": "325",
+        "postcode": "14420",
+        "state": "NY",
+        "street": "New Campus Drive"
+      }
+    },
+    "source_name": "OpenStreetMap",
+    "source_url": "https://www.openstreetmap.org/way/569122962",
+    "source_ref": "osm:way/569122962",
+    "verified_at": null,
+    "provenance": {
+      "collected_at": "2026-11-17T18:08:46.064320+00:00",
+      "source_data_timestamp": "2026-11-17T18:07:51Z",
+      "license": "ODbL — © OpenStreetMap contributors",
+      "verified_fields": [],
+      "missing_fields": [
+        "opening_hours"
       ]
     }
   },
@@ -526,6 +2063,8 @@
     "price_level": null,
     "opening_hours": null,
     "attributes": {
+      "kind": "fast_food",
+      "osm_tag": "amenity=fast_food",
       "amenity": "fast_food",
       "cuisine": [
         "tex-mex"
@@ -547,13 +2086,46 @@
     "source_ref": "osm:relation/15096779",
     "verified_at": null,
     "provenance": {
-      "collected_at": "2026-11-11T17:37:37.018218+00:00",
-      "source_data_timestamp": "2026-11-11T17:36:26Z",
+      "collected_at": "2026-11-17T18:08:46.064320+00:00",
+      "source_data_timestamp": "2026-11-17T18:07:51Z",
       "license": "ODbL — © OpenStreetMap contributors",
       "verified_fields": [],
       "missing_fields": [
         "opening_hours",
         "price_level"
+      ]
+    }
+  },
+  {
+    "name": "Thompson Hall",
+    "category": "residence",
+    "description": null,
+    "latitude": 43.2116986,
+    "longitude": -77.9484767,
+    "price_level": null,
+    "opening_hours": null,
+    "attributes": {
+      "kind": "dormitory",
+      "osm_tag": "building=dormitory",
+      "address": {
+        "city": "Brockport",
+        "housenumber": "200",
+        "postcode": "14420",
+        "state": "NY",
+        "street": "Residence Drive"
+      }
+    },
+    "source_name": "OpenStreetMap",
+    "source_url": "https://www.openstreetmap.org/way/569122985",
+    "source_ref": "osm:way/569122985",
+    "verified_at": null,
+    "provenance": {
+      "collected_at": "2026-11-17T18:08:46.064320+00:00",
+      "source_data_timestamp": "2026-11-17T18:07:51Z",
+      "license": "ODbL — © OpenStreetMap contributors",
+      "verified_fields": [],
+      "missing_fields": [
+        "opening_hours"
       ]
     }
   },
@@ -569,6 +2141,8 @@
       "raw": "Mo-Su 05:00-20:00"
     },
     "attributes": {
+      "kind": "cafe",
+      "osm_tag": "amenity=cafe",
       "amenity": "cafe",
       "cuisine": [
         "coffee_shop"
@@ -591,12 +2165,215 @@
     "source_ref": "osm:way/1257920489",
     "verified_at": null,
     "provenance": {
-      "collected_at": "2026-11-11T17:37:37.018218+00:00",
-      "source_data_timestamp": "2026-11-11T17:36:26Z",
+      "collected_at": "2026-11-17T18:08:46.064320+00:00",
+      "source_data_timestamp": "2026-11-17T18:07:51Z",
       "license": "ODbL — © OpenStreetMap contributors",
       "verified_fields": [],
       "missing_fields": [
         "price_level"
+      ]
+    }
+  },
+  {
+    "name": "Tuttle North Athletic Complex",
+    "category": "recreation",
+    "description": null,
+    "latitude": 43.2085955,
+    "longitude": -77.9510129,
+    "price_level": null,
+    "opening_hours": null,
+    "attributes": {
+      "kind": "sports_centre",
+      "osm_tag": "leisure=sports_centre",
+      "address": {
+        "city": "Brockport",
+        "housenumber": "321",
+        "postcode": "14420",
+        "state": "NY",
+        "street": "New Campus Drive"
+      }
+    },
+    "source_name": "OpenStreetMap",
+    "source_url": "https://www.openstreetmap.org/way/1200906556",
+    "source_ref": "osm:way/1200906556",
+    "verified_at": null,
+    "provenance": {
+      "collected_at": "2026-11-17T18:08:46.064320+00:00",
+      "source_data_timestamp": "2026-11-17T18:07:51Z",
+      "license": "ODbL — © OpenStreetMap contributors",
+      "verified_fields": [],
+      "missing_fields": [
+        "opening_hours"
+      ]
+    }
+  },
+  {
+    "name": "Tuttle South Gymnasium",
+    "category": "recreation",
+    "description": null,
+    "latitude": 43.2078203,
+    "longitude": -77.9504054,
+    "price_level": null,
+    "opening_hours": null,
+    "attributes": {
+      "kind": "sports_centre",
+      "osm_tag": "leisure=sports_centre",
+      "address": {
+        "city": "Brockport",
+        "housenumber": "323",
+        "postcode": "14420",
+        "state": "NY",
+        "street": "New Campus Drive"
+      }
+    },
+    "source_name": "OpenStreetMap",
+    "source_url": "https://www.openstreetmap.org/way/569122961",
+    "source_ref": "osm:way/569122961",
+    "verified_at": null,
+    "provenance": {
+      "collected_at": "2026-11-17T18:08:46.064320+00:00",
+      "source_data_timestamp": "2026-11-17T18:07:51Z",
+      "license": "ODbL — © OpenStreetMap contributors",
+      "verified_fields": [],
+      "missing_fields": [
+        "opening_hours"
+      ]
+    }
+  },
+  {
+    "name": "UR Medicine Orthopaedics, Rehabilitation & Podiatry",
+    "category": "service",
+    "description": null,
+    "latitude": 43.2219419,
+    "longitude": -77.9445132,
+    "price_level": null,
+    "opening_hours": null,
+    "attributes": {
+      "kind": "clinic",
+      "osm_tag": "amenity=clinic",
+      "amenity": "clinic",
+      "wheelchair": "yes",
+      "website": "https://www.urmc.rochester.edu/locations/orthopaedics-brockport",
+      "phone": "+1-585-275-5321",
+      "operator": "University of Rochester Medical Center",
+      "address": {
+        "city": "Brockport",
+        "housenumber": "156",
+        "postcode": "14420",
+        "state": "NY",
+        "street": "West Avenue"
+      }
+    },
+    "source_name": "OpenStreetMap",
+    "source_url": "https://www.openstreetmap.org/node/12695827409",
+    "source_ref": "osm:node/12695827409",
+    "verified_at": null,
+    "provenance": {
+      "collected_at": "2026-11-17T18:08:46.064320+00:00",
+      "source_data_timestamp": "2026-11-17T18:07:51Z",
+      "license": "ODbL — © OpenStreetMap contributors",
+      "verified_fields": [],
+      "missing_fields": [
+        "opening_hours"
+      ]
+    }
+  },
+  {
+    "name": "Walgreens",
+    "category": "service",
+    "description": null,
+    "latitude": 43.2196244,
+    "longitude": -77.9384825,
+    "price_level": null,
+    "opening_hours": null,
+    "attributes": {
+      "kind": "chemist",
+      "osm_tag": "shop=chemist",
+      "website": "https://www.walgreens.com/locator/walgreens-73+n+main+st-brockport-ny-14420/id=18074",
+      "brand": "Walgreens",
+      "address": {
+        "city": "Brockport",
+        "housenumber": "73",
+        "postcode": "14420",
+        "state": "NY",
+        "street": "North Main Street",
+        "unit": "1"
+      }
+    },
+    "source_name": "OpenStreetMap",
+    "source_url": "https://www.openstreetmap.org/way/750644526",
+    "source_ref": "osm:way/750644526",
+    "verified_at": null,
+    "provenance": {
+      "collected_at": "2026-11-17T18:08:46.064320+00:00",
+      "source_data_timestamp": "2026-11-17T18:07:51Z",
+      "license": "ODbL — © OpenStreetMap contributors",
+      "verified_fields": [],
+      "missing_fields": [
+        "opening_hours"
+      ]
+    }
+  },
+  {
+    "name": "Wegmans",
+    "category": "service",
+    "description": null,
+    "latitude": 43.2005242,
+    "longitude": -77.9475517,
+    "price_level": null,
+    "opening_hours": null,
+    "attributes": {
+      "kind": "supermarket",
+      "osm_tag": "shop=supermarket",
+      "operator": "Wegmans Food Markets",
+      "brand": "Wegmans",
+      "address": {
+        "city": "Brockport",
+        "housenumber": "6660",
+        "postcode": "14420",
+        "state": "NY",
+        "street": "Fourth Section Road"
+      }
+    },
+    "source_name": "OpenStreetMap",
+    "source_url": "https://www.openstreetmap.org/relation/15096743",
+    "source_ref": "osm:relation/15096743",
+    "verified_at": null,
+    "provenance": {
+      "collected_at": "2026-11-17T18:08:46.064320+00:00",
+      "source_data_timestamp": "2026-11-17T18:07:51Z",
+      "license": "ODbL — © OpenStreetMap contributors",
+      "verified_fields": [],
+      "missing_fields": [
+        "opening_hours"
+      ]
+    }
+  },
+  {
+    "name": "WellNow Urgent Care",
+    "category": "service",
+    "description": null,
+    "latitude": 43.1979269,
+    "longitude": -77.9449087,
+    "price_level": null,
+    "opening_hours": null,
+    "attributes": {
+      "kind": "clinic",
+      "osm_tag": "amenity=clinic",
+      "amenity": "clinic",
+      "brand": "WellNow Urgent Care"
+    },
+    "source_name": "OpenStreetMap",
+    "source_url": "https://www.openstreetmap.org/node/13899797062",
+    "source_ref": "osm:node/13899797062",
+    "verified_at": null,
+    "provenance": {
+      "collected_at": "2026-11-17T18:08:46.064320+00:00",
+      "source_data_timestamp": "2026-11-17T18:07:51Z",
+      "license": "ODbL — © OpenStreetMap contributors",
+      "verified_fields": [],
+      "missing_fields": [
+        "opening_hours"
       ]
     }
   },
@@ -609,6 +2386,8 @@
     "price_level": null,
     "opening_hours": null,
     "attributes": {
+      "kind": "fast_food",
+      "osm_tag": "amenity=fast_food",
       "amenity": "fast_food",
       "cuisine": [
         "burger"
@@ -628,8 +2407,8 @@
     "source_ref": "osm:node/8785886498",
     "verified_at": null,
     "provenance": {
-      "collected_at": "2026-11-11T17:37:37.018218+00:00",
-      "source_data_timestamp": "2026-11-11T17:36:26Z",
+      "collected_at": "2026-11-17T18:08:46.064320+00:00",
+      "source_data_timestamp": "2026-11-17T18:07:51Z",
       "license": "ODbL — © OpenStreetMap contributors",
       "verified_fields": [],
       "missing_fields": [

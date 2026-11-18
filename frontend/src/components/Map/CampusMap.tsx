@@ -113,7 +113,16 @@ export default function CampusMap({
         source: DEST_SOURCE,
         paint: {
           "circle-radius": ["case", ["get", "selected"], 10, 7],
-          "circle-color": ["match", ["get", "category"], "library", "#7c3aed", "#dc2626"],
+          "circle-color": [
+            "match",
+            ["get", "category"],
+            "library", "#7c3aed",
+            "service", "#2563eb",
+            "recreation", "#ea580c",
+            "campus_building", "#00533e",
+            "residence", "#64748b",
+            "#dc2626", // food and anything else
+          ],
           "circle-stroke-color": "#ffffff",
           "circle-stroke-width": ["case", ["get", "selected"], 3, 2],
         },

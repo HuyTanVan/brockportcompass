@@ -1,0 +1,3539 @@
+[
+  {
+    "name": "Abbott's Frozen Custard",
+    "category": "food",
+    "description": null,
+    "latitude": 43.2044186,
+    "longitude": -77.9422352,
+    "price_level": 1,
+    "opening_hours": null,
+    "attributes": {
+      "kind": "ice_cream",
+      "osm_tag": "amenity=ice_cream",
+      "amenity": "ice_cream",
+      "brand": "Abbott's Frozen Custard",
+      "short_name": "Abbott's",
+      "address": {
+        "city": "Brockport",
+        "housenumber": "4599",
+        "postcode": "14420",
+        "state": "NY",
+        "street": "Lake Road"
+      },
+      "cuisine": [
+        "frozen_custard",
+        "ice_cream"
+      ],
+      "notes": "4599 Lake Rd S. Listings disagree on hours, and Abbott's stands are usually seasonal. Could not confirm November hours; check before going.",
+      "checked_source": "Business listings (roadtrippers, birdeye, trip.com)"
+    },
+    "source_name": "OpenStreetMap",
+    "source_url": "https://www.openstreetmap.org/way/1088014350",
+    "source_ref": "osm:way/1088014350",
+    "verified_at": "2026-11-17T00:00:00+00:00",
+    "provenance": {
+      "collected_at": "2026-11-17T18:08:46.064320+00:00",
+      "source_data_timestamp": "2026-11-17T18:07:51Z",
+      "license": "ODbL — © OpenStreetMap contributors",
+      "verified_fields": [
+        "cuisine",
+        "price_level"
+      ],
+      "missing_fields": [
+        "opening_hours"
+      ],
+      "manual": {
+        "status": "yes",
+        "source": "Business listings (roadtrippers, birdeye, trip.com)",
+        "date_checked": "2026-11-17T00:00:00+00:00"
+      }
+    }
+  },
+  {
+    "name": "Aldi",
+    "category": "service",
+    "description": null,
+    "latitude": 43.1949607,
+    "longitude": -77.9456014,
+    "price_level": null,
+    "opening_hours": {
+      "format": "osm",
+      "raw": "Mo-Su 09:00-20:00"
+    },
+    "attributes": {
+      "kind": "supermarket",
+      "osm_tag": "shop=supermarket",
+      "delivery": "yes",
+      "website": "https://stores.aldi.us/ny/brockport/4899-lake-road",
+      "phone": "+1 833-746-5088",
+      "brand": "Aldi",
+      "address": {
+        "city": "Brockport",
+        "county": "Monroe, NY",
+        "housenumber": "4899",
+        "postcode": "14420-2460",
+        "state": "NY",
+        "street": "Lake Road"
+      },
+      "services_offered": [
+        "Groceries",
+        "SNAP/EBT accepted at ALDI stores"
+      ],
+      "notes": "4899 Lake Rd, Suite T3. A recent store list shows 9am-8pm daily, which differs from the OSM hours (Tu/Th 8:30am). Not checked on aldi.us.",
+      "checked_source": "storelocators.com (ALDI list); OSM"
+    },
+    "source_name": "OpenStreetMap",
+    "source_url": "https://www.openstreetmap.org/way/953616695",
+    "source_ref": "osm:way/953616695",
+    "verified_at": "2026-11-17T00:00:00+00:00",
+    "provenance": {
+      "collected_at": "2026-11-17T18:08:46.064320+00:00",
+      "source_data_timestamp": "2026-11-17T18:07:51Z",
+      "license": "ODbL — © OpenStreetMap contributors",
+      "verified_fields": [
+        "opening_hours",
+        "services_offered"
+      ],
+      "missing_fields": [],
+      "manual": {
+        "status": "yes",
+        "source": "storelocators.com (ALDI list); OSM",
+        "date_checked": "2026-11-17T00:00:00+00:00"
+      }
+    }
+  },
+  {
+    "name": "Allen Administration Building",
+    "category": "campus_building",
+    "description": null,
+    "latitude": 43.2100073,
+    "longitude": -77.9521307,
+    "price_level": null,
+    "opening_hours": null,
+    "attributes": {
+      "kind": "university",
+      "osm_tag": "building=university",
+      "address": {
+        "city": "Brockport",
+        "housenumber": "350",
+        "postcode": "14420",
+        "state": "NY",
+        "street": "New Campus Drive"
+      },
+      "accessibility_notes": "All-gender restrooms (2), first floor, multi-stall",
+      "services_offered": [
+        "Office of the President",
+        "Provost",
+        "Equity, Diversity & Inclusion",
+        "Human Resources",
+        "other admin offices"
+      ],
+      "notes": "Built 1973. Admin building, not a public hangout.",
+      "checked_source": "SUNY Brockport campus map (webapp.brockport.edu/map data)"
+    },
+    "source_name": "OpenStreetMap",
+    "source_url": "https://www.openstreetmap.org/way/569122973",
+    "source_ref": "osm:way/569122973",
+    "verified_at": "2026-11-17T00:00:00+00:00",
+    "provenance": {
+      "collected_at": "2026-11-17T18:08:46.064320+00:00",
+      "source_data_timestamp": "2026-11-17T18:07:51Z",
+      "license": "ODbL — © OpenStreetMap contributors",
+      "verified_fields": [
+        "accessibility_notes",
+        "services_offered"
+      ],
+      "missing_fields": [
+        "opening_hours"
+      ],
+      "manual": {
+        "status": "yes",
+        "source": "SUNY Brockport campus map (webapp.brockport.edu/map data)",
+        "date_checked": "2026-11-17T00:00:00+00:00"
+      }
+    }
+  },
+  {
+    "name": "Alumni House",
+    "category": "campus_building",
+    "description": null,
+    "latitude": 43.2116149,
+    "longitude": -77.943144,
+    "price_level": null,
+    "opening_hours": null,
+    "attributes": {
+      "kind": "university",
+      "osm_tag": "building=university",
+      "website": "https://www.brockport.edu/alumni/about-us/alumni-house/",
+      "alt_name": "Edward Harrison House",
+      "services_offered": [
+        "Alumni Association",
+        "event space (house and grounds)"
+      ],
+      "notes": "1860s Victorian home; used for alumni and community events.",
+      "checked_source": "SUNY Brockport campus map (webapp.brockport.edu/map data)"
+    },
+    "source_name": "OpenStreetMap",
+    "source_url": "https://www.openstreetmap.org/way/569122975",
+    "source_ref": "osm:way/569122975",
+    "verified_at": "2026-11-17T00:00:00+00:00",
+    "provenance": {
+      "collected_at": "2026-11-17T18:08:46.064320+00:00",
+      "source_data_timestamp": "2026-11-17T18:07:51Z",
+      "license": "ODbL — © OpenStreetMap contributors",
+      "verified_fields": [
+        "services_offered"
+      ],
+      "missing_fields": [
+        "opening_hours"
+      ],
+      "manual": {
+        "status": "yes",
+        "source": "SUNY Brockport campus map (webapp.brockport.edu/map data)",
+        "date_checked": "2026-11-17T00:00:00+00:00"
+      }
+    }
+  },
+  {
+    "name": "Benedict Hall",
+    "category": "residence",
+    "description": null,
+    "latitude": 43.211551,
+    "longitude": -77.9527892,
+    "price_level": null,
+    "opening_hours": null,
+    "attributes": {
+      "kind": "dormitory",
+      "osm_tag": "building=dormitory",
+      "address": {
+        "city": "Brockport",
+        "door": "Rooms A,B",
+        "flats": "101-108;124-132;201-209;224-232;301-309;324-332",
+        "floor": "Floor 1;Floor 2;Floor 3",
+        "housenumber": "320",
+        "postcode": "14420",
+        "state": "NY",
+        "street": "Residence Drive"
+      },
+      "accessibility_notes": "All-gender restrooms (2), lobby, single-user",
+      "notes": "Suite-style (two bedrooms share a living room; 4 students per bathroom). Returning students. Built 1965.",
+      "checked_source": "SUNY Brockport campus map (webapp.brockport.edu/map data)"
+    },
+    "source_name": "OpenStreetMap",
+    "source_url": "https://www.openstreetmap.org/way/569122998",
+    "source_ref": "osm:way/569122998",
+    "verified_at": "2026-11-17T00:00:00+00:00",
+    "provenance": {
+      "collected_at": "2026-11-17T18:08:46.064320+00:00",
+      "source_data_timestamp": "2026-11-17T18:07:51Z",
+      "license": "ODbL — © OpenStreetMap contributors",
+      "verified_fields": [
+        "accessibility_notes"
+      ],
+      "missing_fields": [
+        "opening_hours"
+      ],
+      "manual": {
+        "status": "yes",
+        "source": "SUNY Brockport campus map (webapp.brockport.edu/map data)",
+        "date_checked": "2026-11-17T00:00:00+00:00"
+      }
+    }
+  },
+  {
+    "name": "Bill Gray's Brockport Tap Room",
+    "category": "food",
+    "description": null,
+    "latitude": 43.2029174,
+    "longitude": -77.9435704,
+    "price_level": 1,
+    "opening_hours": null,
+    "attributes": {
+      "kind": "restaurant",
+      "osm_tag": "amenity=restaurant",
+      "amenity": "restaurant",
+      "cuisine": [
+        "burger",
+        "american",
+        "sports_bar"
+      ],
+      "website": "https://www.billgrays.com/index.cfm?Page=Brockport",
+      "phone": "+1 585-431-0079",
+      "brand": "Bill Gray's",
+      "address": {
+        "city": "Brockport",
+        "housenumber": "4647",
+        "postcode": "14420",
+        "state": "NY",
+        "street": "Lake Road"
+      },
+      "osm_name": "Bill Gray's",
+      "notes": "4655 Lake Rd S, (585) 431-0079. Birdeye shows Mon-Tue 11am-9pm; other days not confirmed.",
+      "checked_source": "Birdeye listing; restaurantji"
+    },
+    "source_name": "OpenStreetMap",
+    "source_url": "https://www.openstreetmap.org/node/11957733314",
+    "source_ref": "osm:node/11957733314",
+    "verified_at": "2026-11-17T00:00:00+00:00",
+    "provenance": {
+      "collected_at": "2026-11-17T18:08:46.064320+00:00",
+      "source_data_timestamp": "2026-11-17T18:07:51Z",
+      "license": "ODbL — © OpenStreetMap contributors",
+      "verified_fields": [
+        "cuisine",
+        "name",
+        "price_level"
+      ],
+      "missing_fields": [
+        "opening_hours"
+      ],
+      "manual": {
+        "status": "yes",
+        "source": "Birdeye listing; restaurantji",
+        "date_checked": "2026-11-17T00:00:00+00:00"
+      }
+    }
+  },
+  {
+    "name": "Bramley Hall",
+    "category": "residence",
+    "description": null,
+    "latitude": 43.2113696,
+    "longitude": -77.9547266,
+    "price_level": null,
+    "opening_hours": null,
+    "attributes": {
+      "kind": "dormitory",
+      "osm_tag": "building=dormitory",
+      "address": {
+        "city": "Brockport",
+        "door": "Rooms A,B,C",
+        "flats": "1001-1004;701-704;301-304;801-804;601-604;901-904;501-504;401-404;201-204",
+        "floor": "Floor 10;Floor 7;Floor 3;Floor 8;Floor 6;Floor 9;Floor 5;Floor 4;Floor 2",
+        "housenumber": "420",
+        "postcode": "14420",
+        "state": "NY",
+        "street": "Residence Drive"
+      },
+      "accessibility_notes": "All-gender restrooms (2), lobby, single-user",
+      "notes": "High-rise, upperclass. Six-person suites. Built 1968.",
+      "checked_source": "SUNY Brockport campus map (webapp.brockport.edu/map data)"
+    },
+    "source_name": "OpenStreetMap",
+    "source_url": "https://www.openstreetmap.org/way/569123000",
+    "source_ref": "osm:way/569123000",
+    "verified_at": "2026-11-17T00:00:00+00:00",
+    "provenance": {
+      "collected_at": "2026-11-17T18:08:46.064320+00:00",
+      "source_data_timestamp": "2026-11-17T18:07:51Z",
+      "license": "ODbL — © OpenStreetMap contributors",
+      "verified_fields": [
+        "accessibility_notes"
+      ],
+      "missing_fields": [
+        "opening_hours"
+      ],
+      "manual": {
+        "status": "yes",
+        "source": "SUNY Brockport campus map (webapp.brockport.edu/map data)",
+        "date_checked": "2026-11-17T00:00:00+00:00"
+      }
+    }
+  },
+  {
+    "name": "Briggs Hall",
+    "category": "residence",
+    "description": null,
+    "latitude": 43.2115398,
+    "longitude": -77.9543616,
+    "price_level": null,
+    "opening_hours": null,
+    "attributes": {
+      "kind": "dormitory",
+      "osm_tag": "building=dormitory",
+      "address": {
+        "city": "Brockport",
+        "door": "Rooms A,B,C",
+        "flats": "701-704;901-904;201-204;501-504;601-604;801-804;301-304;1001-1004;401-404",
+        "floor": "Floor 7;Floor 9;Floor 2;Floor 5;Floor 6;Floor 8;Floor 3;Floor 10;Floor 4",
+        "housenumber": "400;420",
+        "postcode": "14420",
+        "state": "NY",
+        "street": "Residence Drive"
+      },
+      "accessibility_notes": "All-gender restrooms (2), lobby, single-user",
+      "notes": "High-rise, upperclass. Six-person suites. Built 1968.",
+      "checked_source": "SUNY Brockport campus map (webapp.brockport.edu/map data)"
+    },
+    "source_name": "OpenStreetMap",
+    "source_url": "https://www.openstreetmap.org/way/569123002",
+    "source_ref": "osm:way/569123002",
+    "verified_at": "2026-11-17T00:00:00+00:00",
+    "provenance": {
+      "collected_at": "2026-11-17T18:08:46.064320+00:00",
+      "source_data_timestamp": "2026-11-17T18:07:51Z",
+      "license": "ODbL — © OpenStreetMap contributors",
+      "verified_fields": [
+        "accessibility_notes"
+      ],
+      "missing_fields": [
+        "opening_hours"
+      ],
+      "manual": {
+        "status": "yes",
+        "source": "SUNY Brockport campus map (webapp.brockport.edu/map data)",
+        "date_checked": "2026-11-17T00:00:00+00:00"
+      }
+    }
+  },
+  {
+    "name": "Brockport Post Office",
+    "category": "service",
+    "description": null,
+    "latitude": 43.216269,
+    "longitude": -77.9386674,
+    "price_level": null,
+    "opening_hours": {
+      "format": "osm",
+      "raw": "Mo-Fr 08:30-17:00; Sa 09:00-14:00; Su off"
+    },
+    "attributes": {
+      "kind": "post_office",
+      "osm_tag": "amenity=post_office",
+      "amenity": "post_office",
+      "website": "https://tools.usps.com/locations/details/1355953",
+      "operator": "United States Postal Service",
+      "short_name": "USPS",
+      "address": {
+        "city": "Brockport",
+        "housenumber": "14",
+        "postcode": "14420",
+        "state": "NY",
+        "street": "Main Street"
+      },
+      "accessibility_notes": "USPS says to call the Post Office about facility accessibility; street parking",
+      "services_offered": [
+        "Mail and packages",
+        "passports",
+        "money orders",
+        "PO boxes"
+      ],
+      "notes": "14 Main St, 585-637-4400.",
+      "checked_source": "tools.usps.com (location 1355953)"
+    },
+    "source_name": "OpenStreetMap",
+    "source_url": "https://www.openstreetmap.org/way/1006814810",
+    "source_ref": "osm:way/1006814810",
+    "verified_at": "2026-11-17T00:00:00+00:00",
+    "provenance": {
+      "collected_at": "2026-11-17T18:08:46.064320+00:00",
+      "source_data_timestamp": "2026-11-17T18:07:51Z",
+      "license": "ODbL — © OpenStreetMap contributors",
+      "verified_fields": [
+        "accessibility_notes",
+        "opening_hours",
+        "services_offered"
+      ],
+      "missing_fields": [],
+      "manual": {
+        "status": "yes",
+        "source": "tools.usps.com (location 1355953)",
+        "date_checked": "2026-11-17T00:00:00+00:00"
+      }
+    }
+  },
+  {
+    "name": "Brockway Hall (Brockway Dining Hall)",
+    "category": "food",
+    "description": null,
+    "latitude": 43.2113806,
+    "longitude": -77.9488443,
+    "price_level": null,
+    "opening_hours": {
+      "format": "osm",
+      "raw": "Mo-Th 07:15-19:30; Fr 07:15-14:00"
+    },
+    "attributes": {
+      "kind": "food_court",
+      "osm_tag": "amenity=food_court",
+      "amenity": "food_court",
+      "outdoor_seating": "yes",
+      "operator": "BASC",
+      "address": {
+        "city": "Brockport",
+        "housenumber": "210",
+        "postcode": "14420",
+        "state": "NY",
+        "street": "Residence Drive"
+      },
+      "osm_name": "Brockway Hall",
+      "cuisine": [
+        "campus_dining"
+      ],
+      "accessibility_notes": "All-gender restroom (1), first floor, single-user",
+      "services_offered": [
+        "Brockway Dining Hall, second floor"
+      ],
+      "notes": "Run by BASC. Thanksgiving: Nov 24 7:15am-6pm; closed Nov 25-29. Weekend hours not listed (appears closed).",
+      "checked_source": "basc1.org Locations & Hours; SUNY Brockport campus map (webapp.brockport.edu/map data)"
+    },
+    "source_name": "OpenStreetMap",
+    "source_url": "https://www.openstreetmap.org/way/569122988",
+    "source_ref": "osm:way/569122988",
+    "verified_at": "2026-11-17T00:00:00+00:00",
+    "provenance": {
+      "collected_at": "2026-11-17T18:08:46.064320+00:00",
+      "source_data_timestamp": "2026-11-17T18:07:51Z",
+      "license": "ODbL — © OpenStreetMap contributors",
+      "verified_fields": [
+        "accessibility_notes",
+        "cuisine",
+        "name",
+        "opening_hours",
+        "services_offered"
+      ],
+      "missing_fields": [
+        "price_level"
+      ],
+      "manual": {
+        "status": "yes",
+        "source": "basc1.org Locations & Hours; SUNY Brockport campus map (webapp.brockport.edu/map data)",
+        "date_checked": "2026-11-17T00:00:00+00:00"
+      }
+    }
+  },
+  {
+    "name": "Burger King",
+    "category": "food",
+    "description": null,
+    "latitude": 43.1979675,
+    "longitude": -77.9371355,
+    "price_level": 1,
+    "opening_hours": null,
+    "attributes": {
+      "kind": "fast_food",
+      "osm_tag": "amenity=fast_food",
+      "amenity": "fast_food",
+      "cuisine": [
+        "burger"
+      ],
+      "takeaway": "yes",
+      "brand": "Burger King",
+      "notes": "Listed as 6375 Brockport-Spencerport Rd. Hours not confirmed (Uber Eats shows availability from 7:30am).",
+      "checked_source": "Uber Eats listing"
+    },
+    "source_name": "OpenStreetMap",
+    "source_url": "https://www.openstreetmap.org/node/13899797091",
+    "source_ref": "osm:node/13899797091",
+    "verified_at": "2026-11-17T00:00:00+00:00",
+    "provenance": {
+      "collected_at": "2026-11-17T18:08:46.064320+00:00",
+      "source_data_timestamp": "2026-11-17T18:07:51Z",
+      "license": "ODbL — © OpenStreetMap contributors",
+      "verified_fields": [
+        "cuisine",
+        "price_level"
+      ],
+      "missing_fields": [
+        "opening_hours"
+      ],
+      "manual": {
+        "status": "yes",
+        "source": "Uber Eats listing",
+        "date_checked": "2026-11-17T00:00:00+00:00"
+      }
+    }
+  },
+  {
+    "name": "Burlingame House",
+    "category": "campus_building",
+    "description": null,
+    "latitude": 43.2134468,
+    "longitude": -77.9495764,
+    "price_level": null,
+    "opening_hours": null,
+    "attributes": {
+      "kind": "university",
+      "osm_tag": "building=university",
+      "address": {
+        "city": "Brockport",
+        "housenumber": "230",
+        "postcode": "14420",
+        "state": "NY",
+        "street": "Holley Street"
+      },
+      "notes": "Not listed on the campus map. Could not confirm current use; check with the university.",
+      "checked_source": "SUNY Brockport campus map (webapp.brockport.edu/map data)"
+    },
+    "source_name": "OpenStreetMap",
+    "source_url": "https://www.openstreetmap.org/way/1060149465",
+    "source_ref": "osm:way/1060149465",
+    "verified_at": null,
+    "provenance": {
+      "collected_at": "2026-11-17T18:08:46.064320+00:00",
+      "source_data_timestamp": "2026-11-17T18:07:51Z",
+      "license": "ODbL — © OpenStreetMap contributors",
+      "verified_fields": [],
+      "missing_fields": [
+        "opening_hours"
+      ],
+      "manual": {
+        "status": "unverified",
+        "source": "SUNY Brockport campus map (webapp.brockport.edu/map data)",
+        "date_checked": "2026-11-17T00:00:00+00:00"
+      }
+    }
+  },
+  {
+    "name": "Canandaigua National Bank & Trust",
+    "category": "service",
+    "description": null,
+    "latitude": 43.1990893,
+    "longitude": -77.9441136,
+    "price_level": null,
+    "opening_hours": {
+      "format": "osm",
+      "raw": "Mo-Th unknown; Fr 09:00-17:00; Sa 09:00-13:00"
+    },
+    "attributes": {
+      "kind": "bank",
+      "osm_tag": "amenity=bank",
+      "amenity": "bank",
+      "website": "https://www.cnbank.com/Your_Bank/Locations/Branch_Pages/Brockport/",
+      "brand": "Canandaigua National Bank & Trust",
+      "address": {
+        "city": "Brockport",
+        "housenumber": "4765",
+        "postcode": "14420",
+        "state": "NY",
+        "street": "Lake Road"
+      },
+      "services_offered": [
+        "Full-service bank branch"
+      ],
+      "notes": "CNB Brockport Community Office, 4765 Lake Rd (Wegmans Plaza), 585-851-0900. Mon-Thu hours not confirmed (branch opens 9am).",
+      "checked_source": "bankbranchlocator.com; westsidenews"
+    },
+    "source_name": "OpenStreetMap",
+    "source_url": "https://www.openstreetmap.org/relation/15096748",
+    "source_ref": "osm:relation/15096748",
+    "verified_at": "2026-11-17T00:00:00+00:00",
+    "provenance": {
+      "collected_at": "2026-11-17T18:08:46.064320+00:00",
+      "source_data_timestamp": "2026-11-17T18:07:51Z",
+      "license": "ODbL — © OpenStreetMap contributors",
+      "verified_fields": [
+        "opening_hours",
+        "services_offered"
+      ],
+      "missing_fields": [],
+      "manual": {
+        "status": "yes",
+        "source": "bankbranchlocator.com; westsidenews",
+        "date_checked": "2026-11-17T00:00:00+00:00"
+      }
+    }
+  },
+  {
+    "name": "Chapman Service Center",
+    "category": "campus_building",
+    "description": null,
+    "latitude": 43.2137209,
+    "longitude": -77.9561238,
+    "price_level": null,
+    "opening_hours": null,
+    "attributes": {
+      "kind": "university",
+      "osm_tag": "building=university",
+      "address": {
+        "city": "Brockport",
+        "housenumber": "382",
+        "postcode": "14420",
+        "state": "NY",
+        "street": "Holley Street"
+      },
+      "services_offered": [
+        "Facilities & Grounds operations"
+      ],
+      "notes": "Entrance to the pedestrian bridge over the canal is behind the building. Not student-facing.",
+      "checked_source": "SUNY Brockport campus map (webapp.brockport.edu/map data)"
+    },
+    "source_name": "OpenStreetMap",
+    "source_url": "https://www.openstreetmap.org/way/569122924",
+    "source_ref": "osm:way/569122924",
+    "verified_at": "2026-11-17T00:00:00+00:00",
+    "provenance": {
+      "collected_at": "2026-11-17T18:08:46.064320+00:00",
+      "source_data_timestamp": "2026-11-17T18:07:51Z",
+      "license": "ODbL — © OpenStreetMap contributors",
+      "verified_fields": [
+        "services_offered"
+      ],
+      "missing_fields": [
+        "opening_hours"
+      ],
+      "manual": {
+        "status": "yes",
+        "source": "SUNY Brockport campus map (webapp.brockport.edu/map data)",
+        "date_checked": "2026-11-17T00:00:00+00:00"
+      }
+    }
+  },
+  {
+    "name": "College Suites",
+    "category": "residence",
+    "description": null,
+    "latitude": 43.2099001,
+    "longitude": -77.9693065,
+    "price_level": null,
+    "opening_hours": null,
+    "attributes": {
+      "kind": "dormitory",
+      "osm_tag": "building=dormitory",
+      "notes": "Not on the SUNY Brockport campus map, which lists the 'Student Townhomes' (Buildings 1-8 + Community Center) instead. College Suites is about 1.3 km west of campus; check whether it is a private off-campus complex."
+    },
+    "source_name": "OpenStreetMap",
+    "source_url": "https://www.openstreetmap.org/relation/6655559",
+    "source_ref": "osm:relation/6655559",
+    "verified_at": null,
+    "provenance": {
+      "collected_at": "2026-11-17T18:08:46.064320+00:00",
+      "source_data_timestamp": "2026-11-17T18:07:51Z",
+      "license": "ODbL — © OpenStreetMap contributors",
+      "verified_fields": [],
+      "missing_fields": [
+        "opening_hours"
+      ],
+      "manual": {
+        "status": "unverified",
+        "source": null,
+        "date_checked": "2026-11-17T00:00:00+00:00"
+      }
+    }
+  },
+  {
+    "name": "Commissary",
+    "category": "campus_building",
+    "description": null,
+    "latitude": 43.2132364,
+    "longitude": -77.95624,
+    "price_level": null,
+    "opening_hours": null,
+    "attributes": {
+      "kind": "university",
+      "osm_tag": "building=university",
+      "address": {
+        "city": "Brockport",
+        "housenumber": "380",
+        "postcode": "14420",
+        "state": "NY",
+        "street": "Holley Street"
+      },
+      "services_offered": [
+        "Facilities Maintenance Operations",
+        "Facilities Planning & Construction",
+        "state vehicle management"
+      ],
+      "notes": "Not student-facing.",
+      "checked_source": "SUNY Brockport campus map (webapp.brockport.edu/map data)"
+    },
+    "source_name": "OpenStreetMap",
+    "source_url": "https://www.openstreetmap.org/way/569122925",
+    "source_ref": "osm:way/569122925",
+    "verified_at": "2026-11-17T00:00:00+00:00",
+    "provenance": {
+      "collected_at": "2026-11-17T18:08:46.064320+00:00",
+      "source_data_timestamp": "2026-11-17T18:07:51Z",
+      "license": "ODbL — © OpenStreetMap contributors",
+      "verified_fields": [
+        "services_offered"
+      ],
+      "missing_fields": [
+        "opening_hours"
+      ],
+      "manual": {
+        "status": "yes",
+        "source": "SUNY Brockport campus map (webapp.brockport.edu/map data)",
+        "date_checked": "2026-11-17T00:00:00+00:00"
+      }
+    }
+  },
+  {
+    "name": "Conrad Welcome Center",
+    "category": "campus_building",
+    "description": null,
+    "latitude": 43.2098951,
+    "longitude": -77.9566916,
+    "price_level": null,
+    "opening_hours": null,
+    "attributes": {
+      "kind": "university",
+      "osm_tag": "building=university",
+      "address": {
+        "city": "Brockport",
+        "housenumber": "446",
+        "postcode": "14420",
+        "state": "NY",
+        "street": "New Campus Drive"
+      },
+      "accessibility_notes": "All-gender restrooms (2), lobby, single-user",
+      "services_offered": [
+        "Visitor parking passes",
+        "parking info and directions"
+      ],
+      "notes": "Students/staff buy permits online; visitors can use a meter or get a pass here.",
+      "checked_source": "SUNY Brockport campus map (webapp.brockport.edu/map data)"
+    },
+    "source_name": "OpenStreetMap",
+    "source_url": "https://www.openstreetmap.org/way/569122963",
+    "source_ref": "osm:way/569122963",
+    "verified_at": "2026-11-17T00:00:00+00:00",
+    "provenance": {
+      "collected_at": "2026-11-17T18:08:46.064320+00:00",
+      "source_data_timestamp": "2026-11-17T18:07:51Z",
+      "license": "ODbL — © OpenStreetMap contributors",
+      "verified_fields": [
+        "accessibility_notes",
+        "services_offered"
+      ],
+      "missing_fields": [
+        "opening_hours"
+      ],
+      "manual": {
+        "status": "yes",
+        "source": "SUNY Brockport campus map (webapp.brockport.edu/map data)",
+        "date_checked": "2026-11-17T00:00:00+00:00"
+      }
+    }
+  },
+  {
+    "name": "Cooper Hall",
+    "category": "campus_building",
+    "description": null,
+    "latitude": 43.2099011,
+    "longitude": -77.9470108,
+    "price_level": null,
+    "opening_hours": null,
+    "attributes": {
+      "kind": "university",
+      "osm_tag": "building=university",
+      "address": {
+        "city": "Brockport",
+        "housenumber": "200",
+        "postcode": "14420",
+        "state": "NY",
+        "street": "New Campus Drive"
+      },
+      "accessibility_notes": "All-gender restrooms (2), ground floor near vending, single-user",
+      "services_offered": [
+        "Academic departments and offices",
+        "New York Room event space"
+      ],
+      "notes": "Former Campus School (closed 1981).",
+      "checked_source": "SUNY Brockport campus map (webapp.brockport.edu/map data)"
+    },
+    "source_name": "OpenStreetMap",
+    "source_url": "https://www.openstreetmap.org/way/569122974",
+    "source_ref": "osm:way/569122974",
+    "verified_at": "2026-11-17T00:00:00+00:00",
+    "provenance": {
+      "collected_at": "2026-11-17T18:08:46.064320+00:00",
+      "source_data_timestamp": "2026-11-17T18:07:51Z",
+      "license": "ODbL — © OpenStreetMap contributors",
+      "verified_fields": [
+        "accessibility_notes",
+        "services_offered"
+      ],
+      "missing_fields": [
+        "opening_hours"
+      ],
+      "manual": {
+        "status": "yes",
+        "source": "SUNY Brockport campus map (webapp.brockport.edu/map data)",
+        "date_checked": "2026-11-17T00:00:00+00:00"
+      }
+    }
+  },
+  {
+    "name": "CVS Pharmacy",
+    "category": "service",
+    "description": null,
+    "latitude": 43.1988481,
+    "longitude": -77.9425553,
+    "price_level": null,
+    "opening_hours": {
+      "format": "osm",
+      "raw": "Mo-Fr 09:00-20:00; Sa,Su 10:00-17:00"
+    },
+    "attributes": {
+      "kind": "chemist",
+      "osm_tag": "shop=chemist",
+      "website": "https://www.cvs.com/store-locator/brockport-ny-pharmacies/6510-brockport-spencerport-rd-brockport-ny-14420/storeid=5123",
+      "brand": "CVS Pharmacy",
+      "short_name": "CVS",
+      "address": {
+        "city": "Brockport",
+        "housenumber": "6510",
+        "postcode": "14420",
+        "state": "NY",
+        "street": "Brockport-Spencerport Road"
+      },
+      "services_offered": [
+        "Pharmacy",
+        "retail",
+        "delivery"
+      ],
+      "notes": "6510 Brockport-Spencerport Rd, (585) 637-7705. These are PHARMACY hours (closed 1:30-2pm for lunch). Store hours not confirmed.",
+      "checked_source": "WellRx; RxLess; Birdeye"
+    },
+    "source_name": "OpenStreetMap",
+    "source_url": "https://www.openstreetmap.org/way/1133349450",
+    "source_ref": "osm:way/1133349450",
+    "verified_at": "2026-11-17T00:00:00+00:00",
+    "provenance": {
+      "collected_at": "2026-11-17T18:08:46.064320+00:00",
+      "source_data_timestamp": "2026-11-17T18:07:51Z",
+      "license": "ODbL — © OpenStreetMap contributors",
+      "verified_fields": [
+        "opening_hours",
+        "services_offered"
+      ],
+      "missing_fields": [],
+      "manual": {
+        "status": "yes",
+        "source": "WellRx; RxLess; Birdeye",
+        "date_checked": "2026-11-17T00:00:00+00:00"
+      }
+    }
+  },
+  {
+    "name": "Dailey Hall",
+    "category": "campus_building",
+    "description": null,
+    "latitude": 43.2123623,
+    "longitude": -77.9519243,
+    "price_level": null,
+    "opening_hours": null,
+    "attributes": {
+      "kind": "university",
+      "osm_tag": "building=university",
+      "address": {
+        "city": "Brockport",
+        "housenumber": "271",
+        "postcode": "14420",
+        "state": "NY",
+        "street": "Holley Street"
+      },
+      "accessibility_notes": "All-gender restrooms (2), near elevator, single-user",
+      "services_offered": [
+        "Career Design Center",
+        "EOP",
+        "Student Employment",
+        "Health Promotion & Prevention Education",
+        "The Pantry (food pantry)"
+      ],
+      "notes": "The Pantry: Mon-Fri when campus is open (Spring 2026 posted 9am-5pm; delivery Wednesdays 2-5pm). Check @brockport_pantry for current hours.",
+      "checked_source": "SUNY Brockport campus map (webapp.brockport.edu/map data); brockport.edu Pantry page"
+    },
+    "source_name": "OpenStreetMap",
+    "source_url": "https://www.openstreetmap.org/way/569122993",
+    "source_ref": "osm:way/569122993",
+    "verified_at": "2026-11-17T00:00:00+00:00",
+    "provenance": {
+      "collected_at": "2026-11-17T18:08:46.064320+00:00",
+      "source_data_timestamp": "2026-11-17T18:07:51Z",
+      "license": "ODbL — © OpenStreetMap contributors",
+      "verified_fields": [
+        "accessibility_notes",
+        "services_offered"
+      ],
+      "missing_fields": [
+        "opening_hours"
+      ],
+      "manual": {
+        "status": "yes",
+        "source": "SUNY Brockport campus map (webapp.brockport.edu/map data); brockport.edu Pantry page",
+        "date_checked": "2026-11-17T00:00:00+00:00"
+      }
+    }
+  },
+  {
+    "name": "Dobson Hall",
+    "category": "residence",
+    "description": null,
+    "latitude": 43.211551,
+    "longitude": -77.953677,
+    "price_level": null,
+    "opening_hours": null,
+    "attributes": {
+      "kind": "dormitory",
+      "osm_tag": "building=dormitory",
+      "address": {
+        "city": "Brockport",
+        "door": "Rooms A,B",
+        "flats": "1101;1128;1102-1109;1124-1127;1129-1132;1202-1209;1224-1227;1229-1232;1201;1228;1301;1328;1302-1309;1324-1327;1329-1332",
+        "floor": "Floor 1;Floor 2;Floor 3",
+        "housenumber": "330",
+        "postcode": "14420",
+        "state": "NY",
+        "street": "Residence Drive"
+      },
+      "accessibility_notes": "All-gender restrooms (2), lobby, single-user",
+      "notes": "Suite-style; returning students. Built 1965.",
+      "checked_source": "SUNY Brockport campus map (webapp.brockport.edu/map data)"
+    },
+    "source_name": "OpenStreetMap",
+    "source_url": "https://www.openstreetmap.org/way/569122999",
+    "source_ref": "osm:way/569122999",
+    "verified_at": "2026-11-17T00:00:00+00:00",
+    "provenance": {
+      "collected_at": "2026-11-17T18:08:46.064320+00:00",
+      "source_data_timestamp": "2026-11-17T18:07:51Z",
+      "license": "ODbL — © OpenStreetMap contributors",
+      "verified_fields": [
+        "accessibility_notes"
+      ],
+      "missing_fields": [
+        "opening_hours"
+      ],
+      "manual": {
+        "status": "yes",
+        "source": "SUNY Brockport campus map (webapp.brockport.edu/map data)",
+        "date_checked": "2026-11-17T00:00:00+00:00"
+      }
+    }
+  },
+  {
+    "name": "Drake Memorial Library",
+    "category": "library",
+    "description": null,
+    "latitude": 43.2097797,
+    "longitude": -77.9511973,
+    "price_level": null,
+    "opening_hours": {
+      "format": "osm",
+      "raw": "Mo-Th 07:45-23:00; Fr 07:45-17:00; Sa 12:00-17:00; Su 12:00-20:00"
+    },
+    "attributes": {
+      "kind": "library",
+      "osm_tag": "amenity=library",
+      "amenity": "library",
+      "operator": "State University of New York at Brockport",
+      "address": {
+        "city": "Brockport",
+        "housenumber": "330",
+        "postcode": "14420",
+        "state": "NY",
+        "street": "New Campus Drive"
+      },
+      "wheelchair": "yes",
+      "accessibility_notes": "New ground-floor accessible entrance (opened Spring 2026; closes earlier than the building for now). Family/single all-gender restroom and diaper-changing station, 1st floor near Raj Madan Cafe",
+      "study_space": "yes",
+      "study_notes": "Quiet meeting and study rooms, computer labs (226 computers), individual stations; rooms bookable via LibCal",
+      "services_offered": [
+        "IT Service Desk",
+        "Rose Archives",
+        "research help",
+        "Raj Madan Cafe (Mo-Th 7:45am-4pm, Fr 7:45am-2:30pm)"
+      ],
+      "notes": "Thanksgiving week: Nov 24 7:45am-9pm, Nov 25 8am-4pm, closed Nov 26-28, Nov 29 12pm-8pm.",
+      "checked_source": "brockport.libcal.com/hours; SUNY Brockport campus map (webapp.brockport.edu/map data); basc1.org"
+    },
+    "source_name": "OpenStreetMap",
+    "source_url": "https://www.openstreetmap.org/way/145043642",
+    "source_ref": "osm:way/145043642",
+    "verified_at": "2026-11-17T00:00:00+00:00",
+    "provenance": {
+      "collected_at": "2026-11-17T18:08:46.064320+00:00",
+      "source_data_timestamp": "2026-11-17T18:07:51Z",
+      "license": "ODbL — © OpenStreetMap contributors",
+      "verified_fields": [
+        "accessibility_notes",
+        "opening_hours",
+        "services_offered",
+        "study_notes",
+        "study_space",
+        "wheelchair"
+      ],
+      "missing_fields": [],
+      "manual": {
+        "status": "yes",
+        "source": "brockport.libcal.com/hours; SUNY Brockport campus map (webapp.brockport.edu/map data); basc1.org",
+        "date_checked": "2026-11-17T00:00:00+00:00"
+      }
+    }
+  },
+  {
+    "name": "Dunkin'",
+    "category": "food",
+    "description": null,
+    "latitude": 43.2012368,
+    "longitude": -77.9433313,
+    "price_level": 1,
+    "opening_hours": {
+      "format": "osm",
+      "raw": "04:30-21:00"
+    },
+    "attributes": {
+      "kind": "fast_food",
+      "osm_tag": "amenity=fast_food",
+      "amenity": "fast_food",
+      "cuisine": [
+        "donut",
+        "coffee_shop"
+      ],
+      "takeaway": "yes",
+      "website": "https://locations.dunkindonuts.com/en/ny/brockport/4675-lake-rd-s/352210",
+      "phone": "+1 585-637-2988",
+      "brand": "Dunkin'",
+      "alt_name": "Dunkin' Donuts",
+      "address": {
+        "city": "Brockport",
+        "housenumber": "4675",
+        "postcode": "14420",
+        "state": "NY",
+        "street": "Lake Road South"
+      },
+      "notes": "4675 Lake Rd S. OSM and Birdeye say 4:30am-9pm daily. Uber Eats says Mo-Fr 4:30am-8:30pm, Sa-Su 5am-8:30pm.",
+      "checked_source": "Birdeye; Uber Eats"
+    },
+    "source_name": "OpenStreetMap",
+    "source_url": "https://www.openstreetmap.org/way/1133349462",
+    "source_ref": "osm:way/1133349462",
+    "verified_at": "2026-11-17T00:00:00+00:00",
+    "provenance": {
+      "collected_at": "2026-11-17T18:08:46.064320+00:00",
+      "source_data_timestamp": "2026-11-17T18:07:51Z",
+      "license": "ODbL — © OpenStreetMap contributors",
+      "verified_fields": [
+        "cuisine",
+        "opening_hours",
+        "price_level"
+      ],
+      "missing_fields": [],
+      "manual": {
+        "status": "yes",
+        "source": "Birdeye; Uber Eats",
+        "date_checked": "2026-11-17T00:00:00+00:00"
+      }
+    }
+  },
+  {
+    "name": "Eagle Hall",
+    "category": "residence",
+    "description": null,
+    "latitude": 43.2101646,
+    "longitude": -77.9532361,
+    "price_level": null,
+    "opening_hours": null,
+    "attributes": {
+      "kind": "dormitory",
+      "osm_tag": "building=dormitory",
+      "address": {
+        "city": "Brockport",
+        "door": "B111;B112",
+        "floor": "Floor 1",
+        "housenumber": "142",
+        "postcode": "14420",
+        "state": "NY",
+        "street": "Townhome Terrace"
+      },
+      "accessibility_notes": "All-gender restrooms (5), lobby and classroom, single-user",
+      "study_space": "residents",
+      "study_notes": "Multipurpose lounge on the ground floor",
+      "notes": "Newest hall (2019). Hotel-style rooms (private bath for each 2-person room); keyless entry; patio with fire pit. Upperclass.",
+      "checked_source": "SUNY Brockport campus map (webapp.brockport.edu/map data)"
+    },
+    "source_name": "OpenStreetMap",
+    "source_url": "https://www.openstreetmap.org/way/1193781045",
+    "source_ref": "osm:way/1193781045",
+    "verified_at": "2026-11-17T00:00:00+00:00",
+    "provenance": {
+      "collected_at": "2026-11-17T18:08:46.064320+00:00",
+      "source_data_timestamp": "2026-11-17T18:07:51Z",
+      "license": "ODbL — © OpenStreetMap contributors",
+      "verified_fields": [
+        "accessibility_notes",
+        "study_notes",
+        "study_space"
+      ],
+      "missing_fields": [
+        "opening_hours"
+      ],
+      "manual": {
+        "status": "yes",
+        "source": "SUNY Brockport campus map (webapp.brockport.edu/map data)",
+        "date_checked": "2026-11-17T00:00:00+00:00"
+      }
+    }
+  },
+  {
+    "name": "Edwards Hall",
+    "category": "campus_building",
+    "description": null,
+    "latitude": 43.2126995,
+    "longitude": -77.9490764,
+    "price_level": null,
+    "opening_hours": null,
+    "attributes": {
+      "kind": "university",
+      "osm_tag": "building=university",
+      "address": {
+        "city": "Brockport",
+        "housenumber": "191",
+        "postcode": "14420",
+        "state": "NY",
+        "street": "Holley Street"
+      },
+      "accessibility_notes": "All-gender restrooms (2), ground floor near elevator, single-user",
+      "services_offered": [
+        "Main lecture hall building",
+        "Honors College",
+        "Blue Room (largest instructional room)"
+      ],
+      "checked_source": "SUNY Brockport campus map (webapp.brockport.edu/map data)"
+    },
+    "source_name": "OpenStreetMap",
+    "source_url": "https://www.openstreetmap.org/way/569122989",
+    "source_ref": "osm:way/569122989",
+    "verified_at": "2026-11-17T00:00:00+00:00",
+    "provenance": {
+      "collected_at": "2026-11-17T18:08:46.064320+00:00",
+      "source_data_timestamp": "2026-11-17T18:07:51Z",
+      "license": "ODbL — © OpenStreetMap contributors",
+      "verified_fields": [
+        "accessibility_notes",
+        "services_offered"
+      ],
+      "missing_fields": [
+        "opening_hours"
+      ],
+      "manual": {
+        "status": "yes",
+        "source": "SUNY Brockport campus map (webapp.brockport.edu/map data)",
+        "date_checked": "2026-11-17T00:00:00+00:00"
+      }
+    }
+  },
+  {
+    "name": "ESL Federal Credit Union",
+    "category": "service",
+    "description": null,
+    "latitude": 43.1988967,
+    "longitude": -77.9493513,
+    "price_level": null,
+    "opening_hours": {
+      "format": "osm",
+      "raw": "Mo,Th 09:00-17:00; Tu,We 09:00-16:00; Fr 09:00-18:00; Sa 09:00-13:30"
+    },
+    "attributes": {
+      "kind": "bank",
+      "osm_tag": "amenity=bank",
+      "amenity": "bank",
+      "website": "https://www.esl.org/",
+      "brand": "ESL Federal Credit Union",
+      "address": {
+        "city": "Brockport",
+        "housenumber": "6670",
+        "postcode": "14420",
+        "state": "NY",
+        "street": "Fourth Section Road"
+      },
+      "services_offered": [
+        "Credit union branch",
+        "ATM"
+      ],
+      "notes": "6670 4th Section Rd, 585-336-1000. Listings disagree on weekday hours; check esl.org.",
+      "checked_source": "lendmesh; branchspot"
+    },
+    "source_name": "OpenStreetMap",
+    "source_url": "https://www.openstreetmap.org/relation/15099609",
+    "source_ref": "osm:relation/15099609",
+    "verified_at": "2026-11-17T00:00:00+00:00",
+    "provenance": {
+      "collected_at": "2026-11-17T18:08:46.064320+00:00",
+      "source_data_timestamp": "2026-11-17T18:07:51Z",
+      "license": "ODbL — © OpenStreetMap contributors",
+      "verified_fields": [
+        "opening_hours",
+        "services_offered"
+      ],
+      "missing_fields": [],
+      "manual": {
+        "status": "yes",
+        "source": "lendmesh; branchspot",
+        "date_checked": "2026-11-17T00:00:00+00:00"
+      }
+    }
+  },
+  {
+    "name": "Eunice Kennedy Shriver Stadium",
+    "category": "recreation",
+    "description": null,
+    "latitude": 43.2064378,
+    "longitude": -77.9515699,
+    "price_level": null,
+    "opening_hours": null,
+    "attributes": {
+      "kind": "stadium",
+      "osm_tag": "leisure=stadium",
+      "address": {
+        "city": "Brockport",
+        "housenumber": "325",
+        "postcode": "14420",
+        "state": "NY",
+        "street": "New Campus Drive"
+      },
+      "services_offered": [
+        "Home of football, field hockey, men's and women's soccer, lacrosse, outdoor track & field"
+      ],
+      "checked_source": "SUNY Brockport campus map (webapp.brockport.edu/map data)"
+    },
+    "source_name": "OpenStreetMap",
+    "source_url": "https://www.openstreetmap.org/way/663486201",
+    "source_ref": "osm:way/663486201",
+    "verified_at": "2026-11-17T00:00:00+00:00",
+    "provenance": {
+      "collected_at": "2026-11-17T18:08:46.064320+00:00",
+      "source_data_timestamp": "2026-11-17T18:07:51Z",
+      "license": "ODbL — © OpenStreetMap contributors",
+      "verified_fields": [
+        "services_offered"
+      ],
+      "missing_fields": [
+        "opening_hours"
+      ],
+      "manual": {
+        "status": "yes",
+        "source": "SUNY Brockport campus map (webapp.brockport.edu/map data)",
+        "date_checked": "2026-11-17T00:00:00+00:00"
+      }
+    }
+  },
+  {
+    "name": "Fannie Barrier Williams Liberal Arts Building",
+    "category": "campus_building",
+    "description": null,
+    "latitude": 43.210273,
+    "longitude": -77.9501896,
+    "price_level": null,
+    "opening_hours": null,
+    "attributes": {
+      "kind": "university",
+      "osm_tag": "building=university",
+      "address": {
+        "city": "Brockport",
+        "housenumber": "300",
+        "postcode": "14420",
+        "state": "NY",
+        "street": "New Campus Drive"
+      },
+      "accessibility_notes": "All-gender restroom (1) and diaper-changing station, 2nd floor; shower/lactation room 212 (2nd floor west); covered bridge to Drake Library",
+      "study_space": "yes",
+      "study_notes": "Map describes formal and informal learning spaces",
+      "services_offered": [
+        "Dean and faculty offices",
+        "McCue Auditorium"
+      ],
+      "checked_source": "SUNY Brockport campus map (webapp.brockport.edu/map data)"
+    },
+    "source_name": "OpenStreetMap",
+    "source_url": "https://www.openstreetmap.org/way/569122918",
+    "source_ref": "osm:way/569122918",
+    "verified_at": "2026-11-17T00:00:00+00:00",
+    "provenance": {
+      "collected_at": "2026-11-17T18:08:46.064320+00:00",
+      "source_data_timestamp": "2026-11-17T18:07:51Z",
+      "license": "ODbL — © OpenStreetMap contributors",
+      "verified_fields": [
+        "accessibility_notes",
+        "services_offered",
+        "study_notes",
+        "study_space"
+      ],
+      "missing_fields": [
+        "opening_hours"
+      ],
+      "manual": {
+        "status": "yes",
+        "source": "SUNY Brockport campus map (webapp.brockport.edu/map data)",
+        "date_checked": "2026-11-17T00:00:00+00:00"
+      }
+    }
+  },
+  {
+    "name": "Five Star Bank",
+    "category": "service",
+    "description": null,
+    "latitude": 43.2205231,
+    "longitude": -77.9374208,
+    "price_level": null,
+    "opening_hours": {
+      "format": "osm",
+      "raw": "Mo-Th 09:00-16:00; Fr 09:00-17:00; Sa 09:00-12:00"
+    },
+    "attributes": {
+      "kind": "bank",
+      "osm_tag": "amenity=bank",
+      "amenity": "bank",
+      "website": "https://www.five-starbank.com/",
+      "phone": "+1 585-637-7761",
+      "brand": "Five Star Bank",
+      "address": {
+        "city": "Brockport",
+        "housenumber": "2",
+        "postcode": "14420",
+        "state": "NY",
+        "street": "West Avenue"
+      },
+      "services_offered": [
+        "Bank branch",
+        "notary",
+        "checking and savings"
+      ],
+      "notes": "2 West Ave, 585-637-7761.",
+      "checked_source": "five-starbank.com Brockport location"
+    },
+    "source_name": "OpenStreetMap",
+    "source_url": "https://www.openstreetmap.org/way/1006390119",
+    "source_ref": "osm:way/1006390119",
+    "verified_at": "2026-11-17T00:00:00+00:00",
+    "provenance": {
+      "collected_at": "2026-11-17T18:08:46.064320+00:00",
+      "source_data_timestamp": "2026-11-17T18:07:51Z",
+      "license": "ODbL — © OpenStreetMap contributors",
+      "verified_fields": [
+        "opening_hours",
+        "services_offered"
+      ],
+      "missing_fields": [],
+      "manual": {
+        "status": "yes",
+        "source": "five-starbank.com Brockport location",
+        "date_checked": "2026-11-17T00:00:00+00:00"
+      }
+    }
+  },
+  {
+    "name": "Gordon Hall",
+    "category": "residence",
+    "description": null,
+    "latitude": 43.2123762,
+    "longitude": -77.9527811,
+    "price_level": null,
+    "opening_hours": null,
+    "attributes": {
+      "kind": "dormitory",
+      "osm_tag": "building=dormitory",
+      "address": {
+        "city": "Brockport",
+        "housenumber": "297",
+        "postcode": "14420",
+        "state": "NY",
+        "street": "Holley Street"
+      },
+      "accessibility_notes": "All-gender restrooms (2), lobby, single-user",
+      "notes": "Suite-style; first-year students.",
+      "checked_source": "SUNY Brockport campus map (webapp.brockport.edu/map data)"
+    },
+    "source_name": "OpenStreetMap",
+    "source_url": "https://www.openstreetmap.org/way/569122997",
+    "source_ref": "osm:way/569122997",
+    "verified_at": "2026-11-17T00:00:00+00:00",
+    "provenance": {
+      "collected_at": "2026-11-17T18:08:46.064320+00:00",
+      "source_data_timestamp": "2026-11-17T18:07:51Z",
+      "license": "ODbL — © OpenStreetMap contributors",
+      "verified_fields": [
+        "accessibility_notes"
+      ],
+      "missing_fields": [
+        "opening_hours"
+      ],
+      "manual": {
+        "status": "yes",
+        "source": "SUNY Brockport campus map (webapp.brockport.edu/map data)",
+        "date_checked": "2026-11-17T00:00:00+00:00"
+      }
+    }
+  },
+  {
+    "name": "Harmon Hall",
+    "category": "residence",
+    "description": null,
+    "latitude": 43.21238,
+    "longitude": -77.9536696,
+    "price_level": null,
+    "opening_hours": null,
+    "attributes": {
+      "kind": "dormitory",
+      "osm_tag": "building=dormitory",
+      "address": {
+        "city": "Brockport",
+        "housenumber": "311",
+        "postcode": "14420",
+        "state": "NY",
+        "street": "Holley Street"
+      },
+      "accessibility_notes": "All-gender restrooms (2), lobby, single-user",
+      "notes": "Suite-style; first-year students.",
+      "checked_source": "SUNY Brockport campus map (webapp.brockport.edu/map data)"
+    },
+    "source_name": "OpenStreetMap",
+    "source_url": "https://www.openstreetmap.org/way/569122996",
+    "source_ref": "osm:way/569122996",
+    "verified_at": "2026-11-17T00:00:00+00:00",
+    "provenance": {
+      "collected_at": "2026-11-17T18:08:46.064320+00:00",
+      "source_data_timestamp": "2026-11-17T18:07:51Z",
+      "license": "ODbL — © OpenStreetMap contributors",
+      "verified_fields": [
+        "accessibility_notes"
+      ],
+      "missing_fields": [
+        "opening_hours"
+      ],
+      "manual": {
+        "status": "yes",
+        "source": "SUNY Brockport campus map (webapp.brockport.edu/map data)",
+        "date_checked": "2026-11-17T00:00:00+00:00"
+      }
+    }
+  },
+  {
+    "name": "Harrison Dining Hall",
+    "category": "food",
+    "description": null,
+    "latitude": 43.2119458,
+    "longitude": -77.9547942,
+    "price_level": null,
+    "opening_hours": {
+      "format": "osm",
+      "raw": "Mo-Fr 07:15-20:30; Sa,Su 09:00-20:30"
+    },
+    "attributes": {
+      "kind": "food_court",
+      "osm_tag": "amenity=food_court",
+      "amenity": "food_court",
+      "outdoor_seating": "yes",
+      "operator": "BASC",
+      "address": {
+        "city": "Brockport",
+        "housenumber": "500",
+        "postcode": "14420",
+        "state": "NY",
+        "street": "Residence Drive"
+      },
+      "typical_meal_usd": 9.99,
+      "cuisine": [
+        "campus_dining"
+      ],
+      "accessibility_notes": "All-gender restrooms (2), first floor lobby and Trax, multi-stall",
+      "services_offered": [
+        "All-you-care-to-eat dining hall (2nd floor)",
+        "Santé Station (made-without-gluten/plant-based)",
+        "The Nest store (daily 11am-11pm)",
+        "TRAX (daily 7:30pm-11pm)"
+      ],
+      "notes": "Breakfast Mo-Fr 7:15-11, Sa-Su 9-11; lunch/brunch 11-2; light lunch 2-4; dinner 4-8:30. Cashless. Price is the $9.99 staff lunch/dinner (Jan 2026). Thanksgiving: closed Nov 25-28.",
+      "checked_source": "basc1.org Locations & Hours; SUNY Brockport campus map (webapp.brockport.edu/map data); brockport.edu news"
+    },
+    "source_name": "OpenStreetMap",
+    "source_url": "https://www.openstreetmap.org/way/569123003",
+    "source_ref": "osm:way/569123003",
+    "verified_at": "2026-11-17T00:00:00+00:00",
+    "provenance": {
+      "collected_at": "2026-11-17T18:08:46.064320+00:00",
+      "source_data_timestamp": "2026-11-17T18:07:51Z",
+      "license": "ODbL — © OpenStreetMap contributors",
+      "verified_fields": [
+        "accessibility_notes",
+        "cuisine",
+        "opening_hours",
+        "services_offered",
+        "typical_meal_usd"
+      ],
+      "missing_fields": [
+        "price_level"
+      ],
+      "manual": {
+        "status": "yes",
+        "source": "basc1.org Locations & Hours; SUNY Brockport campus map (webapp.brockport.edu/map data); brockport.edu news",
+        "date_checked": "2026-11-17T00:00:00+00:00"
+      }
+    }
+  },
+  {
+    "name": "Hartwell Hall",
+    "category": "campus_building",
+    "description": null,
+    "latitude": 43.2119663,
+    "longitude": -77.9442155,
+    "price_level": null,
+    "opening_hours": null,
+    "attributes": {
+      "kind": "university",
+      "osm_tag": "building=university",
+      "address": {
+        "city": "Brockport",
+        "housenumber": "140",
+        "postcode": "14420",
+        "state": "NY",
+        "street": "Utica Street"
+      },
+      "accessibility_notes": "All-gender restrooms (2), ground and first floor near Hartwell Dance Theater, multi-stall",
+      "services_offered": [
+        "Center for Global Education & Engagement",
+        "academic departments",
+        "Hartwell Dance Theater",
+        "Rose L. Strasser Studio"
+      ],
+      "notes": "Oldest building on campus after the Alumni House.",
+      "checked_source": "SUNY Brockport campus map (webapp.brockport.edu/map data)"
+    },
+    "source_name": "OpenStreetMap",
+    "source_url": "https://www.openstreetmap.org/way/569122977",
+    "source_ref": "osm:way/569122977",
+    "verified_at": "2026-11-17T00:00:00+00:00",
+    "provenance": {
+      "collected_at": "2026-11-17T18:08:46.064320+00:00",
+      "source_data_timestamp": "2026-11-17T18:07:51Z",
+      "license": "ODbL — © OpenStreetMap contributors",
+      "verified_fields": [
+        "accessibility_notes",
+        "services_offered"
+      ],
+      "missing_fields": [
+        "opening_hours"
+      ],
+      "manual": {
+        "status": "yes",
+        "source": "SUNY Brockport campus map (webapp.brockport.edu/map data)",
+        "date_checked": "2026-11-17T00:00:00+00:00"
+      }
+    }
+  },
+  {
+    "name": "Hazen Hall (Hazen Center for Integrated Care)",
+    "category": "campus_building",
+    "description": null,
+    "latitude": 43.2127041,
+    "longitude": -77.9513295,
+    "price_level": null,
+    "opening_hours": null,
+    "attributes": {
+      "kind": "university",
+      "osm_tag": "building=university",
+      "address": {
+        "city": "Brockport",
+        "housenumber": "265",
+        "postcode": "14420",
+        "state": "NY",
+        "street": "Holley Street"
+      },
+      "osm_name": "Hazen Center for Integrated Care",
+      "accessibility_notes": "All-gender restroom (1), off main lobby, single-user",
+      "services_offered": [
+        "Counseling Center",
+        "student health services"
+      ],
+      "checked_source": "SUNY Brockport campus map (webapp.brockport.edu/map data)"
+    },
+    "source_name": "OpenStreetMap",
+    "source_url": "https://www.openstreetmap.org/way/569122992",
+    "source_ref": "osm:way/569122992",
+    "verified_at": "2026-11-17T00:00:00+00:00",
+    "provenance": {
+      "collected_at": "2026-11-17T18:08:46.064320+00:00",
+      "source_data_timestamp": "2026-11-17T18:07:51Z",
+      "license": "ODbL — © OpenStreetMap contributors",
+      "verified_fields": [
+        "accessibility_notes",
+        "name",
+        "services_offered"
+      ],
+      "missing_fields": [
+        "opening_hours"
+      ],
+      "manual": {
+        "status": "yes",
+        "source": "SUNY Brockport campus map (webapp.brockport.edu/map data)",
+        "date_checked": "2026-11-17T00:00:00+00:00"
+      }
+    }
+  },
+  {
+    "name": "Holmes Hall",
+    "category": "campus_building",
+    "description": null,
+    "latitude": 43.2126911,
+    "longitude": -77.950192,
+    "price_level": null,
+    "opening_hours": null,
+    "attributes": {
+      "kind": "university",
+      "osm_tag": "building=university",
+      "address": {
+        "city": "Brockport",
+        "housenumber": "245",
+        "postcode": "14420",
+        "state": "NY",
+        "street": "Holley Street"
+      },
+      "accessibility_notes": "All-gender restrooms (2) on 2nd floor (1 single-user, 1 multi-stall); diaper-changing station in 1st-floor women's restroom",
+      "services_offered": [
+        "Departmental offices, classrooms, labs"
+      ],
+      "checked_source": "SUNY Brockport campus map (webapp.brockport.edu/map data)"
+    },
+    "source_name": "OpenStreetMap",
+    "source_url": "https://www.openstreetmap.org/way/569122991",
+    "source_ref": "osm:way/569122991",
+    "verified_at": "2026-11-17T00:00:00+00:00",
+    "provenance": {
+      "collected_at": "2026-11-17T18:08:46.064320+00:00",
+      "source_data_timestamp": "2026-11-17T18:07:51Z",
+      "license": "ODbL — © OpenStreetMap contributors",
+      "verified_fields": [
+        "accessibility_notes",
+        "services_offered"
+      ],
+      "missing_fields": [
+        "opening_hours"
+      ],
+      "manual": {
+        "status": "yes",
+        "source": "SUNY Brockport campus map (webapp.brockport.edu/map data)",
+        "date_checked": "2026-11-17T00:00:00+00:00"
+      }
+    }
+  },
+  {
+    "name": "Java Junction",
+    "category": "food",
+    "description": null,
+    "latitude": 43.215513,
+    "longitude": -77.938754,
+    "price_level": 1,
+    "opening_hours": {
+      "format": "osm",
+      "raw": "Mo-Su 07:00-16:00"
+    },
+    "attributes": {
+      "kind": "cafe",
+      "osm_tag": "amenity=cafe",
+      "amenity": "cafe",
+      "cuisine": [
+        "coffee_shop",
+        "bakery",
+        "breakfast",
+        "lunch"
+      ],
+      "website": "https://javajunction.cafe/",
+      "phone": "+1-585-637-9330",
+      "address": {
+        "housenumber": "56",
+        "postcode": "14420",
+        "street": "Main Street"
+      },
+      "osm_name": "Java Junction Cafe",
+      "notes": "56 Main St S, (585) 637-9330. Roasts its own coffee; open since 1993. Weekday 7am-4pm confirmed by menupix; weekend hours from OSM only.",
+      "checked_source": "menupix; bornbuffalo; OSM"
+    },
+    "source_name": "OpenStreetMap",
+    "source_url": "https://www.openstreetmap.org/node/12661072102",
+    "source_ref": "osm:node/12661072102",
+    "verified_at": "2026-11-17T00:00:00+00:00",
+    "provenance": {
+      "collected_at": "2026-11-17T18:08:46.064320+00:00",
+      "source_data_timestamp": "2026-11-17T18:07:51Z",
+      "license": "ODbL — © OpenStreetMap contributors",
+      "verified_fields": [
+        "cuisine",
+        "name",
+        "opening_hours",
+        "price_level"
+      ],
+      "missing_fields": [],
+      "manual": {
+        "status": "yes",
+        "source": "menupix; bornbuffalo; OSM",
+        "date_checked": "2026-11-17T00:00:00+00:00"
+      }
+    }
+  },
+  {
+    "name": "Jitterbugs Cafe",
+    "category": "food",
+    "description": null,
+    "latitude": 43.21178,
+    "longitude": -77.947209,
+    "price_level": null,
+    "opening_hours": {
+      "format": "osm",
+      "raw": "Mo-Th 07:30-16:00; Fr 07:30-14:00; Sa,Su unknown"
+    },
+    "attributes": {
+      "notes": "Inside Seymour Union. Weekend hours not listed. Thanksgiving: closed Nov 25-29.",
+      "checked_source": "basc1.org Locations & Hours"
+    },
+    "source_name": "Manual verification",
+    "source_url": null,
+    "source_ref": "manual:jitterbugs-cafe",
+    "verified_at": "2026-11-17T00:00:00+00:00",
+    "provenance": {
+      "verified_fields": [
+        "opening_hours"
+      ],
+      "missing_fields": [],
+      "manual": {
+        "status": "yes",
+        "source": "basc1.org Locations & Hours",
+        "date_checked": "2026-11-17T00:00:00+00:00"
+      }
+    }
+  },
+  {
+    "name": "KeyBank",
+    "category": "service",
+    "description": null,
+    "latitude": 43.2005472,
+    "longitude": -77.9436254,
+    "price_level": null,
+    "opening_hours": {
+      "format": "osm",
+      "raw": "Mo-We 09:00-16:00; Th,Fr 09:00-17:00; Sa 09:00-12:00"
+    },
+    "attributes": {
+      "kind": "bank",
+      "osm_tag": "amenity=bank",
+      "amenity": "bank",
+      "website": "https://www.key.com/locations/ny/brockport/BRCH32900983/4707-lake-rd",
+      "phone": "+1 585-637-5247",
+      "brand": "KeyBank",
+      "address": {
+        "city": "Brockport",
+        "housenumber": "4707",
+        "postcode": "14420",
+        "state": "NY",
+        "street": "Lake Road"
+      },
+      "services_offered": [
+        "ATM",
+        "safe deposit",
+        "investment services",
+        "night deposit"
+      ],
+      "notes": "4707 Lake Rd S, 585-637-5247. Saturday may be by appointment; key.com hours did not load.",
+      "checked_source": "bankbranchlocator.com; key.com"
+    },
+    "source_name": "OpenStreetMap",
+    "source_url": "https://www.openstreetmap.org/way/1128072408",
+    "source_ref": "osm:way/1128072408",
+    "verified_at": "2026-11-17T00:00:00+00:00",
+    "provenance": {
+      "collected_at": "2026-11-17T18:08:46.064320+00:00",
+      "source_data_timestamp": "2026-11-17T18:07:51Z",
+      "license": "ODbL — © OpenStreetMap contributors",
+      "verified_fields": [
+        "opening_hours",
+        "services_offered"
+      ],
+      "missing_fields": [],
+      "manual": {
+        "status": "yes",
+        "source": "bankbranchlocator.com; key.com",
+        "date_checked": "2026-11-17T00:00:00+00:00"
+      }
+    }
+  },
+  {
+    "name": "KFC",
+    "category": "food",
+    "description": null,
+    "latitude": 43.2015692,
+    "longitude": -77.9432179,
+    "price_level": 1,
+    "opening_hours": {
+      "format": "osm",
+      "raw": "Mo-Th 10:00-22:00; Fr 10:00-23:00; Sa,Su unknown"
+    },
+    "attributes": {
+      "kind": "fast_food",
+      "osm_tag": "amenity=fast_food",
+      "amenity": "fast_food",
+      "cuisine": [
+        "chicken"
+      ],
+      "takeaway": "yes",
+      "website": "https://locations.kfc.com/ny/brockport/4665-lake-road-south",
+      "brand": "KFC",
+      "alt_name": "Kentucky Fried Chicken",
+      "address": {
+        "city": "Brockport",
+        "country": "US",
+        "housenumber": "4665",
+        "postcode": "14420",
+        "state": "NY",
+        "street": "Lake Road"
+      },
+      "services_offered": [
+        "Drive-thru",
+        "carry-out",
+        "delivery"
+      ],
+      "notes": "4665 Lake Rd S, (585) 395-0472. KFC's own site doesn't show hours; weekend hours not confirmed.",
+      "checked_source": "Birdeye; locations.kfc.com"
+    },
+    "source_name": "OpenStreetMap",
+    "source_url": "https://www.openstreetmap.org/node/8785765721",
+    "source_ref": "osm:node/8785765721",
+    "verified_at": "2026-11-17T00:00:00+00:00",
+    "provenance": {
+      "collected_at": "2026-11-17T18:08:46.064320+00:00",
+      "source_data_timestamp": "2026-11-17T18:07:51Z",
+      "license": "ODbL — © OpenStreetMap contributors",
+      "verified_fields": [
+        "cuisine",
+        "opening_hours",
+        "price_level",
+        "services_offered"
+      ],
+      "missing_fields": [],
+      "manual": {
+        "status": "yes",
+        "source": "Birdeye; locations.kfc.com",
+        "date_checked": "2026-11-17T00:00:00+00:00"
+      }
+    }
+  },
+  {
+    "name": "Lennon Hall",
+    "category": "campus_building",
+    "description": null,
+    "latitude": 43.2127288,
+    "longitude": -77.9460973,
+    "price_level": null,
+    "opening_hours": null,
+    "attributes": {
+      "kind": "university",
+      "osm_tag": "building=university",
+      "address": {
+        "city": "Brockport",
+        "housenumber": "151",
+        "postcode": "14420",
+        "state": "NY",
+        "street": "Monroe Avenue"
+      },
+      "accessibility_notes": "All-gender restrooms (2), ground and 2nd floor, multi-stall",
+      "services_offered": [
+        "Science departments",
+        "large classrooms and labs"
+      ],
+      "checked_source": "SUNY Brockport campus map (webapp.brockport.edu/map data)"
+    },
+    "source_name": "OpenStreetMap",
+    "source_url": "https://www.openstreetmap.org/way/569122983",
+    "source_ref": "osm:way/569122983",
+    "verified_at": "2026-11-17T00:00:00+00:00",
+    "provenance": {
+      "collected_at": "2026-11-17T18:08:46.064320+00:00",
+      "source_data_timestamp": "2026-11-17T18:07:51Z",
+      "license": "ODbL — © OpenStreetMap contributors",
+      "verified_fields": [
+        "accessibility_notes",
+        "services_offered"
+      ],
+      "missing_fields": [
+        "opening_hours"
+      ],
+      "manual": {
+        "status": "yes",
+        "source": "SUNY Brockport campus map (webapp.brockport.edu/map data)",
+        "date_checked": "2026-11-17T00:00:00+00:00"
+      }
+    }
+  },
+  {
+    "name": "M&T Bank",
+    "category": "service",
+    "description": null,
+    "latitude": 43.1987993,
+    "longitude": -77.9451445,
+    "price_level": null,
+    "opening_hours": null,
+    "attributes": {
+      "kind": "bank",
+      "osm_tag": "amenity=bank",
+      "amenity": "bank",
+      "website": "https://locations.mtb.com/ny/brockport/bank-branches-and-atms-brockport-ny-3504.html",
+      "brand": "M&T Bank",
+      "services_offered": [
+        "Bank branch",
+        "ATM"
+      ],
+      "notes": "6560 Fourth Section Rd. Open Mon-Sat from 9am (closing times not confirmed).",
+      "checked_source": "bankbranchlocator.com; FDIC branch record"
+    },
+    "source_name": "OpenStreetMap",
+    "source_url": "https://www.openstreetmap.org/relation/15096750",
+    "source_ref": "osm:relation/15096750",
+    "verified_at": "2026-11-17T00:00:00+00:00",
+    "provenance": {
+      "collected_at": "2026-11-17T18:08:46.064320+00:00",
+      "source_data_timestamp": "2026-11-17T18:07:51Z",
+      "license": "ODbL — © OpenStreetMap contributors",
+      "verified_fields": [
+        "services_offered"
+      ],
+      "missing_fields": [
+        "opening_hours"
+      ],
+      "manual": {
+        "status": "yes",
+        "source": "bankbranchlocator.com; FDIC branch record",
+        "date_checked": "2026-11-17T00:00:00+00:00"
+      }
+    }
+  },
+  {
+    "name": "MacVicar Hall",
+    "category": "residence",
+    "description": null,
+    "latitude": 43.2114643,
+    "longitude": -77.9500553,
+    "price_level": null,
+    "opening_hours": null,
+    "attributes": {
+      "kind": "dormitory",
+      "osm_tag": "building=dormitory",
+      "address": {
+        "city": "Brockport",
+        "housenumber": "230",
+        "postcode": "14420",
+        "state": "NY",
+        "street": "Residence Drive"
+      },
+      "accessibility_notes": "All-gender restrooms (3), lobby and classroom, single-user",
+      "notes": "Corridor-style double rooms; first-year students. Renovated 2010.",
+      "checked_source": "SUNY Brockport campus map (webapp.brockport.edu/map data)"
+    },
+    "source_name": "OpenStreetMap",
+    "source_url": "https://www.openstreetmap.org/way/569122987",
+    "source_ref": "osm:way/569122987",
+    "verified_at": "2026-11-17T00:00:00+00:00",
+    "provenance": {
+      "collected_at": "2026-11-17T18:08:46.064320+00:00",
+      "source_data_timestamp": "2026-11-17T18:07:51Z",
+      "license": "ODbL — © OpenStreetMap contributors",
+      "verified_fields": [
+        "accessibility_notes"
+      ],
+      "missing_fields": [
+        "opening_hours"
+      ],
+      "manual": {
+        "status": "yes",
+        "source": "SUNY Brockport campus map (webapp.brockport.edu/map data)",
+        "date_checked": "2026-11-17T00:00:00+00:00"
+      }
+    }
+  },
+  {
+    "name": "Mark's Pizzeria",
+    "category": "food",
+    "description": null,
+    "latitude": 43.2136582,
+    "longitude": -77.9388704,
+    "price_level": 1,
+    "opening_hours": {
+      "format": "osm",
+      "raw": "Mo-Su 10:00-21:00"
+    },
+    "attributes": {
+      "kind": "restaurant",
+      "osm_tag": "amenity=restaurant",
+      "amenity": "restaurant",
+      "cuisine": [
+        "pizza",
+        "subs",
+        "wings"
+      ],
+      "website": "https://www.markspizzeria.com/locations/brockport",
+      "phone": "+1 585-637-7230",
+      "brand": "Mark's Pizzeria",
+      "address": {
+        "city": "Brockport",
+        "housenumber": "121",
+        "postcode": "14420",
+        "state": "NY",
+        "street": "Main Street"
+      },
+      "services_offered": [
+        "Delivery",
+        "takeout"
+      ],
+      "notes": "121 Main St S, (585) 637-7230. Official site shows 10am-9pm (checked Tue and Sun). Some older listings say open later on Fri-Sat.",
+      "checked_source": "markspizzeria.com/locations/brockport; Yelp"
+    },
+    "source_name": "OpenStreetMap",
+    "source_url": "https://www.openstreetmap.org/node/11947468844",
+    "source_ref": "osm:node/11947468844",
+    "verified_at": "2026-11-17T00:00:00+00:00",
+    "provenance": {
+      "collected_at": "2026-11-17T18:08:46.064320+00:00",
+      "source_data_timestamp": "2026-11-17T18:07:51Z",
+      "license": "ODbL — © OpenStreetMap contributors",
+      "verified_fields": [
+        "cuisine",
+        "opening_hours",
+        "price_level",
+        "services_offered"
+      ],
+      "missing_fields": [],
+      "manual": {
+        "status": "yes",
+        "source": "markspizzeria.com/locations/brockport; Yelp",
+        "date_checked": "2026-11-17T00:00:00+00:00"
+      }
+    }
+  },
+  {
+    "name": "McDonald's",
+    "category": "food",
+    "description": null,
+    "latitude": 43.1987662,
+    "longitude": -77.9418618,
+    "price_level": 1,
+    "opening_hours": {
+      "format": "osm",
+      "raw": "06:00-23:00"
+    },
+    "attributes": {
+      "kind": "fast_food",
+      "osm_tag": "amenity=fast_food",
+      "amenity": "fast_food",
+      "cuisine": [
+        "burger"
+      ],
+      "takeaway": "yes",
+      "website": "https://www.mcdonalds.com/us/en-us/location/ny/brockport/6500-brockport-spencer-port-rd/1708.html",
+      "brand": "McDonald's",
+      "address": {
+        "city": "Brockport",
+        "housenumber": "6500",
+        "postcode": "14420",
+        "state": "NY",
+        "street": "Brockport Spencerport Road"
+      },
+      "notes": "Unofficial listings say dining room 6am-11pm and drive-thru 24h. Address shown as 4725 Lake Rd S or 6500 Brockport-Spencerport Rd (same corner). Not confirmed on mcdonalds.com.",
+      "checked_source": "eathealthy365; storeopeninghours.com"
+    },
+    "source_name": "OpenStreetMap",
+    "source_url": "https://www.openstreetmap.org/way/1133349449",
+    "source_ref": "osm:way/1133349449",
+    "verified_at": "2026-11-17T00:00:00+00:00",
+    "provenance": {
+      "collected_at": "2026-11-17T18:08:46.064320+00:00",
+      "source_data_timestamp": "2026-11-17T18:07:51Z",
+      "license": "ODbL — © OpenStreetMap contributors",
+      "verified_fields": [
+        "cuisine",
+        "opening_hours",
+        "price_level"
+      ],
+      "missing_fields": [],
+      "manual": {
+        "status": "yes",
+        "source": "eathealthy365; storeopeninghours.com",
+        "date_checked": "2026-11-17T00:00:00+00:00"
+      }
+    }
+  },
+  {
+    "name": "McFarlane Hall",
+    "category": "residence",
+    "description": null,
+    "latitude": 43.2117064,
+    "longitude": -77.950781,
+    "price_level": null,
+    "opening_hours": null,
+    "attributes": {
+      "kind": "dormitory",
+      "osm_tag": "building=dormitory",
+      "address": {
+        "city": "Brockport",
+        "housenumber": "240",
+        "postcode": "14420",
+        "state": "NY",
+        "street": "Residence Drive"
+      },
+      "accessibility_notes": "All-gender restroom (1), lobby, single-user",
+      "notes": "Corridor-style; first-year students. Renovated 2005.",
+      "checked_source": "SUNY Brockport campus map (webapp.brockport.edu/map data)"
+    },
+    "source_name": "OpenStreetMap",
+    "source_url": "https://www.openstreetmap.org/way/569122994",
+    "source_ref": "osm:way/569122994",
+    "verified_at": "2026-11-17T00:00:00+00:00",
+    "provenance": {
+      "collected_at": "2026-11-17T18:08:46.064320+00:00",
+      "source_data_timestamp": "2026-11-17T18:07:51Z",
+      "license": "ODbL — © OpenStreetMap contributors",
+      "verified_fields": [
+        "accessibility_notes"
+      ],
+      "missing_fields": [
+        "opening_hours"
+      ],
+      "manual": {
+        "status": "yes",
+        "source": "SUNY Brockport campus map (webapp.brockport.edu/map data)",
+        "date_checked": "2026-11-17T00:00:00+00:00"
+      }
+    }
+  },
+  {
+    "name": "McLean Hall",
+    "category": "residence",
+    "description": null,
+    "latitude": 43.2118611,
+    "longitude": -77.9495551,
+    "price_level": null,
+    "opening_hours": null,
+    "attributes": {
+      "kind": "dormitory",
+      "osm_tag": "building=dormitory",
+      "address": {
+        "city": "Brockport",
+        "housenumber": "220",
+        "postcode": "14420",
+        "state": "NY",
+        "street": "Residence Drive"
+      },
+      "accessibility_notes": "All-gender restrooms (10): lobby and floors 1-3, single-user",
+      "notes": "Corridor-style; first-year students. Renovated 2002.",
+      "checked_source": "SUNY Brockport campus map (webapp.brockport.edu/map data)"
+    },
+    "source_name": "OpenStreetMap",
+    "source_url": "https://www.openstreetmap.org/way/569122986",
+    "source_ref": "osm:way/569122986",
+    "verified_at": "2026-11-17T00:00:00+00:00",
+    "provenance": {
+      "collected_at": "2026-11-17T18:08:46.064320+00:00",
+      "source_data_timestamp": "2026-11-17T18:07:51Z",
+      "license": "ODbL — © OpenStreetMap contributors",
+      "verified_fields": [
+        "accessibility_notes"
+      ],
+      "missing_fields": [
+        "opening_hours"
+      ],
+      "manual": {
+        "status": "yes",
+        "source": "SUNY Brockport campus map (webapp.brockport.edu/map data)",
+        "date_checked": "2026-11-17T00:00:00+00:00"
+      }
+    }
+  },
+  {
+    "name": "Morgan Hall",
+    "category": "campus_building",
+    "description": null,
+    "latitude": 43.211895,
+    "longitude": -77.9450492,
+    "price_level": null,
+    "opening_hours": null,
+    "attributes": {
+      "kind": "university",
+      "osm_tag": "building=university",
+      "address": {
+        "state": "NY"
+      },
+      "notes": "Campus map says Morgan Hall is CURRENTLY CLOSED.",
+      "checked_source": "SUNY Brockport campus map (webapp.brockport.edu/map data)"
+    },
+    "source_name": "OpenStreetMap",
+    "source_url": "https://www.openstreetmap.org/way/569122976",
+    "source_ref": "osm:way/569122976",
+    "verified_at": "2026-11-17T00:00:00+00:00",
+    "provenance": {
+      "collected_at": "2026-11-17T18:08:46.064320+00:00",
+      "source_data_timestamp": "2026-11-17T18:07:51Z",
+      "license": "ODbL — © OpenStreetMap contributors",
+      "verified_fields": [],
+      "missing_fields": [
+        "opening_hours"
+      ],
+      "manual": {
+        "status": "yes",
+        "source": "SUNY Brockport campus map (webapp.brockport.edu/map data)",
+        "date_checked": "2026-11-17T00:00:00+00:00"
+      }
+    }
+  },
+  {
+    "name": "Mortimer Hall",
+    "category": "residence",
+    "description": null,
+    "latitude": 43.2124512,
+    "longitude": -77.9545822,
+    "price_level": null,
+    "opening_hours": null,
+    "attributes": {
+      "kind": "dormitory",
+      "osm_tag": "building=dormitory",
+      "address": {
+        "city": "Brockport",
+        "housenumber": "600",
+        "postcode": "14420",
+        "state": "NY",
+        "street": "Residence Drive"
+      },
+      "accessibility_notes": "All-gender restrooms (2), basement, multi-stall",
+      "study_space": "residents",
+      "study_notes": "Study areas on each floor",
+      "notes": "High-rise, upperclass. 2- and 3-bedroom suites. Built 1970.",
+      "checked_source": "SUNY Brockport campus map (webapp.brockport.edu/map data)"
+    },
+    "source_name": "OpenStreetMap",
+    "source_url": "https://www.openstreetmap.org/way/569122921",
+    "source_ref": "osm:way/569122921",
+    "verified_at": "2026-11-17T00:00:00+00:00",
+    "provenance": {
+      "collected_at": "2026-11-17T18:08:46.064320+00:00",
+      "source_data_timestamp": "2026-11-17T18:07:51Z",
+      "license": "ODbL — © OpenStreetMap contributors",
+      "verified_fields": [
+        "accessibility_notes",
+        "study_notes",
+        "study_space"
+      ],
+      "missing_fields": [
+        "opening_hours"
+      ],
+      "manual": {
+        "status": "yes",
+        "source": "SUNY Brockport campus map (webapp.brockport.edu/map data)",
+        "date_checked": "2026-11-17T00:00:00+00:00"
+      }
+    }
+  },
+  {
+    "name": "Neff Hall/Lathrop Hall",
+    "category": "campus_building",
+    "description": null,
+    "latitude": 43.2126694,
+    "longitude": -77.9450718,
+    "price_level": null,
+    "opening_hours": null,
+    "attributes": {
+      "kind": "university",
+      "osm_tag": "building=university",
+      "address": {
+        "state": "NY"
+      },
+      "accessibility_notes": "All-gender restrooms (8): ground floor (University Police), 1st and 2nd floors; shower/lactation room 118 (1st floor)",
+      "services_offered": [
+        "University Police"
+      ],
+      "checked_source": "SUNY Brockport campus map (webapp.brockport.edu/map data)"
+    },
+    "source_name": "OpenStreetMap",
+    "source_url": "https://www.openstreetmap.org/way/569122979",
+    "source_ref": "osm:way/569122979",
+    "verified_at": "2026-11-17T00:00:00+00:00",
+    "provenance": {
+      "collected_at": "2026-11-17T18:08:46.064320+00:00",
+      "source_data_timestamp": "2026-11-17T18:07:51Z",
+      "license": "ODbL — © OpenStreetMap contributors",
+      "verified_fields": [
+        "accessibility_notes",
+        "services_offered"
+      ],
+      "missing_fields": [
+        "opening_hours"
+      ],
+      "manual": {
+        "status": "yes",
+        "source": "SUNY Brockport campus map (webapp.brockport.edu/map data)",
+        "date_checked": "2026-11-17T00:00:00+00:00"
+      }
+    }
+  },
+  {
+    "name": "Perry Hall",
+    "category": "residence",
+    "description": null,
+    "latitude": 43.2116422,
+    "longitude": -77.9549564,
+    "price_level": null,
+    "opening_hours": null,
+    "attributes": {
+      "kind": "dormitory",
+      "osm_tag": "building=dormitory",
+      "address": {
+        "city": "Brockport",
+        "housenumber": "430",
+        "postcode": "14420",
+        "state": "NY",
+        "street": "Residence Drive"
+      },
+      "accessibility_notes": "All-gender restrooms (2), lobby, single-user",
+      "notes": "High-rise suites, upperclass; 200+ beds. Built 1968.",
+      "checked_source": "SUNY Brockport campus map (webapp.brockport.edu/map data)"
+    },
+    "source_name": "OpenStreetMap",
+    "source_url": "https://www.openstreetmap.org/way/569123001",
+    "source_ref": "osm:way/569123001",
+    "verified_at": "2026-11-17T00:00:00+00:00",
+    "provenance": {
+      "collected_at": "2026-11-17T18:08:46.064320+00:00",
+      "source_data_timestamp": "2026-11-17T18:07:51Z",
+      "license": "ODbL — © OpenStreetMap contributors",
+      "verified_fields": [
+        "accessibility_notes"
+      ],
+      "missing_fields": [
+        "opening_hours"
+      ],
+      "manual": {
+        "status": "yes",
+        "source": "SUNY Brockport campus map (webapp.brockport.edu/map data)",
+        "date_checked": "2026-11-17T00:00:00+00:00"
+      }
+    }
+  },
+  {
+    "name": "Pizza Hut",
+    "category": "food",
+    "description": null,
+    "latitude": 43.2192481,
+    "longitude": -77.9365268,
+    "price_level": 1,
+    "opening_hours": {
+      "format": "osm",
+      "raw": "Mo-Th 10:00-22:00; Fr-Su unknown"
+    },
+    "attributes": {
+      "kind": "restaurant",
+      "osm_tag": "amenity=restaurant",
+      "amenity": "restaurant",
+      "cuisine": [
+        "pizza"
+      ],
+      "website": "https://www.pizzahut.com/",
+      "phone": "+1 585-637-2154",
+      "brand": "Pizza Hut",
+      "address": {
+        "city": "Brockport",
+        "housenumber": "64",
+        "postcode": "14420",
+        "state": "NY",
+        "street": "North Main Street"
+      },
+      "notes": "DUPLICATE: same business as osm:node/12571674334 (64 N Main St, (585) 637-2154). Keep only one. Fri-Sun hours not confirmed. The building is listed for sale as an investment property, but the restaurant is still operating.",
+      "checked_source": "Uber Eats; Birdeye; LoopNet"
+    },
+    "source_name": "OpenStreetMap",
+    "source_url": "https://www.openstreetmap.org/node/11957733307",
+    "source_ref": "osm:node/11957733307",
+    "verified_at": "2026-11-17T00:00:00+00:00",
+    "provenance": {
+      "collected_at": "2026-11-17T18:08:46.064320+00:00",
+      "source_data_timestamp": "2026-11-17T18:07:51Z",
+      "license": "ODbL — © OpenStreetMap contributors",
+      "verified_fields": [
+        "cuisine",
+        "opening_hours",
+        "price_level"
+      ],
+      "missing_fields": [],
+      "manual": {
+        "status": "yes",
+        "source": "Uber Eats; Birdeye; LoopNet",
+        "date_checked": "2026-11-17T00:00:00+00:00"
+      }
+    }
+  },
+  {
+    "name": "Raj Madan Cafe",
+    "category": "food",
+    "description": null,
+    "latitude": 43.20978,
+    "longitude": -77.951197,
+    "price_level": null,
+    "opening_hours": {
+      "format": "osm",
+      "raw": "Mo-Th 07:45-16:00; Fr 07:45-14:30; Sa,Su unknown"
+    },
+    "attributes": {
+      "notes": "Inside Drake Memorial Library, 1st floor. Weekend hours not listed.",
+      "checked_source": "basc1.org Locations & Hours"
+    },
+    "source_name": "Manual verification",
+    "source_url": null,
+    "source_ref": "manual:raj-madan-cafe",
+    "verified_at": "2026-11-17T00:00:00+00:00",
+    "provenance": {
+      "verified_fields": [
+        "opening_hours"
+      ],
+      "missing_fields": [],
+      "manual": {
+        "status": "yes",
+        "source": "basc1.org Locations & Hours",
+        "date_checked": "2026-11-17T00:00:00+00:00"
+      }
+    }
+  },
+  {
+    "name": "Rakov Center",
+    "category": "campus_building",
+    "description": null,
+    "latitude": 43.2117426,
+    "longitude": -77.946097,
+    "price_level": null,
+    "opening_hours": null,
+    "attributes": {
+      "kind": "university",
+      "osm_tag": "building=university",
+      "address": {
+        "city": "Brockport",
+        "housenumber": "60",
+        "postcode": "14420",
+        "state": "NY",
+        "street": "Kenyon Street"
+      },
+      "osm_name": "Rakov Center For Student Services",
+      "accessibility_notes": "All-gender restroom (1), ground floor, single-user",
+      "services_offered": [
+        "Undergraduate & Graduate Admissions",
+        "Center for Graduate Studies",
+        "Scholarships & Aid"
+      ],
+      "checked_source": "SUNY Brockport campus map (webapp.brockport.edu/map data)"
+    },
+    "source_name": "OpenStreetMap",
+    "source_url": "https://www.openstreetmap.org/way/569122981",
+    "source_ref": "osm:way/569122981",
+    "verified_at": "2026-11-17T00:00:00+00:00",
+    "provenance": {
+      "collected_at": "2026-11-17T18:08:46.064320+00:00",
+      "source_data_timestamp": "2026-11-17T18:07:51Z",
+      "license": "ODbL — © OpenStreetMap contributors",
+      "verified_fields": [
+        "accessibility_notes",
+        "name",
+        "services_offered"
+      ],
+      "missing_fields": [
+        "opening_hours"
+      ],
+      "manual": {
+        "status": "yes",
+        "source": "SUNY Brockport campus map (webapp.brockport.edu/map data)",
+        "date_checked": "2026-11-17T00:00:00+00:00"
+      }
+    }
+  },
+  {
+    "name": "Rochester Regional Health Brockport Medical Campus",
+    "category": "service",
+    "description": null,
+    "latitude": 43.1995105,
+    "longitude": -77.9495918,
+    "price_level": null,
+    "opening_hours": {
+      "format": "osm",
+      "raw": "Mo-Fr 08:00-17:00"
+    },
+    "attributes": {
+      "kind": "clinic",
+      "osm_tag": "amenity=clinic",
+      "amenity": "clinic",
+      "operator": "Rochester Regional Health",
+      "address": {
+        "city": "Brockport",
+        "housenumber": "6668",
+        "postcode": "14420",
+        "state": "NY",
+        "street": "Fourth Section Road"
+      },
+      "osm_name": "Brockport Medical Campus",
+      "wheelchair": "yes",
+      "accessibility_notes": "Family Medicine office listed as handicap accessible; free WiFi",
+      "services_offered": [
+        "Family Medicine",
+        "OB/GYN",
+        "Orthopedics",
+        "Physical Therapy & Rehab",
+        "Heart Institute",
+        "Diabetes & Endocrinology",
+        "Westside Surgical",
+        "Hand Surgery"
+      ],
+      "notes": "6668 4th Section Rd. Hours vary by office (Family Medicine Mon-Fri 8am-5pm; PT runs about 7am-6pm). Not a walk-in clinic.",
+      "checked_source": "rochesterregional.org"
+    },
+    "source_name": "OpenStreetMap",
+    "source_url": "https://www.openstreetmap.org/relation/15099610",
+    "source_ref": "osm:relation/15099610",
+    "verified_at": "2026-11-17T00:00:00+00:00",
+    "provenance": {
+      "collected_at": "2026-11-17T18:08:46.064320+00:00",
+      "source_data_timestamp": "2026-11-17T18:07:51Z",
+      "license": "ODbL — © OpenStreetMap contributors",
+      "verified_fields": [
+        "accessibility_notes",
+        "name",
+        "opening_hours",
+        "services_offered",
+        "wheelchair"
+      ],
+      "missing_fields": [],
+      "manual": {
+        "status": "yes",
+        "source": "rochesterregional.org",
+        "date_checked": "2026-11-17T00:00:00+00:00"
+      }
+    }
+  },
+  {
+    "name": "Salvatore's Old Fashioned Pizzeria",
+    "category": "food",
+    "description": null,
+    "latitude": 43.2180682,
+    "longitude": -77.9379581,
+    "price_level": 2,
+    "opening_hours": {
+      "format": "osm",
+      "raw": "Mo-Su 11:00-21:00"
+    },
+    "attributes": {
+      "kind": "restaurant",
+      "osm_tag": "amenity=restaurant",
+      "amenity": "restaurant",
+      "cuisine": [
+        "pizza",
+        "wings",
+        "subs"
+      ],
+      "website": "https://www.salvatores.com/locations/brockport",
+      "phone": "+1 585-637-5555",
+      "brand": "Salvatore's Old Fashioned Pizzeria",
+      "short_name": "Salvatore's",
+      "address": {
+        "city": "Brockport",
+        "housenumber": "39",
+        "postcode": "14420",
+        "state": "NY",
+        "street": "North Main Street"
+      },
+      "services_offered": [
+        "Dine-in",
+        "takeout",
+        "delivery (FREE delivery with SUNY Brockport student/staff ID)",
+        "gluten-free and cauliflower crust"
+      ],
+      "notes": "39 N Main St, (585) 637-5555. Has $10 daily deals.",
+      "checked_source": "salvatores.com/locations/brockport"
+    },
+    "source_name": "OpenStreetMap",
+    "source_url": "https://www.openstreetmap.org/node/11932155722",
+    "source_ref": "osm:node/11932155722",
+    "verified_at": "2026-11-17T00:00:00+00:00",
+    "provenance": {
+      "collected_at": "2026-11-17T18:08:46.064320+00:00",
+      "source_data_timestamp": "2026-11-17T18:07:51Z",
+      "license": "ODbL — © OpenStreetMap contributors",
+      "verified_fields": [
+        "cuisine",
+        "opening_hours",
+        "price_level",
+        "services_offered"
+      ],
+      "missing_fields": [],
+      "manual": {
+        "status": "yes",
+        "source": "salvatores.com/locations/brockport",
+        "date_checked": "2026-11-17T00:00:00+00:00"
+      }
+    }
+  },
+  {
+    "name": "Seymour Union",
+    "category": "campus_building",
+    "description": null,
+    "latitude": 43.2117798,
+    "longitude": -77.9472094,
+    "price_level": null,
+    "opening_hours": null,
+    "attributes": {
+      "kind": "university",
+      "osm_tag": "building=university",
+      "address": {
+        "city": "Brockport",
+        "housenumber": "100",
+        "postcode": "14420",
+        "state": "NY",
+        "street": "Residence Drive"
+      },
+      "osm_name": "Seymour College Union",
+      "accessibility_notes": "Family/single all-gender restroom (1st floor near ballroom); diaper-changing stations in women's and men's restrooms",
+      "study_space": "yes",
+      "study_notes": "Campus map lists places to eat, study and relax between classes",
+      "services_offered": [
+        "Campus Store",
+        "Student Government",
+        "Center for Gender & Sexual Diversity",
+        "Joey Jackson Intercultural Center",
+        "student mail room",
+        "Ballroom",
+        "Jitterbugs Cafe",
+        "The Square (incl. Subway)"
+      ],
+      "notes": "Jitterbugs Mon-Thu 7:30am-4pm, Fri 7:30am-2pm. The Square Mon-Thu 8am-3pm, Fri 8am-2pm. Subway Mon-Thu 10am-4pm, Fri 10am-2pm. Thanksgiving: closed Nov 25-29.",
+      "checked_source": "SUNY Brockport campus map (webapp.brockport.edu/map data); basc1.org Locations & Hours"
+    },
+    "source_name": "OpenStreetMap",
+    "source_url": "https://www.openstreetmap.org/way/569122980",
+    "source_ref": "osm:way/569122980",
+    "verified_at": "2026-11-17T00:00:00+00:00",
+    "provenance": {
+      "collected_at": "2026-11-17T18:08:46.064320+00:00",
+      "source_data_timestamp": "2026-11-17T18:07:51Z",
+      "license": "ODbL — © OpenStreetMap contributors",
+      "verified_fields": [
+        "accessibility_notes",
+        "name",
+        "services_offered",
+        "study_notes",
+        "study_space"
+      ],
+      "missing_fields": [
+        "opening_hours"
+      ],
+      "manual": {
+        "status": "yes",
+        "source": "SUNY Brockport campus map (webapp.brockport.edu/map data); basc1.org Locations & Hours",
+        "date_checked": "2026-11-17T00:00:00+00:00"
+      }
+    }
+  },
+  {
+    "name": "Smith Hall",
+    "category": "campus_building",
+    "description": null,
+    "latitude": 43.2128089,
+    "longitude": -77.9472596,
+    "price_level": null,
+    "opening_hours": null,
+    "attributes": {
+      "kind": "university",
+      "osm_tag": "building=university",
+      "address": {
+        "city": "Brockport",
+        "housenumber": "155",
+        "postcode": "14420",
+        "state": "NY",
+        "street": "Monroe Avenue"
+      },
+      "accessibility_notes": "All-gender restrooms (2), ground floor, multi-stall",
+      "services_offered": [
+        "Science offices and classrooms"
+      ],
+      "checked_source": "SUNY Brockport campus map (webapp.brockport.edu/map data)"
+    },
+    "source_name": "OpenStreetMap",
+    "source_url": "https://www.openstreetmap.org/way/569122984",
+    "source_ref": "osm:way/569122984",
+    "verified_at": "2026-11-17T00:00:00+00:00",
+    "provenance": {
+      "collected_at": "2026-11-17T18:08:46.064320+00:00",
+      "source_data_timestamp": "2026-11-17T18:07:51Z",
+      "license": "ODbL — © OpenStreetMap contributors",
+      "verified_fields": [
+        "accessibility_notes",
+        "services_offered"
+      ],
+      "missing_fields": [
+        "opening_hours"
+      ],
+      "manual": {
+        "status": "yes",
+        "source": "SUNY Brockport campus map (webapp.brockport.edu/map data)",
+        "date_checked": "2026-11-17T00:00:00+00:00"
+      }
+    }
+  },
+  {
+    "name": "Special Events Recreation Center (The SERC)",
+    "category": "campus_building",
+    "description": null,
+    "latitude": 43.2081131,
+    "longitude": -77.9528899,
+    "price_level": null,
+    "opening_hours": {
+      "format": "osm",
+      "raw": "Mo-Th 06:00-23:00; Fr 06:00-21:00; Sa 08:00-21:00; Su 08:00-22:00"
+    },
+    "attributes": {
+      "kind": "university",
+      "osm_tag": "building=university",
+      "address": {
+        "city": "Brockport",
+        "housenumber": "325",
+        "postcode": "14420",
+        "state": "NY",
+        "street": "New Campus Drive"
+      },
+      "osm_name": "Special Events Recreation Center (SERC)",
+      "accessibility_notes": "Family/single all-gender restroom and diaper-changing station, ground floor",
+      "services_offered": [
+        "Campus Recreation",
+        "Fitness Center",
+        "Field House",
+        "indoor track",
+        "basketball and tennis courts"
+      ],
+      "notes": "Hours are for the Fitness Center during the semester. Field House is open only limited blocks. Closed Nov 26-28; open 12pm-10pm Nov 29.",
+      "checked_source": "SUNY Brockport campus map (webapp.brockport.edu/map data); brockport.edu Campus Recreation hours"
+    },
+    "source_name": "OpenStreetMap",
+    "source_url": "https://www.openstreetmap.org/way/569122962",
+    "source_ref": "osm:way/569122962",
+    "verified_at": "2026-11-17T00:00:00+00:00",
+    "provenance": {
+      "collected_at": "2026-11-17T18:08:46.064320+00:00",
+      "source_data_timestamp": "2026-11-17T18:07:51Z",
+      "license": "ODbL — © OpenStreetMap contributors",
+      "verified_fields": [
+        "accessibility_notes",
+        "name",
+        "opening_hours",
+        "services_offered"
+      ],
+      "missing_fields": [],
+      "manual": {
+        "status": "yes",
+        "source": "SUNY Brockport campus map (webapp.brockport.edu/map data); brockport.edu Campus Recreation hours",
+        "date_checked": "2026-11-17T00:00:00+00:00"
+      }
+    }
+  },
+  {
+    "name": "Strong West Emergency (UR Medicine)",
+    "category": "service",
+    "description": null,
+    "latitude": 43.2213366,
+    "longitude": -77.944362,
+    "price_level": null,
+    "opening_hours": {
+      "format": "osm",
+      "raw": "24/7"
+    },
+    "attributes": {
+      "kind": "clinic",
+      "osm_tag": "amenity=clinic",
+      "amenity": "clinic",
+      "wheelchair": "yes",
+      "phone": "+1-585-758-1010",
+      "operator": "University of Rochester Medical Center",
+      "short_name": "Strong West ER",
+      "address": {
+        "city": "Brockport",
+        "housenumber": "156",
+        "postcode": "14420",
+        "state": "NY",
+        "street": "West Avenue"
+      },
+      "osm_name": "Emergency - Strong West",
+      "services_offered": [
+        "Emergency department (free-standing, no inpatient beds)",
+        "24/7 X-ray",
+        "imaging",
+        "labs",
+        "surgical center"
+      ],
+      "notes": "156 West Ave, (585) 758-1010. Listed by SUNY Brockport as the nearest ER. For life-threatening emergencies call 911 (off campus) or (585) 395-2222 (on campus).",
+      "checked_source": "urmc.rochester.edu/strong-west; brockport.edu Health Center"
+    },
+    "source_name": "OpenStreetMap",
+    "source_url": "https://www.openstreetmap.org/node/12695827474",
+    "source_ref": "osm:node/12695827474",
+    "verified_at": "2026-11-17T00:00:00+00:00",
+    "provenance": {
+      "collected_at": "2026-11-17T18:08:46.064320+00:00",
+      "source_data_timestamp": "2026-11-17T18:07:51Z",
+      "license": "ODbL — © OpenStreetMap contributors",
+      "verified_fields": [
+        "name",
+        "opening_hours",
+        "services_offered",
+        "wheelchair"
+      ],
+      "missing_fields": [],
+      "manual": {
+        "status": "yes",
+        "source": "urmc.rochester.edu/strong-west; brockport.edu Health Center",
+        "date_checked": "2026-11-17T00:00:00+00:00"
+      }
+    }
+  },
+  {
+    "name": "Subway (Seymour Union)",
+    "category": "food",
+    "description": null,
+    "latitude": 43.21178,
+    "longitude": -77.947209,
+    "price_level": null,
+    "opening_hours": {
+      "format": "osm",
+      "raw": "Mo-Th 10:00-16:00; Fr 10:00-14:00; Sa,Su unknown"
+    },
+    "attributes": {
+      "cuisine": [
+        "sandwich"
+      ],
+      "notes": "Inside Seymour Union, in The Square. Weekend hours not listed. Thanksgiving: closed Nov 25-29.",
+      "checked_source": "basc1.org Locations & Hours"
+    },
+    "source_name": "Manual verification",
+    "source_url": null,
+    "source_ref": "manual:subway-seymour-union",
+    "verified_at": "2026-11-17T00:00:00+00:00",
+    "provenance": {
+      "verified_fields": [
+        "cuisine",
+        "opening_hours"
+      ],
+      "missing_fields": [],
+      "manual": {
+        "status": "yes",
+        "source": "basc1.org Locations & Hours",
+        "date_checked": "2026-11-17T00:00:00+00:00"
+      }
+    }
+  },
+  {
+    "name": "Taco Bell",
+    "category": "food",
+    "description": null,
+    "latitude": 43.1995684,
+    "longitude": -77.943804,
+    "price_level": 1,
+    "opening_hours": {
+      "format": "osm",
+      "raw": "Mo-Th,Su 07:00-01:00; Fr,Sa 07:00-03:00"
+    },
+    "attributes": {
+      "kind": "fast_food",
+      "osm_tag": "amenity=fast_food",
+      "amenity": "fast_food",
+      "cuisine": [
+        "mexican",
+        "tex-mex"
+      ],
+      "takeaway": "yes",
+      "outdoor_seating": "yes",
+      "website": "https://locations.tacobell.com/ny/brockport/4721-lake-rd.html",
+      "brand": "Taco Bell",
+      "address": {
+        "city": "Brockport",
+        "housenumber": "4721",
+        "postcode": "14420",
+        "state": "NY",
+        "street": "Lake Road"
+      },
+      "services_offered": [
+        "Drive-thru (late night)",
+        "dine-in",
+        "breakfast",
+        "delivery"
+      ],
+      "notes": "4721 Lake Rd S. Hours are drive-thru hours; the dining room is open 7am-10pm.",
+      "checked_source": "locations.tacobell.com"
+    },
+    "source_name": "OpenStreetMap",
+    "source_url": "https://www.openstreetmap.org/relation/15096779",
+    "source_ref": "osm:relation/15096779",
+    "verified_at": "2026-11-17T00:00:00+00:00",
+    "provenance": {
+      "collected_at": "2026-11-17T18:08:46.064320+00:00",
+      "source_data_timestamp": "2026-11-17T18:07:51Z",
+      "license": "ODbL — © OpenStreetMap contributors",
+      "verified_fields": [
+        "cuisine",
+        "opening_hours",
+        "price_level",
+        "services_offered"
+      ],
+      "missing_fields": [],
+      "manual": {
+        "status": "yes",
+        "source": "locations.tacobell.com",
+        "date_checked": "2026-11-17T00:00:00+00:00"
+      }
+    }
+  },
+  {
+    "name": "The Nest",
+    "category": "food",
+    "description": null,
+    "latitude": 43.211946,
+    "longitude": -77.954794,
+    "price_level": null,
+    "opening_hours": {
+      "format": "osm",
+      "raw": "Mo-Su 11:00-23:00"
+    },
+    "attributes": {
+      "notes": "Store inside Harrison Dining Hall. Cashless. Thanksgiving: Harrison closed Nov 25-28.",
+      "checked_source": "basc1.org Locations & Hours"
+    },
+    "source_name": "Manual verification",
+    "source_url": null,
+    "source_ref": "manual:the-nest",
+    "verified_at": "2026-11-17T00:00:00+00:00",
+    "provenance": {
+      "verified_fields": [
+        "opening_hours"
+      ],
+      "missing_fields": [],
+      "manual": {
+        "status": "yes",
+        "source": "basc1.org Locations & Hours",
+        "date_checked": "2026-11-17T00:00:00+00:00"
+      }
+    }
+  },
+  {
+    "name": "The Square",
+    "category": "food",
+    "description": null,
+    "latitude": 43.21178,
+    "longitude": -77.947209,
+    "price_level": null,
+    "opening_hours": {
+      "format": "osm",
+      "raw": "Mo-Th 08:00-15:00; Fr 08:00-14:00; Sa,Su unknown"
+    },
+    "attributes": {
+      "notes": "Inside Seymour Union; includes Subway. Weekend hours not listed. Thanksgiving: closed Nov 25-29.",
+      "checked_source": "basc1.org Locations & Hours"
+    },
+    "source_name": "Manual verification",
+    "source_url": null,
+    "source_ref": "manual:the-square",
+    "verified_at": "2026-11-17T00:00:00+00:00",
+    "provenance": {
+      "verified_fields": [
+        "opening_hours"
+      ],
+      "missing_fields": [],
+      "manual": {
+        "status": "yes",
+        "source": "basc1.org Locations & Hours",
+        "date_checked": "2026-11-17T00:00:00+00:00"
+      }
+    }
+  },
+  {
+    "name": "Thompson Hall",
+    "category": "residence",
+    "description": null,
+    "latitude": 43.2116986,
+    "longitude": -77.9484767,
+    "price_level": null,
+    "opening_hours": null,
+    "attributes": {
+      "kind": "dormitory",
+      "osm_tag": "building=dormitory",
+      "address": {
+        "city": "Brockport",
+        "housenumber": "200",
+        "postcode": "14420",
+        "state": "NY",
+        "street": "Residence Drive"
+      },
+      "accessibility_notes": "All-gender restrooms (4), lobby and Residential Life office, single-user",
+      "services_offered": [
+        "Residential Life / Learning Communities main office"
+      ],
+      "notes": "Corridor-style; first-year students. Renovated 2010.",
+      "checked_source": "SUNY Brockport campus map (webapp.brockport.edu/map data)"
+    },
+    "source_name": "OpenStreetMap",
+    "source_url": "https://www.openstreetmap.org/way/569122985",
+    "source_ref": "osm:way/569122985",
+    "verified_at": "2026-11-17T00:00:00+00:00",
+    "provenance": {
+      "collected_at": "2026-11-17T18:08:46.064320+00:00",
+      "source_data_timestamp": "2026-11-17T18:07:51Z",
+      "license": "ODbL — © OpenStreetMap contributors",
+      "verified_fields": [
+        "accessibility_notes",
+        "services_offered"
+      ],
+      "missing_fields": [
+        "opening_hours"
+      ],
+      "manual": {
+        "status": "yes",
+        "source": "SUNY Brockport campus map (webapp.brockport.edu/map data)",
+        "date_checked": "2026-11-17T00:00:00+00:00"
+      }
+    }
+  },
+  {
+    "name": "Tim Hortons",
+    "category": "food",
+    "description": null,
+    "latitude": 43.1978089,
+    "longitude": -77.9459808,
+    "price_level": 1,
+    "opening_hours": {
+      "format": "osm",
+      "raw": "Mo-Su 05:00-20:00"
+    },
+    "attributes": {
+      "kind": "cafe",
+      "osm_tag": "amenity=cafe",
+      "amenity": "cafe",
+      "cuisine": [
+        "coffee_shop",
+        "donut",
+        "breakfast"
+      ],
+      "takeaway": "yes",
+      "delivery": "yes",
+      "internet_access": "wlan",
+      "phone": "+1 585-637-3150",
+      "brand": "Tim Hortons",
+      "address": {
+        "city": "Brockport",
+        "housenumber": "6573",
+        "postcode": "14420",
+        "state": "NY",
+        "street": "Fourth Section Road"
+      },
+      "notes": "6573 4th Section Rd. Uber Eats shows 5am-7:30pm every day, which may be delivery-only hours.",
+      "checked_source": "Uber Eats; OSM"
+    },
+    "source_name": "OpenStreetMap",
+    "source_url": "https://www.openstreetmap.org/way/1257920489",
+    "source_ref": "osm:way/1257920489",
+    "verified_at": "2026-11-17T00:00:00+00:00",
+    "provenance": {
+      "collected_at": "2026-11-17T18:08:46.064320+00:00",
+      "source_data_timestamp": "2026-11-17T18:07:51Z",
+      "license": "ODbL — © OpenStreetMap contributors",
+      "verified_fields": [
+        "cuisine",
+        "opening_hours",
+        "price_level"
+      ],
+      "missing_fields": [],
+      "manual": {
+        "status": "yes",
+        "source": "Uber Eats; OSM",
+        "date_checked": "2026-11-17T00:00:00+00:00"
+      }
+    }
+  },
+  {
+    "name": "TRAX",
+    "category": "food",
+    "description": null,
+    "latitude": 43.211946,
+    "longitude": -77.954794,
+    "price_level": null,
+    "opening_hours": {
+      "format": "osm",
+      "raw": "Mo-Su 19:30-23:00"
+    },
+    "attributes": {
+      "notes": "Inside Harrison Dining Hall (late night). Cashless. Thanksgiving: Harrison closed Nov 25-28.",
+      "checked_source": "basc1.org Locations & Hours"
+    },
+    "source_name": "Manual verification",
+    "source_url": null,
+    "source_ref": "manual:trax",
+    "verified_at": "2026-11-17T00:00:00+00:00",
+    "provenance": {
+      "verified_fields": [
+        "opening_hours"
+      ],
+      "missing_fields": [],
+      "manual": {
+        "status": "yes",
+        "source": "basc1.org Locations & Hours",
+        "date_checked": "2026-11-17T00:00:00+00:00"
+      }
+    }
+  },
+  {
+    "name": "Tuttle North (Wegmans Ice Arena)",
+    "category": "recreation",
+    "description": null,
+    "latitude": 43.2085955,
+    "longitude": -77.9510129,
+    "price_level": null,
+    "opening_hours": null,
+    "attributes": {
+      "kind": "sports_centre",
+      "osm_tag": "leisure=sports_centre",
+      "address": {
+        "city": "Brockport",
+        "housenumber": "321",
+        "postcode": "14420",
+        "state": "NY",
+        "street": "New Campus Drive"
+      },
+      "osm_name": "Tuttle North Athletic Complex",
+      "accessibility_notes": "All-gender restrooms (4): upper level near lecture hall, ice rink, annex 2nd floor; single-user",
+      "services_offered": [
+        "Wegmans Ice Arena",
+        "Eagles Lookout",
+        "gyms",
+        "classrooms",
+        "pools",
+        "racquetball courts (Tuttle Complex)"
+      ],
+      "checked_source": "SUNY Brockport campus map (webapp.brockport.edu/map data)"
+    },
+    "source_name": "OpenStreetMap",
+    "source_url": "https://www.openstreetmap.org/way/1200906556",
+    "source_ref": "osm:way/1200906556",
+    "verified_at": "2026-11-17T00:00:00+00:00",
+    "provenance": {
+      "collected_at": "2026-11-17T18:08:46.064320+00:00",
+      "source_data_timestamp": "2026-11-17T18:07:51Z",
+      "license": "ODbL — © OpenStreetMap contributors",
+      "verified_fields": [
+        "accessibility_notes",
+        "name",
+        "services_offered"
+      ],
+      "missing_fields": [
+        "opening_hours"
+      ],
+      "manual": {
+        "status": "yes",
+        "source": "SUNY Brockport campus map (webapp.brockport.edu/map data)",
+        "date_checked": "2026-11-17T00:00:00+00:00"
+      }
+    }
+  },
+  {
+    "name": "Tuttle South",
+    "category": "recreation",
+    "description": null,
+    "latitude": 43.2078203,
+    "longitude": -77.9504054,
+    "price_level": null,
+    "opening_hours": null,
+    "attributes": {
+      "kind": "sports_centre",
+      "osm_tag": "leisure=sports_centre",
+      "address": {
+        "city": "Brockport",
+        "housenumber": "323",
+        "postcode": "14420",
+        "state": "NY",
+        "street": "New Campus Drive"
+      },
+      "osm_name": "Tuttle South Gymnasium",
+      "services_offered": [
+        "Gymnasiums, classrooms, offices, pools, exercise facilities, racquetball courts (Tuttle Complex)"
+      ],
+      "checked_source": "SUNY Brockport campus map (webapp.brockport.edu/map data)"
+    },
+    "source_name": "OpenStreetMap",
+    "source_url": "https://www.openstreetmap.org/way/569122961",
+    "source_ref": "osm:way/569122961",
+    "verified_at": "2026-11-17T00:00:00+00:00",
+    "provenance": {
+      "collected_at": "2026-11-17T18:08:46.064320+00:00",
+      "source_data_timestamp": "2026-11-17T18:07:51Z",
+      "license": "ODbL — © OpenStreetMap contributors",
+      "verified_fields": [
+        "name",
+        "services_offered"
+      ],
+      "missing_fields": [
+        "opening_hours"
+      ],
+      "manual": {
+        "status": "yes",
+        "source": "SUNY Brockport campus map (webapp.brockport.edu/map data)",
+        "date_checked": "2026-11-17T00:00:00+00:00"
+      }
+    }
+  },
+  {
+    "name": "UR Medicine Orthopaedics & Physical Performance - Brockport",
+    "category": "service",
+    "description": null,
+    "latitude": 43.2219419,
+    "longitude": -77.9445132,
+    "price_level": null,
+    "opening_hours": {
+      "format": "osm",
+      "raw": "Mo-Fr 08:00-16:30"
+    },
+    "attributes": {
+      "kind": "clinic",
+      "osm_tag": "amenity=clinic",
+      "amenity": "clinic",
+      "wheelchair": "yes",
+      "website": "https://www.urmc.rochester.edu/locations/orthopaedics-brockport",
+      "phone": "+1-585-275-5321",
+      "operator": "University of Rochester Medical Center",
+      "address": {
+        "city": "Brockport",
+        "housenumber": "156",
+        "postcode": "14420",
+        "state": "NY",
+        "street": "West Avenue"
+      },
+      "osm_name": "UR Medicine Orthopaedics, Rehabilitation & Podiatry",
+      "services_offered": [
+        "Orthopaedics",
+        "same-day orthopaedic urgent care (weekdays)"
+      ],
+      "notes": "Strong West Annex, Building D (156 West Ave campus). Daily hours vary.",
+      "checked_source": "urmc.rochester.edu"
+    },
+    "source_name": "OpenStreetMap",
+    "source_url": "https://www.openstreetmap.org/node/12695827409",
+    "source_ref": "osm:node/12695827409",
+    "verified_at": "2026-11-17T00:00:00+00:00",
+    "provenance": {
+      "collected_at": "2026-11-17T18:08:46.064320+00:00",
+      "source_data_timestamp": "2026-11-17T18:07:51Z",
+      "license": "ODbL — © OpenStreetMap contributors",
+      "verified_fields": [
+        "name",
+        "opening_hours",
+        "services_offered",
+        "wheelchair"
+      ],
+      "missing_fields": [],
+      "manual": {
+        "status": "yes",
+        "source": "urmc.rochester.edu",
+        "date_checked": "2026-11-17T00:00:00+00:00"
+      }
+    }
+  },
+  {
+    "name": "Walgreens",
+    "category": "service",
+    "description": null,
+    "latitude": 43.2196244,
+    "longitude": -77.9384825,
+    "price_level": null,
+    "opening_hours": {
+      "format": "osm",
+      "raw": "Mo-Su 08:00-21:00"
+    },
+    "attributes": {
+      "kind": "chemist",
+      "osm_tag": "shop=chemist",
+      "website": "https://www.walgreens.com/locator/walgreens-73+n+main+st-brockport-ny-14420/id=18074",
+      "brand": "Walgreens",
+      "address": {
+        "city": "Brockport",
+        "housenumber": "73",
+        "postcode": "14420",
+        "state": "NY",
+        "street": "North Main Street",
+        "unit": "1"
+      },
+      "services_offered": [
+        "Pharmacy",
+        "FedEx drop-off/pickup",
+        "retail"
+      ],
+      "notes": "73 N Main St, (585) 637-1151. Pharmacy: Mon-Fri 9am-8pm, Sun 10am-2pm (closed 1:30-2pm). One listing says the store closes at 10pm.",
+      "checked_source": "storelocators.com; mapdoor; WellRx"
+    },
+    "source_name": "OpenStreetMap",
+    "source_url": "https://www.openstreetmap.org/way/750644526",
+    "source_ref": "osm:way/750644526",
+    "verified_at": "2026-11-17T00:00:00+00:00",
+    "provenance": {
+      "collected_at": "2026-11-17T18:08:46.064320+00:00",
+      "source_data_timestamp": "2026-11-17T18:07:51Z",
+      "license": "ODbL — © OpenStreetMap contributors",
+      "verified_fields": [
+        "opening_hours",
+        "services_offered"
+      ],
+      "missing_fields": [],
+      "manual": {
+        "status": "yes",
+        "source": "storelocators.com; mapdoor; WellRx",
+        "date_checked": "2026-11-17T00:00:00+00:00"
+      }
+    }
+  },
+  {
+    "name": "Wegmans",
+    "category": "service",
+    "description": null,
+    "latitude": 43.2005242,
+    "longitude": -77.9475517,
+    "price_level": null,
+    "opening_hours": {
+      "format": "osm",
+      "raw": "Mo-Su 06:00-24:00"
+    },
+    "attributes": {
+      "kind": "supermarket",
+      "osm_tag": "shop=supermarket",
+      "operator": "Wegmans Food Markets",
+      "brand": "Wegmans",
+      "address": {
+        "city": "Brockport",
+        "housenumber": "6660",
+        "postcode": "14420",
+        "state": "NY",
+        "street": "Fourth Section Road"
+      },
+      "services_offered": [
+        "Groceries",
+        "pharmacy (Mo-Fr 8:30am-9pm, Sa-Su 8:30am-6pm)",
+        "Meals 2GO",
+        "prepared foods",
+        "delivery and pickup"
+      ],
+      "notes": "6660 4th Section Rd, 585-637-3111.",
+      "checked_source": "wegmans.com/stores/brockport-ny"
+    },
+    "source_name": "OpenStreetMap",
+    "source_url": "https://www.openstreetmap.org/relation/15096743",
+    "source_ref": "osm:relation/15096743",
+    "verified_at": "2026-11-17T00:00:00+00:00",
+    "provenance": {
+      "collected_at": "2026-11-17T18:08:46.064320+00:00",
+      "source_data_timestamp": "2026-11-17T18:07:51Z",
+      "license": "ODbL — © OpenStreetMap contributors",
+      "verified_fields": [
+        "opening_hours",
+        "services_offered"
+      ],
+      "missing_fields": [],
+      "manual": {
+        "status": "yes",
+        "source": "wegmans.com/stores/brockport-ny",
+        "date_checked": "2026-11-17T00:00:00+00:00"
+      }
+    }
+  },
+  {
+    "name": "WellNow Urgent Care",
+    "category": "service",
+    "description": null,
+    "latitude": 43.1979269,
+    "longitude": -77.9449087,
+    "price_level": null,
+    "opening_hours": {
+      "format": "osm",
+      "raw": "Mo-Su 08:00-20:00"
+    },
+    "attributes": {
+      "kind": "clinic",
+      "osm_tag": "amenity=clinic",
+      "amenity": "clinic",
+      "brand": "WellNow Urgent Care",
+      "services_offered": [
+        "Walk-in urgent care",
+        "telehealth 24/7",
+        "takes most insurance incl. Medicare/Medicaid"
+      ],
+      "notes": "6555 4th Section Rd (Route 31).",
+      "checked_source": "wellnow.com; Solv"
+    },
+    "source_name": "OpenStreetMap",
+    "source_url": "https://www.openstreetmap.org/node/13899797062",
+    "source_ref": "osm:node/13899797062",
+    "verified_at": "2026-11-17T00:00:00+00:00",
+    "provenance": {
+      "collected_at": "2026-11-17T18:08:46.064320+00:00",
+      "source_data_timestamp": "2026-11-17T18:07:51Z",
+      "license": "ODbL — © OpenStreetMap contributors",
+      "verified_fields": [
+        "opening_hours",
+        "services_offered"
+      ],
+      "missing_fields": [],
+      "manual": {
+        "status": "yes",
+        "source": "wellnow.com; Solv",
+        "date_checked": "2026-11-17T00:00:00+00:00"
+      }
+    }
+  },
+  {
+    "name": "Wendy's",
+    "category": "food",
+    "description": null,
+    "latitude": 43.2028736,
+    "longitude": -77.9417058,
+    "price_level": 1,
+    "opening_hours": {
+      "format": "osm",
+      "raw": "Mo-Su 10:00-01:00"
+    },
+    "attributes": {
+      "kind": "fast_food",
+      "osm_tag": "amenity=fast_food",
+      "amenity": "fast_food",
+      "cuisine": [
+        "burger"
+      ],
+      "takeaway": "yes",
+      "brand": "Wendy's",
+      "address": {
+        "city": "Brockport",
+        "housenumber": "4640",
+        "postcode": "14420",
+        "state": "NY",
+        "street": "Lake Road"
+      },
+      "typical_meal_usd": 7.99,
+      "services_offered": [
+        "Drive-thru",
+        "dine-in",
+        "delivery"
+      ],
+      "notes": "4640 Lake Rd, (585) 745-6691. Price is the Dave's Single combo shown on Wendy's site.",
+      "checked_source": "locations.wendys.com"
+    },
+    "source_name": "OpenStreetMap",
+    "source_url": "https://www.openstreetmap.org/node/8785886498",
+    "source_ref": "osm:node/8785886498",
+    "verified_at": "2026-11-17T00:00:00+00:00",
+    "provenance": {
+      "collected_at": "2026-11-17T18:08:46.064320+00:00",
+      "source_data_timestamp": "2026-11-17T18:07:51Z",
+      "license": "ODbL — © OpenStreetMap contributors",
+      "verified_fields": [
+        "cuisine",
+        "opening_hours",
+        "price_level",
+        "services_offered",
+        "typical_meal_usd"
+      ],
+      "missing_fields": [],
+      "manual": {
+        "status": "yes",
+        "source": "locations.wendys.com",
+        "date_checked": "2026-11-17T00:00:00+00:00"
+      }
+    }
+  }
+]

@@ -9,6 +9,7 @@ from fastapi.testclient import TestClient
 from sqlalchemy.orm import Session
 
 from app.services.locations.importer import import_records
+from app.services.recommendation.service import SERVICE_COVERAGE_WARNING
 
 
 def synthetic(ref: str, name: str, lng: float, category: str = "food", **extra: Any) -> dict[str, Any]:
@@ -85,7 +86,7 @@ def test_study_space_and_service_intents(client: TestClient, db: Session) -> Non
 
     body = client.post("/api/v1/recommendations", json={**BASE, "intent": "find_service"}).json()
     assert body["recommendations"] == []
-    assert "The dataset has no campus service destinations yet." in body["warnings"]
+    assert SERVICE_COVERAGE_WARNING in body["warnings"]
 
 
 def test_invalid_requests_rejected(client: TestClient) -> None:
