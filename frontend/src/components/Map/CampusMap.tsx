@@ -3,16 +3,20 @@ import "maplibre-gl/dist/maplibre-gl.css";
 import { useEffect, useRef, useState } from "react";
 
 import type { Destination } from "../../types/destination";
+import type { WalkingRoute } from "../../types/route";
 
 /** What the map needs to draw a destination; full Destination records and chat recommendations both fit. */
 export type MapPoint = Pick<Destination, "id" | "name" | "category" | "latitude" | "longitude">;
 import type { Coordinates, UserPosition } from "../../types/location";
 import { circlePolygon } from "./geo";
 import { CAMPUS_CENTER, CAMPUS_ZOOM, MAP_STYLE_URL, USER_ZOOM } from "./mapConfig";
+import { routeFeatureCollection } from "./routeGeoJson";
 
 const ACCURACY_SOURCE = "user-accuracy";
+const ROUTE_SOURCE = "walking-route";
 const DEST_SOURCE = "destinations";
 const DEST_LAYER = "destinations-circle";
+const ROUTE_LAYER = "walking-route-line";
 const EMPTY: GeoJSON.FeatureCollection = { type: "FeatureCollection", features: [] };
 
 interface CampusMapProps {
@@ -25,6 +29,7 @@ interface CampusMapProps {
   destinations: MapPoint[];
   selectedId: string | null;
   onSelectDestination: (id: string) => void;
+  route: WalkingRoute | null;
 }
 
 function destinationsGeoJson(destinations: MapPoint[], selectedId: string | null): GeoJSON.FeatureCollection {
@@ -64,6 +69,7 @@ export default function CampusMap({
   destinations,
   selectedId,
   onSelectDestination,
+  route,
 }: CampusMapProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const popupRef = useRef<maplibregl.Popup | null>(null);
@@ -104,6 +110,15 @@ export default function CampusMap({
         type: "line",
         source: ACCURACY_SOURCE,
         paint: { "line-color": "#2563eb", "line-opacity": 0.4, "line-width": 1 },
+      });
+
+      map.addSource(ROUTE_SOURCE, { type: "geojson", data: EMPTY });
+      map.addLayer({
+        id: ROUTE_LAYER,
+        type: "line",
+        source: ROUTE_SOURCE,
+        layout: { "line-cap": "round", "line-join": "round" },
+        paint: { "line-color": "#00533e", "line-opacity": 0.9, "line-width": 5 },
       });
 
       map.addSource(DEST_SOURCE, { type: "geojson", data: EMPTY });
@@ -212,6 +227,23 @@ export default function CampusMap({
       (map.getSource(DEST_SOURCE) as maplibregl.GeoJSONSource | undefined)?.setData(data),
     );
   }, [destinations, selectedId]);
+
+  // Draw the A* route above the map and fit the camera to its full geometry.
+  useEffect(() => {
+    const map = mapRef.current;
+    if (!map) return;
+    const data = routeFeatureCollection(route);
+    whenReady(map, ROUTE_SOURCE, () => {
+      (map.getSource(ROUTE_SOURCE) as maplibregl.GeoJSONSource | undefined)?.setData(data);
+      if (!route || route.geometry.coordinates.length === 0) return;
+
+      const [first, ...rest] = route.geometry.coordinates;
+      if (!first) return;
+      const bounds = new maplibregl.LngLatBounds(first, first);
+      for (const coordinate of rest) bounds.extend(coordinate);
+      map.fitBounds(bounds, { padding: 48, maxZoom: 18 });
+    });
+  }, [route]);
 
   // Show the selected destination: fly to it and open a popup with its name.
   useEffect(() => {

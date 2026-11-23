@@ -34,10 +34,62 @@ third-party listings and are flagged in each record's `notes`.
 | Path | Contents |
 | --- | --- |
 | `raw/overpass_brockport_<date>.json` | Untouched Overpass export, plus `_collected_at`, `_query`, `_endpoint` |
+| `raw/overpass_brockport_pedestrian_<date>.json` | Untouched pedestrian-way export and its acquisition metadata |
 | `processed/locations.json` | Records ready to import (output of `scripts.fetch_osm`) |
 | `manual/campus_verification_filled.csv` | Hand-collected hours, prices, accessibility, study spaces, services |
 | `processed/locations_verified.json` | OSM records merged with the manual CSV (output of `scripts.apply_manual`); imported by default |
-| `graph/` | Campus pedestrian graph (Phase 5) |
+| `graph/campus_pedestrian.json` | Processed local graph loaded by the A* route API |
+
+### Current pedestrian graph snapshot
+
+- Collected: 2026-11-23; OSM data timestamp: `2026-11-23T18:09:07Z`.
+- Processed: 1,545 ways, 7,665 nodes, and 8,475 edges; 59 ways skipped.
+- Connectivity check: 38 weak components; the largest contains 7,223 nodes.
+- Route smoke test from the campus center reached 71 of 73 stored destinations.
+  Cooper Hall and Holmes Hall currently have no path from that origin.
+
+The disconnected results need map inspection; do not add artificial edges to
+make them reachable.
+
+## Pedestrian graph
+
+`scripts.fetch_pedestrian_graph` follows the same acquisition pattern as
+`scripts.fetch_osm`: it saves the untouched Overpass response with collection
+time, query, and endpoint metadata, then writes the processed graph. The backend
+loads `graph/campus_pedestrian.json` relative to `DATA_DIR`. Its JSON contains
+non-empty `nodes` and `edges` arrays:
+
+```json
+{
+  "nodes": [
+    {"id": "osm:node/123", "latitude": 43.2097, "longitude": -77.9519},
+    {"id": "osm:node/124", "latitude": 43.2098, "longitude": -77.9518},
+    {"id": "osm:node/125", "latitude": 43.2099, "longitude": -77.9517}
+  ],
+  "edges": [
+    {"from": "osm:node/123", "to": "osm:node/124", "oneway": false, "source_ref": "osm:way/456"},
+    {"from": "osm:node/124", "to": "osm:node/125", "oneway": true, "source_ref": "osm:way/457"}
+  ],
+  "provenance": {
+    "source_name": "OpenStreetMap",
+    "source_url": "https://www.openstreetmap.org/",
+    "collected_at": "2026-11-23T12:00:00+00:00",
+    "source_data_timestamp": "2026-11-23T11:00:00Z",
+    "license": "ODbL — © OpenStreetMap contributors"
+  }
+}
+```
+
+Coordinates must be WGS 84 latitude/longitude. `provenance` records the source,
+ODbL attribution, collection time, and OSM data timestamp; each edge's
+`source_ref` identifies its OSM way. Each edge represents an actual
+walkable segment; include intermediate way vertices as nodes so route geometry
+doesn't cut across bends. Edges are bidirectional unless `oneway` is `true`.
+Lengths are calculated from endpoint coordinates. The processor selects
+footways, paths, pedestrian areas, steps, cycleways, and selected local roads;
+it skips ways marked as inaccessible to pedestrians. It honors `oneway:foot`
+but not vehicle-only `oneway` restrictions. OSM may still be incomplete or
+inaccurate. The backend caches the graph until it is restarted.
 
 ## Record provenance
 
@@ -56,9 +108,13 @@ hours are kept verbatim as `{"format": "osm", "raw": "..."}`.
 ```bash
 docker compose exec backend python -m scripts.fetch_osm                 # fetch + process (retries with backoff)
 docker compose exec backend python -m scripts.fetch_osm --from-raw /data/raw/overpass_brockport_2026-11-11.json
+docker compose exec backend python -m scripts.fetch_pedestrian_graph     # fetch + process pedestrian network
+docker compose exec backend python -m scripts.fetch_pedestrian_graph --from-raw /data/raw/overpass_brockport_pedestrian_DATE.json
 docker compose exec backend python -m scripts.apply_manual              # merge manual CSV → locations_verified.json
 docker compose exec backend python -m scripts.import_locations --prune  # upsert into the database; delete dropped records
 ```
 
 The public Overpass server is often at capacity (HTTP 502/504). The script retries with
 exponential backoff; use `--endpoint` to point at another Overpass instance.
+The pedestrian fetch uses the same retry, snapshot, and reprocessing behavior
+as `fetch_osm`.

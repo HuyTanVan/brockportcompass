@@ -1,15 +1,18 @@
-import { useCallback, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 
 import ChatPanel from "./components/Chat/ChatPanel";
 
 import LocationPanel from "./components/LocationPermission/LocationPanel";
 import CampusMap, { type MapPoint } from "./components/Map/CampusMap";
+import { distanceMeters } from "./components/Map/geo";
 import RecenterButton from "./components/NavigationControls/RecenterButton";
+import RoutePanel from "./components/NavigationControls/RoutePanel";
 import DestinationList from "./components/RecommendationCard/DestinationList";
 import StatusBadge from "./components/StatusBadge";
 import { useChat } from "./hooks/useChat";
 import { useDestinations } from "./hooks/useDestinations";
 import { useGeolocation } from "./hooks/useGeolocation";
+import { useRoute } from "./hooks/useRoute";
 import type { Coordinates, UserPosition } from "./types/location";
 
 export default function App() {
@@ -22,6 +25,7 @@ export default function App() {
   const position = gps.position ?? manualPosition;
   const destinations = useDestinations(position);
   const [selectedId, setSelectedId] = useState<string | null>(null);
+  const route = useRoute();
   const chat = useChat();
   const [tab, setTab] = useState<"chat" | "nearby">("chat");
 
@@ -31,21 +35,43 @@ export default function App() {
     [chat.latestRecommendations],
   );
   const mapPoints: MapPoint[] = tab === "chat" && chatPoints.length > 0 ? chatPoints : destinations.items;
-  const toggleSelected = (id: string) => setSelectedId((current) => (current === id ? null : id));
+  const selectedDestination = mapPoints.find((point) => point.id === selectedId) ?? null;
+
+  const toggleSelected = useCallback(
+    (id: string) => {
+      route.clear();
+      setSelectedId((current) => (current === id ? null : id));
+    },
+    [route.clear],
+  );
+  const selectDestination = useCallback(
+    (id: string) => {
+      route.clear();
+      setSelectedId(id);
+    },
+    [route.clear],
+  );
+
+  const routeOrigin = route.state.status === "loaded" ? route.state.origin : null;
+  useEffect(() => {
+    if (routeOrigin && (!position || distanceMeters(routeOrigin, position) >= 75)) route.clear();
+  }, [position?.latitude, position?.longitude, routeOrigin?.latitude, routeOrigin?.longitude, route.clear]);
 
   const useGps = useCallback(() => {
+    route.clear();
     setPickingLocation(false);
     setManualPosition(null);
     gps.start();
-  }, [gps]);
+  }, [gps, route.clear]);
 
   const pickLocation = useCallback(
     (coords: Coordinates) => {
+      route.clear();
       gps.stop();
       setManualPosition({ ...coords, source: "manual", accuracyMeters: null, timestamp: Date.now() });
       setPickingLocation(false);
     },
-    [gps],
+    [gps, route.clear],
   );
 
   return (
@@ -75,9 +101,15 @@ export default function App() {
             position={position}
             pickingLocation={pickingLocation}
             onUseGps={useGps}
-            onStopGps={gps.stop}
+            onStopGps={() => {
+              route.clear();
+              gps.stop();
+            }}
             onTogglePick={() => setPickingLocation((p) => !p)}
-            onClearManual={() => setManualPosition(null)}
+            onClearManual={() => {
+              route.clear();
+              setManualPosition(null);
+            }}
           />
           <hr className="my-5 border-slate-200" />
           <div role="tablist" aria-label="Sidebar" className="mb-4 flex gap-1 rounded-xl bg-brand-50 p-1 text-sm ring-1 ring-brand-100">
@@ -92,6 +124,7 @@ export default function App() {
                 onClick={() => {
                   setTab(t);
                   setSelectedId(null);
+                  route.clear();
                 }}
                 className={`flex-1 rounded-lg px-2 py-1.5 font-medium transition ${tab === t ? "bg-brand-700 text-white shadow-sm" : "text-brand-800 hover:bg-brand-100"}`}
               >
@@ -115,8 +148,22 @@ export default function App() {
             recenterToken={recenterToken}
             destinations={mapPoints}
             selectedId={selectedId}
-            onSelectDestination={setSelectedId}
+            onSelectDestination={selectDestination}
+            route={route.state.status === "loaded" ? route.state.route : null}
           />
+          {selectedDestination && (
+            <div className="absolute bottom-8 left-3 right-16 z-10">
+              <RoutePanel
+                destination={selectedDestination}
+                origin={position}
+                state={route.state}
+                onFindRoute={() => {
+                  if (position) route.findRoute(selectedDestination.id, position);
+                }}
+                onClearRoute={route.clear}
+              />
+            </div>
+          )}
           <div className="absolute bottom-8 right-3">
             <RecenterButton hasPosition={position !== null} onRecenter={() => setRecenterToken((t) => t + 1)} />
           </div>

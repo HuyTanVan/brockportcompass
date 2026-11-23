@@ -3,6 +3,7 @@
 import type { ChatRequest, ChatResponse } from "../types/chat";
 import type { Destination } from "../types/destination";
 import type { Coordinates } from "../types/location";
+import type { RouteRequest, WalkingRoute } from "../types/route";
 
 const API_BASE_URL: string =
   import.meta.env.VITE_API_BASE_URL ?? "http://localhost:8000/api/v1";
@@ -42,6 +43,15 @@ async function request<T>(path: string, init?: RequestInit): Promise<T> {
 
 export function sendChat(body: ChatRequest, signal?: AbortSignal): Promise<ChatResponse> {
   return request<ChatResponse>("/chat", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(body),
+    signal,
+  });
+}
+
+export function getWalkingRoute(body: RouteRequest, signal?: AbortSignal): Promise<WalkingRoute> {
+  return request<WalkingRoute>("/routes", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify(body),
