@@ -39,7 +39,7 @@ class OpenAIIntentExtractor:
     def __init__(self, client: Any, model: str, timeout_seconds: float = 20.0) -> None:
         self._client = client
         self._model = model
-        self._timeout = timeout_seconds
+        self._timeout = get_settings().openai_timeout_seconds if timeout_seconds is None else timeout_seconds
 
     def extract(self, message: str, previous: Constraints | None) -> ExtractedIntent:
         started = time.monotonic()
@@ -93,10 +93,23 @@ class LLMNotConfiguredError(Exception):
 def _openai_extractor(api_key: str, model: str, timeout: float) -> OpenAIIntentExtractor:
     return OpenAIIntentExtractor(openai.OpenAI(api_key=api_key, max_retries=1), model, timeout)
 
+# @lru_cache
+# def _claude_extractor(api_key: str, model: str, timeout: float) -> OpenAIIntentExtractor:
+#     import anthropic
+#     return OpenAIIntentExtractor(anthropic.Client(api_key=api_key, timeout=timeout), model, timeout)
 
+# openai
 def get_intent_extractor() -> IntentExtractor:
     """FastAPI dependency. Override in tests with a fake extractor."""
     settings = get_settings()
     if not settings.openai_api_key or not settings.openai_model:
         raise LLMNotConfiguredError("Set OPENAI_API_KEY and OPENAI_MODEL to enable chat.")
     return _openai_extractor(settings.openai_api_key, settings.openai_model, settings.openai_timeout_seconds)
+
+# # claude api
+# def get_claude_intent_extractor() -> IntentExtractor:
+#     """FastAPI dependency. Override in tests with a fake extractor."""
+#     settings = get_settings()
+#     if not settings.claude_api_key or not settings.claude_model:
+#         raise LLMNotConfiguredError("Set CLAUDE_API_KEY and CLAUDE_MODEL to enable chat.")
+#     return _claude_extractor(settings.claude_api_key, settings.claude_model, settings.claude_timeout_seconds)

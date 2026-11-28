@@ -12,6 +12,7 @@ def extracted(**fields: Any) -> ExtractedIntent:
         "budget": None,
         "available_time_minutes": None,
         "food_preference": None,
+        "service_type": None,
         "transportation": "unknown",
         "open_now": None,
         "accessibility_requirements": None,
@@ -67,6 +68,15 @@ def test_refine_overrides_and_removes() -> None:
     assert (result.budget, result.food_preference, result.available_time_minutes) == (8, [], 20)
 
 
+def test_service_type_is_kept_on_refine_and_can_be_removed() -> None:
+    first = merge(None, extracted(intent="find_service", service_type="pharmacy"))
+    assert first.service_type == "pharmacy"
+    closer = merge(first, extracted(intent="find_service", follow_up_action="refine", prefer_closer=True))
+    assert closer.service_type == "pharmacy" and closer.prefer_closer
+    cleared = merge(closer, extracted(intent="find_service", follow_up_action="refine", remove_constraints=["service_type"]))
+    assert cleared.service_type is None
+
+
 def test_refine_keeps_transportation_unless_stated() -> None:
     previous = Constraints(transportation="cycling")
     assert merge(previous, extracted(follow_up_action="refine")).transportation == "cycling"
@@ -92,7 +102,7 @@ def test_session_store_expiry_and_eviction() -> None:
     store.set("a", Constraints(budget=1))
     clock.now = 59
     assert store.get("a") == Constraints(budget=1)
-    clock.now = 121  # 62 s after the last write
+    clock.now = 121  # 62 s after the last access
     assert store.get("a") is None
 
     store.set("x", Constraints())
@@ -102,3 +112,30 @@ def test_session_store_expiry_and_eviction() -> None:
 
     store.clear("y")
     assert store.get("y") is None
+
+
+def test_session_store_sliding_expiration() -> None:
+    clock = FakeClock()
+    store = SessionStore(ttl_seconds=3600, clock=clock)
+    store.set("s", Constraints(budget=5))
+    for minute in (50, 100, 150):  # read every 50 min: never idle for an hour
+        clock.now = minute * 60
+        assert store.get("s") == Constraints(budget=5)
+    clock.now = 150 * 60 + 3601  # idle just over an hour
+    assert store.get("s") is None
+
+
+def test_session_store_read_counts_as_recent_use_for_eviction() -> None:
+    clock = FakeClock()
+    store = SessionStore(max_sessions=2, clock=clock)
+    store.set("old", Constraints())
+    store.set("new", Constraints())
+    store.get("old")  # now the most recently used
+    store.set("third", Constraints())
+    assert store.get("new") is None and store.get("old") is not None
+
+
+def test_default_ttl_is_one_hour() -> None:
+    from app.core.config import Settings
+
+    assert Settings(_env_file=None).session_ttl_minutes == 60

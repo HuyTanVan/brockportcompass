@@ -14,9 +14,16 @@ const EXAMPLES = [
 /** Short chips describing what the assistant understood. */
 export function constraintChips(c: Constraints): string[] {
   const chips: string[] = [];
-  const intent = { find_food: "Food", find_study_space: "Study space", find_service: "Campus service", general: "Anything" };
-  chips.push(intent[c.intent]);
-  if (c.food_preference.length) chips.push(c.food_preference.join(", "));
+  const intent = {
+    find_food: "Food",
+    find_study_space: "Study space",
+    find_service: "Campus service",
+    find_recreation: "Recreation",
+    general: "Anything",
+  };
+  const service = { bank: "Bank / ATM", pharmacy: "Pharmacy", post_office: "Post office", clinic: "Clinic", grocery: "Groceries" };
+  chips.push(c.intent === "find_service" && c.service_type ? service[c.service_type] : intent[c.intent]);
+  if (c.food_preference.length) chips.push(c.food_preference.map((p) => p.replace(/_/g, " ")).join(", "));
   if (c.budget != null) chips.push(`≤ $${c.budget}`);
   if (c.available_time_minutes != null) chips.push(`${c.available_time_minutes} min`);
   if (c.open_now) chips.push("Open now");

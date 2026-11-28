@@ -22,12 +22,29 @@ INTENT_CATEGORY: dict[str, str | None] = {
     "find_food": "food",
     "find_study_space": "library",  # plus anything marked study_space=yes (see in_category)
     "find_service": "service",
+    "find_recreation": "recreation",
     "general": None,  # any category except NOT_DESTINATIONS
 }
 
 # Places that are mapped (for search and routing) but are not something to recommend on their own:
 # a residence hall or an unclassified campus building is not an answer to "where should I go?".
 NOT_DESTINATIONS = frozenset({"residence", "campus_building"})
+
+# service_type -> the record's `kind` (the OSM tag value that decided its category). ATMs count as banks:
+# the dataset has bank branches, several listing an ATM.
+SERVICE_KINDS: dict[str, frozenset[str]] = {
+    "bank": frozenset({"bank", "atm"}),
+    "pharmacy": frozenset({"chemist", "pharmacy"}),
+    "post_office": frozenset({"post_office"}),
+    "clinic": frozenset({"clinic", "doctors", "hospital"}),
+    "grocery": frozenset({"supermarket", "convenience"}),
+}
+
+
+def matches_service_type(candidate: NearbyLocationOut, request: RecommendationRequest) -> bool:
+    if request.service_type is None or request.intent != "find_service":
+        return True
+    return candidate.attributes.get("kind") in SERVICE_KINDS[request.service_type]
 
 # Average adult walking speed (~1.4 m/s). Straight-line time is a lower bound on real walking time,
 # so it can only prove a destination is unreachable, never that it is reachable.
@@ -136,6 +153,8 @@ def evaluate(
     excluded_by: str | None = None
     if not in_category(candidate, category):
         excluded_by = "category_mismatch"
+    elif not matches_service_type(candidate, request):
+        excluded_by = "service_type_mismatch"
     elif time == "too_far":
         excluded_by = "beyond_available_time"
     elif request.open_now and opening == "closed":

@@ -76,6 +76,30 @@ def test_study_spaces_include_places_marked_as_study_spaces() -> None:
     assert {r.name for r in results} == {"Lib", "Union"}
 
 
+def test_service_type_keeps_only_matching_kinds() -> None:
+    candidates = [
+        cand("CVS", 300, category="service", attributes={"kind": "chemist"}),
+        cand("Post office", 100, category="service", attributes={"kind": "post_office"}),
+        cand("Bank", 50, category="service", attributes={"kind": "bank"}),
+    ]
+    results, _, excluded = run(candidates, req(intent="find_service", service_type="pharmacy"), "service")
+    assert [r.name for r in results] == ["CVS"]
+    assert excluded == {"service_type_mismatch": 2}
+    results, _, _ = run(candidates, req(intent="find_service"), "service")  # no type: all services
+    assert len(results) == 3
+
+
+def test_service_type_ignored_outside_find_service() -> None:
+    results, _, _ = run([cand("Food", 100)], req(intent="find_food", service_type="bank"))
+    assert [r.name for r in results] == ["Food"]
+
+
+def test_recreation_intent_maps_to_recreation_category() -> None:
+    from app.services.recommendation.filters import category_for
+
+    assert category_for("find_recreation") == "recreation"
+
+
 def test_beyond_available_time_uses_straight_line_lower_bound() -> None:
     # 84 m/min: 840 m needs >= 10 min even in a straight line.
     results, _, excluded = run([cand("Near", 500), cand("Far", 1700)], req(available_time_minutes=10))

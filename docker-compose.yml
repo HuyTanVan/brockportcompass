@@ -26,6 +26,7 @@ services:
       CORS_ORIGINS: http://localhost:5173
       WATCHFILES_FORCE_POLLING: "true"
       DATA_DIR: /data
+      EVAL_DIR: /evaluation
       # Integration tests use a separate database so they never touch real data.
       TEST_DATABASE_URL: postgresql+psycopg://postgres:postgres@db:5432/brockportai_test
     ports:
@@ -33,6 +34,7 @@ services:
     volumes:
       - ./backend:/app
       - ./data:/data
+      - ./evaluation:/evaluation
     depends_on:
       db:
         condition: service_healthy

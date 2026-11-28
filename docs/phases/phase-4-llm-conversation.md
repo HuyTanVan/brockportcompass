@@ -164,6 +164,84 @@ Findings and fixes:
 - Nearby list details show what's inside, accessibility and study notes, and the checked source.
 - Tests: backend 107, frontend 23, all passing.
 
+## LLM improvements: intent eval set (branch `phase-4-llm-improvements`, 2026-11-18)
+
+Goal: measure the extractor before changing the prompt, so every prompt version has a score.
+
+- `evaluation/intent/cases.jsonl` has 44 labeled messages covering:
+  - food, cuisine vocabulary, budget, time, open now, accessibility, transport and location reference
+  - study spaces and services (with the `service_type` we want), recreation and clarification
+  - prompt injection and 9 follow-ups with a previous request
+- `backend/scripts/eval_intent.py` runs them against the real extractor and writes JSON plus a Markdown summary to `evaluation/results/`. Rules are in `evaluation/intent/README.md`. In short:
+  - a field the case doesn't list must come back empty
+  - `food_preference` is scored by which dataset tags it reaches, not the exact word
+- Compose now mounts `./evaluation` so the eval runs in Docker too.
+- Tests: `tests/unit/test_eval_intent.py` covers the scoring rules (backend unit tests: 92 passing).
+
+Baseline `intent-v1`, gpt-4o-mini-2024-07-18, 44 cases × 3 runs
+(`evaluation/results/intent-v1-gpt-4o-mini-2024-07-18-20261118-135216.md`):
+
+| | Passed |
+| --- | --- |
+| All cases | 88/132 (67%) |
+| Cases the current schema can express | 88/111 (79%) |
+| Cases tagged `vocab` (words that don't match the data) | 3/18 (17%) |
+| Services (need `service_type`) | 0/15 |
+| Recreation (needs `find_recreation`) | 0/6 |
+| Follow-ups, time, study, open now, remove, reset | 100% |
+
+What fails:
+
+- **The model passes on the student's exact word.** `tacos`, `chicken wings`, `sub` and `dining hall` (→ `campus_dining`) reach nothing in the data, so Taco Bell, the wing places, Subway and the dining halls never get a cuisine match.
+- **It asks questions too often.**
+  - "where's the nearest ATM?" → "Are you looking for an ATM on campus?"
+  - "I need to buy groceries" → "What type of groceries…?"
+  - "where can I get dinner" → "What type of dinner…?"
+  - "a beer and watch the game" → `general` plus a question.
+
+  Each of these blocks a search that would have worked.
+- **"something under ten dollars" → `general`** every time, instead of food.
+- **Services have no sub-type.** "prescription", "mail a package" and "sprained ankle" all become `find_service`, with nothing to tell a pharmacy from the post office.
+
+## LLM improvements: intent-v2 and intent-v3 (branch `phase-4-llm-improvements`, 2026-11-18)
+
+What changed:
+
+- **Food vocabulary in the prompt.**
+  - `prompts.FOOD_TERMS` lists the dataset's cuisine and food-amenity tags plus the ranker's group names, with mapping examples (tacos → mexican, chicken wings → wings, sub → subs, dining hall → campus_dining).
+  - Words not in the list stay as the student said them.
+  - `tests/unit/test_prompts.py` fails if the dataset gains a food tag the prompt doesn't list.
+- **Meals are not preferences.** "breakfast" and "lunch" are tagged on only a few records, so a preference would score every untagged place as a mismatch. Eval case food-14 now expects no preference.
+- **`service_type`** (`bank`, `pharmacy`, `post_office`, `clinic`, `grocery`):
+  - added to `ExtractedIntent`, `Constraints` and `RecommendationRequest`
+  - kept on refine and clearable through `remove_constraints`
+  - a hard filter on the record's `kind` (`filters.SERVICE_KINDS`; ATM → bank). Mismatches show up as `service_type_mismatch`.
+  - Replies name it ("I found 2 pharmacies"), and the chat chip says "Pharmacy".
+- **`find_recreation`** intent → `recreation` category (stadium and Tuttle complex), with a coverage warning.
+- **Search, don't ask.** A clarification question is only asked when no intent fits. "Is there a …" and "which … is closest" count as searches. Money with nothing else named counts as food.
+- Frontend: `Intent` and `Constraints` types updated. The chips show service type and recreation, and food words appear without underscores.
+- The eval loader now skips `//` and `/* */` comment lines in `cases.jsonl`.
+
+Results (gpt-4o-mini-2024-07-18, 44 cases × 3 runs):
+
+| Prompt | All cases | Vocab cases | Services | Recreation |
+| --- | --- | --- | --- | --- |
+| intent-v1 | 67% | 17% | 0% | 0% |
+| intent-v2 | 89% | 67% | 100% | 50% |
+| intent-v3 | **96%** | 94% | 100% | 100% |
+
+Notes:
+- Between v1 and v2, two expectations changed: food-14 (breakfast → no preference) and food-17 (sushi → `asian`, following the new prompt rule). v1 would score slightly lower on the current cases.
+- Still failing in v3:
+  - "cheap eats nearby?" sets `prefer_closer` (2 of 3 runs). This is defensible.
+  - "which dining hall is closest" searches food but doesn't add `campus_dining`.
+
+  Both were left alone to avoid tuning the prompt to the test set.
+
+Tests: 102 backend unit tests pass, and 33 frontend tests pass with `tsc` clean. 2026-11-24: full backend suite in Docker (unit + integration) **129 passed**.
+
+Open: the eval set is small and was written by us, so the same prompt can overfit to it. Add fresh messages, ideally from real users, before Phase 6.
+
 ## Next
 
 Phase 5: routing and map integration.

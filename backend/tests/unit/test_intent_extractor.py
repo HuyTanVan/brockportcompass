@@ -16,6 +16,7 @@ VALID = {
     "budget": 12.0,
     "available_time_minutes": 20,
     "food_preference": ["asian"],
+    "service_type": None,
     "transportation": "walking",
     "open_now": True,
     "accessibility_requirements": None,

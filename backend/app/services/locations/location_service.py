@@ -14,6 +14,12 @@ _LAT = func.ST_Y(func.cast(Location.location, Geometry)).label("latitude")
 _LNG = func.ST_X(func.cast(Location.location, Geometry)).label("longitude")
 
 
+# This code defines a service for querying destination locations from a PostGIS-enabled database. It provides
+# functions to list locations, get a specific location by ID, and find nearby locations within a specified radius.
+# The code uses SQLAlchemy for database interactions and GeoAlchemy2 for handling geographic data types. 
+# It also includes utility functions to convert latitude and longitude into PostGIS points and to extract 
+# relevant fields from the Location model for output.
+
 def _point(latitude: float, longitude: float) -> Any:
     return func.ST_SetSRID(func.ST_MakePoint(longitude, latitude), 4326).cast(
         Location.location.type

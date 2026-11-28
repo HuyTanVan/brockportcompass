@@ -15,7 +15,7 @@ router = APIRouter(prefix="/locations", tags=["locations"])
 Category = Literal["food", "library"]
 DbSession = Annotated[Session, Depends(get_db)]
 
-
+# endpoint: /locations?category=food&limit=100&offset=0
 @router.get("", response_model=LocationList)
 def list_locations(
     db: DbSession,
@@ -26,7 +26,7 @@ def list_locations(
     items, total = location_service.list_locations(db, category=category, limit=limit, offset=offset)
     return LocationList(items=items, total=total)
 
-
+# endpoint: /locations/nearby?latitude=40.7128&longitude=-74.0060&radius_meters=1500
 @router.get("/nearby", response_model=NearbyLocationList)
 def nearby_locations(
     db: DbSession,
@@ -46,7 +46,7 @@ def nearby_locations(
     )
     return NearbyLocationList(items=items, radius_meters=radius_meters)
 
-
+# endpoint: /locations/{location_id}
 @router.get("/{location_id}", response_model=LocationOut)
 def get_location(db: DbSession, location_id: uuid.UUID) -> LocationOut:
     location = location_service.get_location(db, location_id)
