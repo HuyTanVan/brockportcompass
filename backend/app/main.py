@@ -11,9 +11,11 @@ API_PREFIX = "/api/v1"
 
 
 def create_app() -> FastAPI:
+    # 1. configure logging + load settings(.env)
     configure_logging()
     settings = get_settings()
 
+    # 2. create FastAPI app and configure CORS
     app = FastAPI(title="BrockportAI API", version="1.0")
     app.add_middleware(
         CORSMiddleware,
@@ -23,7 +25,7 @@ def create_app() -> FastAPI:
         allow_headers=["*"],
     )
 
-    # registrer routers
+    # 3. register routers
     app.include_router(health.router, prefix=API_PREFIX)
     app.include_router(locations.router, prefix=API_PREFIX)
     app.include_router(recommendations.router, prefix=API_PREFIX)

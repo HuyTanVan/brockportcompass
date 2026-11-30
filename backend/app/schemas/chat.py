@@ -4,11 +4,13 @@ from typing import Literal
 
 from pydantic import BaseModel, Field
 
-from app.schemas.recommendation import Intent, Recommendation
+from app.schemas.recommendation import Intent, Recommendation, ServiceType
 
 Transportation = Literal["walking", "driving", "cycling", "unknown"]
 FollowUpAction = Literal["new_request", "refine", "reset"]
-ClearableField = Literal["budget", "available_time_minutes", "food_preference", "open_now", "accessibility_requirements"]
+ClearableField = Literal[
+    "budget", "available_time_minutes", "food_preference", "service_type", "open_now", "accessibility_requirements"
+]
 
 
 class ExtractedIntent(BaseModel):
@@ -22,6 +24,7 @@ class ExtractedIntent(BaseModel):
     budget: float | None = Field(description="Maximum spend in US dollars, only if stated.")
     available_time_minutes: int | None = Field(description="Total time the student has, in minutes, only if stated.")
     food_preference: list[str] | None = Field(description="Cuisines or food types asked for, e.g. ['pizza'].")
+    service_type: ServiceType | None = Field(description="For find_service: the kind of service, if one fits.")
     transportation: Transportation = Field(description="'unknown' unless the student says how they travel.")
     open_now: bool | None = Field(description="true if the student needs somewhere open now.")
     accessibility_requirements: list[Literal["wheelchair"]] | None
@@ -47,6 +50,7 @@ class Constraints(BaseModel):
     budget: float | None = Field(None, ge=0, le=1000)
     available_time_minutes: int | None = Field(None, ge=1, le=600)
     food_preference: list[str] = Field(default_factory=list, max_length=10)
+    service_type: ServiceType | None = None
     transportation: Transportation = "unknown"
     open_now: bool | None = None
     accessibility_requirements: list[Literal["wheelchair"]] = Field(default_factory=list)

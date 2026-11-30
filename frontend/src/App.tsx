@@ -150,6 +150,10 @@ export default function App() {
             selectedId={selectedId}
             onSelectDestination={selectDestination}
             route={route.state.status === "loaded" ? route.state.route : null}
+            onClearSelection={() => {
+              route.clear();
+              setSelectedId(null);
+            }}
           />
           {selectedDestination && (
             <div className="absolute bottom-8 left-3 right-16 z-10">

@@ -83,6 +83,7 @@ describe("ChatPanel", () => {
       budget: 12,
       available_time_minutes: 20,
       food_preference: ["asian"],
+      service_type: null,
       transportation: "unknown",
       open_now: true,
       accessibility_requirements: [],
@@ -90,5 +91,27 @@ describe("ChatPanel", () => {
       prefer_closer: true,
     };
     expect(constraintChips(c)).toEqual(["Food", "asian", "≤ $12", "20 min", "Open now", "Closer"]);
+  });
+
+  it("names the service type and tidies food words", () => {
+    const base: Constraints = {
+      intent: "find_service",
+      budget: null,
+      available_time_minutes: null,
+      food_preference: [],
+      service_type: "pharmacy",
+      transportation: "unknown",
+      open_now: null,
+      accessibility_requirements: [],
+      location_reference: null,
+      prefer_closer: false,
+    };
+    expect(constraintChips(base)).toEqual(["Pharmacy"]);
+    expect(constraintChips({ ...base, service_type: null })).toEqual(["Campus service"]);
+    expect(constraintChips({ ...base, intent: "find_food", service_type: null, food_preference: ["campus_dining"] })).toEqual([
+      "Food",
+      "campus dining",
+    ]);
+    expect(constraintChips({ ...base, intent: "find_recreation", service_type: null })).toEqual(["Recreation"]);
   });
 });

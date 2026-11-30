@@ -77,6 +77,10 @@ export function listLocations(signal?: AbortSignal, limit = 200): Promise<Locati
   return request<LocationListResponse>(`/locations?limit=${limit}`, { signal });
 }
 
+export function getLocation(id: string, signal?: AbortSignal): Promise<Destination> {
+  return request<Destination>(`/locations/${encodeURIComponent(id)}`, { signal });
+}
+
 export function getNearbyLocations(
   coords: Coordinates,
   radiusMeters: number,

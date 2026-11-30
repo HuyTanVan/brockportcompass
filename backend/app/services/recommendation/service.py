@@ -25,14 +25,17 @@ SERVICE_COVERAGE_WARNING = (
     "Services cover banks, ATMs, the post office, pharmacies, clinics and grocery stores; "
     "campus offices are not classified yet."
 )
+RECREATION_COVERAGE_WARNING = "Recreation covers the stadium and the Tuttle athletic complex (gyms, pools, ice arena)."
 
 
 def _warnings(request: RecommendationRequest, results: list[Recommendation], considered: int) -> list[str]:
     warnings: list[str] = []
     if considered == 0:
         warnings.append("No destinations found within the search radius for this request.")
-    if request.intent == "find_service":
+    if request.intent == "find_service" and request.service_type is None:
         warnings.append(SERVICE_COVERAGE_WARNING)
+    if request.intent == "find_recreation":
+        warnings.append(RECREATION_COVERAGE_WARNING)
     if request.intent == "find_study_space":
         warnings.append(
             "Study spaces are the library plus buildings checked as study spaces; others may exist."
