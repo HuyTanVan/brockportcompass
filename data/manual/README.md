@@ -47,3 +47,12 @@ docker compose exec backend python -m scripts.import_locations --prune
 ```
 
 A row is **Verified** only with `still_exists = yes`, a `source` and a `date_checked`.
+
+## Dining-hall menu exports
+
+The `brockport menus - Brockport Dining Hall.csv` and
+`brockport menus - Harrison Dining Hall.csv` files are separate menu exports,
+not inputs to `scripts.apply_manual`. They are imported into the menu tables
+with `scripts.import_menus`; see [the data README](../README.md) for the
+expected CSV layout, location mapping, and command. The Brockport Dining Hall
+export maps to the existing `Brockway Hall (Brockway Dining Hall)` location.

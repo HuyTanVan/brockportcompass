@@ -37,6 +37,8 @@ third-party listings and are flagged in each record's `notes`.
 | `raw/overpass_brockport_pedestrian_<date>.json` | Untouched pedestrian-way export and its acquisition metadata |
 | `processed/locations.json` | Records ready to import (output of `scripts.fetch_osm`) |
 | `manual/campus_verification_filled.csv` | Hand-collected hours, prices, accessibility, study spaces, services |
+| `manual/brockport menus - Brockport Dining Hall.csv` | Brockway Hall menu spreadsheet export |
+| `manual/brockport menus - Harrison Dining Hall.csv` | Harrison Dining Hall menu spreadsheet export |
 | `processed/locations_verified.json` | OSM records merged with the manual CSV (output of `scripts.apply_manual`); imported by default |
 | `graph/campus_pedestrian.json` | Processed local graph loaded by the A* route API |
 
@@ -122,26 +124,26 @@ with the date in the first column of each data row. Menu cells can contain
 station headings followed by hyphen-prefixed items, as in the spreadsheet.
 The importer stores the heading as the offering's station.
 
-Run the import from the repository root, mapping each CSV to the exact name
-or UUID of an existing record in `locations`:
+Run the import from the repository root. Each CSV must be mapped to the exact
+name or UUID of its existing `locations` record. The current example exports
+can be imported with:
 
 ```bash
-docker compose exec backend python -m scripts.import_menus \
-  --file "Harrison Dining Hall=/data/menus/harrison.csv" \
-  --file "Brockway Dining Hall=/data/menus/brockway.csv"
+docker compose exec backend python -m scripts.import_menus --file "Harrison Dining Hall=/data/manual/brockport menus - Harrison Dining Hall.csv" --file "Brockway Hall (Brockway Dining Hall)=/data/manual/brockport menus - Brockport Dining Hall.csv"
 ```
 
 The importer reuses menu catalog items across dates and dining halls when
 their names differ only by capitalization or whitespace. It keeps station
-offerings separate, so the same item can appear at different stations during
-one service. Imports are additive and safe to rerun: existing items and
-offerings are not duplicated, and the importer does not delete entries that
-are absent from a later CSV. Menu-item names are kept as supplied; typos,
-abbreviations, and suffixes such as `DH` or `V` are not guessed or merged.
-The target must be an existing `locations` record; use its exact name or UUID.
-The sample Brockport CSV label differs from the current `Brockway Hall
-(Brockway Dining Hall)` location name, so verify that is the intended target
-before mapping that CSV to it.
+offerings and spreadsheet order separate, so the same item can appear at
+different stations during one service. Imports are additive and safe to rerun:
+existing items and offerings are not duplicated, and the importer does not
+delete entries that are absent from a later CSV. Menu-item names are kept as
+supplied; typos, abbreviations, and suffixes such as `DH` or `V` are not
+guessed or merged.
+Nutrition, allergen, and dietary values are not inferred from those suffixes.
+
+The calendar reads menu locations from `GET /api/v1/menus/locations` and
+date-bounded menus from `GET /api/v1/menus/{location_id}?start_date=YYYY-MM-DD&end_date=YYYY-MM-DD`.
 
 The public Overpass server is often at capacity (HTTP 502/504). The script retries with
 exponential backoff; use `--endpoint` to point at another Overpass instance.
