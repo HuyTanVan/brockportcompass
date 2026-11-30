@@ -4,10 +4,12 @@ import { useEffect, useRef, useState } from "react";
 
 import { getLocation } from "../../services/api";
 import type { Destination } from "../../types/destination";
+import type { WalkingRoute } from "../../types/route";
 import type { Coordinates, UserPosition } from "../../types/location";
 import { circlePolygon } from "./geo";
 import { CAMPUS_CENTER, CAMPUS_ZOOM, MAP_BOUNDS, MAP_STYLE_URL, MAX_ZOOM, MIN_ZOOM, USER_ZOOM } from "./mapConfig";
 import { buildPlacePopup, type PopupPlace } from "./placePopup";
+import { routeFeatureCollection } from "./routeGeoJson";
 
 /**
  * What the map needs to draw a destination; full Destination records and chat recommendations both fit.
@@ -16,8 +18,10 @@ import { buildPlacePopup, type PopupPlace } from "./placePopup";
 export type MapPoint = PopupPlace & Pick<Destination, "latitude" | "longitude">;
 
 const ACCURACY_SOURCE = "user-accuracy";
+const ROUTE_SOURCE = "walking-route";
 const DEST_SOURCE = "destinations";
 const DEST_LAYER = "destinations-circle";
+const ROUTE_LAYER = "walking-route-line";
 const EMPTY: GeoJSON.FeatureCollection = { type: "FeatureCollection", features: [] };
 
 interface CampusMapProps {
@@ -30,6 +34,7 @@ interface CampusMapProps {
   destinations: MapPoint[];
   selectedId: string | null;
   onSelectDestination: (id: string) => void;
+  route: WalkingRoute | null;
   /** Called when the popup is closed or the empty map is clicked. */
   onClearSelection: () => void;
 }
@@ -71,6 +76,7 @@ export default function CampusMap({
   destinations,
   selectedId,
   onSelectDestination,
+  route,
   onClearSelection,
 }: CampusMapProps) {
   const containerRef = useRef<HTMLDivElement>(null);
@@ -119,6 +125,15 @@ export default function CampusMap({
         type: "line",
         source: ACCURACY_SOURCE,
         paint: { "line-color": "#2563eb", "line-opacity": 0.4, "line-width": 1 },
+      });
+
+      map.addSource(ROUTE_SOURCE, { type: "geojson", data: EMPTY });
+      map.addLayer({
+        id: ROUTE_LAYER,
+        type: "line",
+        source: ROUTE_SOURCE,
+        layout: { "line-cap": "round", "line-join": "round" },
+        paint: { "line-color": "#00533e", "line-opacity": 0.9, "line-width": 5 },
       });
 
       map.addSource(DEST_SOURCE, { type: "geojson", data: EMPTY });
@@ -233,6 +248,23 @@ export default function CampusMap({
       (map.getSource(DEST_SOURCE) as maplibregl.GeoJSONSource | undefined)?.setData(data),
     );
   }, [destinations, selectedId]);
+
+  // Draw the A* route above the map and fit the camera to its full geometry.
+  useEffect(() => {
+    const map = mapRef.current;
+    if (!map) return;
+    const data = routeFeatureCollection(route);
+    whenReady(map, ROUTE_SOURCE, () => {
+      (map.getSource(ROUTE_SOURCE) as maplibregl.GeoJSONSource | undefined)?.setData(data);
+      if (!route || route.geometry.coordinates.length === 0) return;
+
+      const [first, ...rest] = route.geometry.coordinates;
+      if (!first) return;
+      const bounds = new maplibregl.LngLatBounds(first, first);
+      for (const coordinate of rest) bounds.extend(coordinate);
+      map.fitBounds(bounds, { padding: 48, maxZoom: 18 });
+    });
+  }, [route]);
 
   // Show the selected destination: fly to it and open a popup with its details.
   useEffect(() => {

@@ -39,6 +39,9 @@ Source folders are bind-mounted, so backend and frontend code changes
 reload automatically. The backend runs `alembic upgrade head` on start.
 The database starts empty: load the committed destination data once with
 `docker compose exec backend python -m scripts.import_locations`.
+After importing dining-hall CSVs (see [data/README.md](data/README.md)), use
+the **Menu calendar** button in the frontend to browse menus by hall, month,
+and date.
 
 Common commands:
 
@@ -52,6 +55,14 @@ docker compose exec backend alembic revision --autogenerate -m "msg"
 docker compose down                           # stop
 docker compose down -v                        # stop and delete database data
 ```
+
+The database schema also includes dining menu services and items, nutrition,
+allergens, ingredients, dietary filters, operating hours, and optional user
+preferences. Menu and profile tables start empty; no personal or menu data is
+seeded. Menu data references the existing `locations` records. Source-provided
+location opening hours remain in `locations.opening_hours`; normalized dining
+hours are stored separately in `operating_hours`. New schema changes should be
+added as Alembic migrations; do not run destructive database recreation SQL.
 
 To enable chat (Phase 4), set `OPENAI_API_KEY` / `OPENAI_MODEL` in a root
 `.env` file (Compose forwards them to the backend only) or in `backend/.env`.
@@ -602,18 +613,26 @@ separate from chat state.
 
 ### Routing
 
-For the user-facing MVP, use a routing provider such as OSRM if its
-configured profile and data support the desired travel mode. Verify that
-returned routes are appropriate for walking; do not assume a default
-driving profile is a pedestrian route.
+The current route API uses A* over the local campus pedestrian graph at
+`data/graph/campus_pedestrian.json`. Its nodes are WGS 84 coordinates; edges
+represent walkable connections and default to bidirectional. Edge length is
+great-circle distance, and the heuristic is straight-line distance. The
+algorithm returns the shortest path by distance, not by travel time or
+accessibility. The graph data must be sourced and checked before routes are
+available. Acquire it with
+`docker compose exec backend python -m scripts.fetch_pedestrian_graph`; this
+saves a dated raw Overpass response and generates the processed graph. Use
+`--from-raw /data/raw/<snapshot>.json` to reprocess a saved response. Missing
+graph data is reported as unavailable, and disconnected endpoints do not
+produce a fabricated path. The current snapshot is from 2026-11-23; a smoke
+test reached 71 of 73 stored destinations from the campus center. See
+[the graph format and data workflow](data/README.md#pedestrian-graph).
 
-For the academic algorithm comparison, implement A\* and Dijkstra over the
-same campus pedestrian graph. Compare route validity, route length,
-execution time, and number of explored nodes.
-
-Use identical graph data and test cases for a fair comparison. If the
-graph is disconnected or no path exists, return a clear no-route result
-rather than fabricating a path.
+The endpoint snaps origin and destination to graph nodes within 100 meters.
+Its GeoJSON geometry follows the graph nodes and reports each snap distance;
+it does not draw an unverified connector from the requested coordinate.
+OSRM remains an alternative if its configured profile and data support
+walking. Never assume a default driving profile is suitable for pedestrians.
 
 ---
 
@@ -823,6 +842,12 @@ explicit about unknown values.
 | `POST` | `/api/v1/routes` | Calculate route to a destination |
 | `POST` | `/api/v1/feedback` | Record recommendation feedback |
 
+`POST /api/v1/routes` accepts an origin coordinate and a stored
+`destination_id`. It returns GeoJSON `LineString` geometry, distance, explored
+node count, and endpoint snap distances. It returns 503 when graph data is
+missing or invalid, 422 when an endpoint is outside graph coverage, and 404
+when the destination or a connecting path does not exist.
+
 Use Pydantic request and response models. Validate coordinate ranges,
 numeric limits, enum values, and request sizes. Do not expose API keys to
 the frontend.
@@ -1020,11 +1045,15 @@ correct context.
 
 ### Phase 5 — Routing and map integration
 
-- [ ] Integrate a walking-capable routing provider.
+- [x] Implement the A* route service and `/api/v1/routes` endpoint.
+- [x] Add an Overpass fetch/raw snapshot/processed graph workflow.
+- [x] Fetch the campus pedestrian graph from OSM.
+- [ ] Visually validate graph coverage and disconnected destinations.
 - [ ] Display route geometry on the map.
-- [ ] Implement A\* and Dijkstra over a pedestrian graph for evaluation.
+- [ ] Implement Dijkstra over the same graph for evaluation.
 - [ ] Compare route algorithms.
-- [ ] Handle unreachable destinations and routing errors.
+- [x] Return explicit API errors for unavailable graph data, out-of-coverage
+  endpoints, and unreachable destinations.
 
 **Acceptance criteria:** Selecting a recommendation displays a valid
 walking route when route data is available; otherwise the UI clearly

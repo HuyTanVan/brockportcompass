@@ -1,6 +1,7 @@
 """Application settings loaded from environment variables (and an optional .env file)."""
 
 from functools import lru_cache
+from pathlib import Path
 
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
@@ -22,6 +23,7 @@ class Settings(BaseSettings):
     cors_origins: str = "http://localhost:5173"
     # Local time zone used to evaluate destination opening hours.
     campus_timezone: str = "America/New_York"
+    data_dir: Path = Path("data")
 
     @property
     def cors_origin_list(self) -> list[str]:

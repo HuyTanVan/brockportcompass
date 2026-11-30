@@ -3,6 +3,8 @@
 import type { ChatRequest, ChatResponse } from "../types/chat";
 import type { Destination } from "../types/destination";
 import type { Coordinates } from "../types/location";
+import type { MenuCalendarData, MenuLocation } from "../types/menu";
+import type { RouteRequest, WalkingRoute } from "../types/route";
 
 const API_BASE_URL: string =
   import.meta.env.VITE_API_BASE_URL ?? "http://localhost:8000/api/v1";
@@ -49,6 +51,15 @@ export function sendChat(body: ChatRequest, signal?: AbortSignal): Promise<ChatR
   });
 }
 
+export function getWalkingRoute(body: RouteRequest, signal?: AbortSignal): Promise<WalkingRoute> {
+  return request<WalkingRoute>("/routes", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(body),
+    signal,
+  });
+}
+
 export function getHealth(signal?: AbortSignal): Promise<HealthResponse> {
   return request<HealthResponse>("/health", { signal });
 }
@@ -84,4 +95,21 @@ export function getNearbyLocations(
     limit: String(limit),
   });
   return request<NearbyResponse>(`/locations/nearby?${params}`, { signal });
+}
+
+export function listMenuLocations(signal?: AbortSignal): Promise<MenuLocation[]> {
+  return request<MenuLocation[]>("/menus/locations", { signal });
+}
+
+export function getMenuCalendar(
+  locationId: string,
+  startDate: string,
+  endDate: string,
+  signal?: AbortSignal,
+): Promise<MenuCalendarData> {
+  const params = new URLSearchParams({ start_date: startDate, end_date: endDate });
+  return request<MenuCalendarData>(
+    `/menus/${encodeURIComponent(locationId)}?${params}`,
+    { signal },
+  );
 }
