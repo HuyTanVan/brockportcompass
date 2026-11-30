@@ -4,6 +4,7 @@ import ChatPanel from "./components/Chat/ChatPanel";
 
 import LocationPanel from "./components/LocationPermission/LocationPanel";
 import CampusMap, { type MapPoint } from "./components/Map/CampusMap";
+import MenuCalendar from "./components/MenuCalendar/MenuCalendar";
 import { distanceMeters } from "./components/Map/geo";
 import RecenterButton from "./components/NavigationControls/RecenterButton";
 import RoutePanel from "./components/NavigationControls/RoutePanel";
@@ -28,6 +29,7 @@ export default function App() {
   const route = useRoute();
   const chat = useChat();
   const [tab, setTab] = useState<"chat" | "nearby">("chat");
+  const [menuCalendarOpen, setMenuCalendarOpen] = useState(false);
 
   // On the chat tab the map shows the latest recommendations; otherwise (or before any) the nearby places.
   const chatPoints = useMemo<MapPoint[]>(
@@ -89,7 +91,17 @@ export default function App() {
             <p className="text-xs text-brand-100">Your Campus. Your AI. Your Way.</p>
           </div>
         </div>
-        <StatusBadge />
+        <div className="flex items-center gap-2">
+          <button
+            type="button"
+            className="rounded-lg bg-white/10 px-3 py-1.5 text-sm font-medium text-white ring-1 ring-white/25 transition hover:bg-white/20"
+            aria-haspopup="dialog"
+            onClick={() => setMenuCalendarOpen(true)}
+          >
+            Menu calendar
+          </button>
+          <StatusBadge />
+        </div>
         <span aria-hidden="true" className="absolute inset-x-0 bottom-0 h-0.5 bg-gold-400" />
       </header>
 
@@ -173,6 +185,7 @@ export default function App() {
           </div>
         </main>
       </div>
+      {menuCalendarOpen && <MenuCalendar onClose={() => setMenuCalendarOpen(false)} />}
     </div>
   );
 }

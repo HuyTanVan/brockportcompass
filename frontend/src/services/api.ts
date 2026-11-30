@@ -3,6 +3,7 @@
 import type { ChatRequest, ChatResponse } from "../types/chat";
 import type { Destination } from "../types/destination";
 import type { Coordinates } from "../types/location";
+import type { MenuCalendarData, MenuLocation } from "../types/menu";
 import type { RouteRequest, WalkingRoute } from "../types/route";
 
 const API_BASE_URL: string =
@@ -94,4 +95,21 @@ export function getNearbyLocations(
     limit: String(limit),
   });
   return request<NearbyResponse>(`/locations/nearby?${params}`, { signal });
+}
+
+export function listMenuLocations(signal?: AbortSignal): Promise<MenuLocation[]> {
+  return request<MenuLocation[]>("/menus/locations", { signal });
+}
+
+export function getMenuCalendar(
+  locationId: string,
+  startDate: string,
+  endDate: string,
+  signal?: AbortSignal,
+): Promise<MenuCalendarData> {
+  const params = new URLSearchParams({ start_date: startDate, end_date: endDate });
+  return request<MenuCalendarData>(
+    `/menus/${encodeURIComponent(locationId)}?${params}`,
+    { signal },
+  );
 }

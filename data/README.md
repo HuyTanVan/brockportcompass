@@ -114,6 +114,35 @@ docker compose exec backend python -m scripts.apply_manual              # merge 
 docker compose exec backend python -m scripts.import_locations --prune  # upsert into the database; delete dropped records
 ```
 
+## Dining menu imports
+
+Export each dining-hall spreadsheet tab as its own CSV. The CSV should have a
+row containing the meal columns (`Breakfast`, `Brunch`, `Lunch`, `Dinner`),
+with the date in the first column of each data row. Menu cells can contain
+station headings followed by hyphen-prefixed items, as in the spreadsheet.
+The importer stores the heading as the offering's station.
+
+Run the import from the repository root, mapping each CSV to the exact name
+or UUID of an existing record in `locations`:
+
+```bash
+docker compose exec backend python -m scripts.import_menus \
+  --file "Harrison Dining Hall=/data/menus/harrison.csv" \
+  --file "Brockway Dining Hall=/data/menus/brockway.csv"
+```
+
+The importer reuses menu catalog items across dates and dining halls when
+their names differ only by capitalization or whitespace. It keeps station
+offerings separate, so the same item can appear at different stations during
+one service. Imports are additive and safe to rerun: existing items and
+offerings are not duplicated, and the importer does not delete entries that
+are absent from a later CSV. Menu-item names are kept as supplied; typos,
+abbreviations, and suffixes such as `DH` or `V` are not guessed or merged.
+The target must be an existing `locations` record; use its exact name or UUID.
+The sample Brockport CSV label differs from the current `Brockway Hall
+(Brockway Dining Hall)` location name, so verify that is the intended target
+before mapping that CSV to it.
+
 The public Overpass server is often at capacity (HTTP 502/504). The script retries with
 exponential backoff; use `--endpoint` to point at another Overpass instance.
 The pedestrian fetch uses the same retry, snapshot, and reprocessing behavior

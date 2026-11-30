@@ -39,6 +39,9 @@ Source folders are bind-mounted, so backend and frontend code changes
 reload automatically. The backend runs `alembic upgrade head` on start.
 The database starts empty: load the committed destination data once with
 `docker compose exec backend python -m scripts.import_locations`.
+After importing dining-hall CSVs (see [data/README.md](data/README.md)), use
+the **Menu calendar** button in the frontend to browse menus by hall, month,
+and date.
 
 Common commands:
 
@@ -52,6 +55,14 @@ docker compose exec backend alembic revision --autogenerate -m "msg"
 docker compose down                           # stop
 docker compose down -v                        # stop and delete database data
 ```
+
+The database schema also includes dining menu services and items, nutrition,
+allergens, ingredients, dietary filters, operating hours, and optional user
+preferences. Menu and profile tables start empty; no personal or menu data is
+seeded. Menu data references the existing `locations` records. Source-provided
+location opening hours remain in `locations.opening_hours`; normalized dining
+hours are stored separately in `operating_hours`. New schema changes should be
+added as Alembic migrations; do not run destructive database recreation SQL.
 
 To enable chat (Phase 4), set `OPENAI_API_KEY` / `OPENAI_MODEL` in a root
 `.env` file (Compose forwards them to the backend only) or in `backend/.env`.

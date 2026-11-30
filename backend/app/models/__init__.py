@@ -1,4 +1,47 @@
 from app.models.feedback import RecommendationFeedback
 from app.models.location import Location
+from app.models.menu import (
+    Allergen,
+    DietType,
+    FoodCategory,
+    Ingredient,
+    MealPeriod,
+    MenuItem,
+    MenuItemAllergen,
+    MenuItemDiet,
+    MenuItemIngredient,
+    MenuItemVerification,
+    MenuOffering,
+    MenuService,
+    NutritionSource,
+    OperatingHours,
+    OfferingPrice,
+    UserAllergen,
+    UserDiet,
+    UserPreference,
+    UserProfile,
+)
 
-__all__ = ["Location", "RecommendationFeedback"]
+__all__ = [
+    "Allergen",
+    "DietType",
+    "FoodCategory",
+    "Ingredient",
+    "Location",
+    "MealPeriod",
+    "MenuItem",
+    "MenuItemAllergen",
+    "MenuItemDiet",
+    "MenuItemIngredient",
+    "MenuItemVerification",
+    "MenuOffering",
+    "MenuService",
+    "NutritionSource",
+    "OperatingHours",
+    "OfferingPrice",
+    "RecommendationFeedback",
+    "UserAllergen",
+    "UserDiet",
+    "UserPreference",
+    "UserProfile",
+]
