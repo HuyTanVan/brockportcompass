@@ -21,7 +21,7 @@ class HealthResponse(BaseModel):
     database: Literal["ok", "unavailable"]
     postgis_version: str | None = None
 
-
+# check server and db health
 @router.get("/health", response_model=HealthResponse)
 def health(db: Session = Depends(get_db)) -> HealthResponse:
     database_status: Literal["ok", "unavailable"]

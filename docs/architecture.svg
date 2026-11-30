@@ -1,0 +1,290 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="1190" viewBox="0 0 1800 1190" font-family="Segoe UI, system-ui, Arial, sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#334155"/>
+    </marker>
+    <style>
+      .grp { fill: #f6f8f7; stroke: #00533E; stroke-width: 2; }
+      .hdr { fill: #00533E; }
+      .hdrt { fill: #fff; font-size: 17px; font-weight: 700; }
+      .box { fill: #fff; stroke: #b9c7c1; stroke-width: 1.5; }
+      .ext { fill: #fff7ed; stroke: #c2410c; stroke-width: 1.8; stroke-dasharray: 7 4; }
+      .plan { fill: #f1f5f9; stroke: #94a3b8; stroke-width: 1.5; stroke-dasharray: 6 4; }
+      .gold { fill: #fdf6dc; stroke: #C9A227; stroke-width: 1.5; }
+      .t { fill: #0f172a; font-size: 14.5px; font-weight: 700; }
+      .d { fill: #334155; font-size: 12.5px; }
+      .m { fill: #64748b; font-size: 12px; font-style: italic; }
+      .chip { fill: #e6f0ec; stroke: #00533E; stroke-width: 1.2; }
+      .chipt { fill: #00533E; font-size: 12.5px; font-weight: 700; font-family: Consolas, monospace; }
+      .ln { stroke: #334155; stroke-width: 1.8; fill: none; }
+      .num { fill: #C9A227; stroke: #8a6d10; stroke-width: 1; }
+      .numt { fill: #1f1600; font-size: 12px; font-weight: 800; }
+    </style>
+  </defs>
+
+  <rect width="1800" height="1190" fill="#ffffff"/>
+
+  <!-- Title -->
+  <text x="40" y="48" font-size="28" font-weight="800" fill="#00533E">BrockportAI: system architecture</text>
+  <text x="40" y="74" font-size="14" fill="#475569">Conversational campus recommendations for SUNY Brockport. The LLM only extracts constraints; places, facts and ranking come from the database and deterministic code.</text>
+
+  <!-- ================= FRONTEND ================= -->
+  <rect class="grp" x="40" y="100" width="440" height="630" rx="12"/>
+  <rect class="hdr" x="40" y="100" width="440" height="38" rx="12"/>
+  <rect class="hdr" x="40" y="120" width="440" height="18"/>
+  <text class="hdrt" x="58" y="125">Frontend · React 18 + Vite + Tailwind · :5173</text>
+
+  <rect class="box" x="60" y="152" width="400" height="60" rx="8"/>
+  <text class="t" x="74" y="176">Chat / ChatPanel</text>
+  <text class="d" x="74" y="198">chat bubbles · example chips · typing indicator</text>
+
+  <rect class="box" x="60" y="224" width="400" height="60" rx="8"/>
+  <text class="t" x="74" y="248">Map / CampusMap (MapLibre GL)</text>
+  <text class="d" x="74" y="270">category-coloured pins · place popups · campus bounds</text>
+
+  <rect class="box" x="60" y="296" width="400" height="60" rx="8"/>
+  <text class="t" x="74" y="320">RecommendationCard · DestinationList</text>
+  <text class="d" x="74" y="342">ranked cards · score bar · reasons · nearby list</text>
+
+  <rect class="box" x="60" y="368" width="400" height="60" rx="8"/>
+  <text class="t" x="74" y="392">LocationPanel · RecenterButton</text>
+  <text class="d" x="74" y="414">browser geolocation, or pick a spot on the map</text>
+
+  <rect class="box" x="60" y="448" width="400" height="66" rx="8"/>
+  <text class="t" x="74" y="472">hooks/</text>
+  <text class="d" x="74" y="494">useChat (session id, history) · useDestinations · useGeolocation</text>
+
+  <rect class="box" x="60" y="534" width="400" height="60" rx="8"/>
+  <text class="t" x="74" y="558">services/api.ts</text>
+  <text class="d" x="74" y="580">sendChat() · location queries · ApiError (status + detail)</text>
+
+  <rect class="ext" x="60" y="640" width="400" height="70" rx="8"/>
+  <text class="t" x="74" y="666">OpenFreeMap (external)</text>
+  <text class="d" x="74" y="688">map style + vector tiles from OpenStreetMap data, no API key</text>
+  <path class="ln" d="M445,284 V640" stroke-dasharray="5 4" marker-end="url(#arr)"/>
+  <text class="m" x="372" y="622">map tiles</text>
+
+  <!-- ================= BACKEND ================= -->
+  <rect class="grp" x="540" y="100" width="740" height="630" rx="12"/>
+  <rect class="hdr" x="540" y="100" width="740" height="38" rx="12"/>
+  <rect class="hdr" x="540" y="120" width="740" height="18"/>
+  <text class="hdrt" x="558" y="125">Backend · FastAPI (Python 3.12) · :8000</text>
+
+  <rect class="box" x="560" y="150" width="700" height="80" rx="8"/>
+  <text class="t" x="574" y="172">API routes  /api/v1</text>
+  <rect class="chip" x="574" y="184" width="150" height="32" rx="6"/><text class="chipt" x="590" y="205">POST /chat</text>
+  <rect class="chip" x="734" y="184" width="190" height="32" rx="6"/><text class="chipt" x="748" y="205">POST /recommendations</text>
+  <rect class="chip" x="934" y="184" width="200" height="32" rx="6"/><text class="chipt" x="944" y="205">GET /locations[/nearby]</text>
+  <rect class="chip" x="1144" y="184" width="104" height="32" rx="6"/><text class="chipt" x="1156" y="205">GET /health</text>
+
+  <rect class="gold" x="560" y="244" width="700" height="34" rx="8"/>
+  <text class="d" x="574" y="266" font-weight="600">Pydantic schemas: validate every request, every LLM output and every response</text>
+
+  <rect class="box" x="560" y="296" width="340" height="132" rx="8"/>
+  <text class="t" x="574" y="320">services/conversation</text>
+  <text class="d" x="574" y="342">chat_service: message → intent → recommend</text>
+  <text class="d" x="574" y="362">replies are templates, facts only from DB</text>
+  <text class="d" x="574" y="382">context_manager: refine / new / reset rules</text>
+  <text class="d" x="574" y="402">SessionStore: in memory, 30 min TTL,</text>
+  <text class="d" x="574" y="420">keeps constraints only (no messages)</text>
+
+  <rect class="box" x="920" y="296" width="340" height="132" rx="8"/>
+  <text class="t" x="934" y="320">services/llm</text>
+  <text class="d" x="934" y="342">intent_extractor: structured output, temp 0</text>
+  <text class="d" x="934" y="362">→ ExtractedIntent (untrusted until validated)</text>
+  <text class="d" x="934" y="382">prompts.py: intent-v3 + dataset food words</text>
+  <text class="d" x="934" y="402">API down → 502 · no key → 503</text>
+  <text class="d" x="934" y="420">bad output → clarification question</text>
+
+  <rect class="box" x="560" y="446" width="340" height="142" rx="8"/>
+  <text class="t" x="574" y="470">services/recommendation <tspan class="m" font-weight="400">(+ POST /recommendations)</tspan></text>
+  <text class="d" x="574" y="492">filters: category, open now, time, budget,</text>
+  <text class="d" x="574" y="510">  wheelchair (hard constraints)</text>
+  <text class="d" x="574" y="530">opening_hours: parsed in campus time zone</text>
+  <text class="d" x="574" y="550">ranker: weighted score (distance, budget,</text>
+  <text class="d" x="574" y="568">  preference) + reasons; unknown data = 0.5</text>
+
+  <rect class="box" x="920" y="446" width="340" height="142" rx="8"/>
+  <text class="t" x="934" y="470">services/locations</text>
+  <text class="d" x="934" y="492">location_service: PostGIS nearby + distance</text>
+  <text class="d" x="934" y="512">osm.py: OSM tags → categories</text>
+  <text class="d" x="934" y="532">manual.py: merge hand-checked CSV</text>
+  <text class="d" x="934" y="552">importer.py: idempotent upsert</text>
+  <text class="d" x="934" y="572">  on source_ref</text>
+
+  <rect class="plan" x="560" y="604" width="700" height="44" rx="8"/>
+  <text class="d" x="574" y="631"><tspan font-weight="700">services/routing</tspan>: A* / Dijkstra walking routes. Phase 5, not built yet</text>
+
+  <rect class="box" x="560" y="662" width="700" height="50" rx="8"/>
+  <text class="d" x="574" y="684">core/config (env vars, .env) · logging · database/session (SQLAlchemy 2)</text>
+  <text class="d" x="574" y="702">Alembic migrations run on start (alembic upgrade head)</text>
+
+  <!-- backend internal arrows -->
+  <path class="ln" d="M700,230 V296" marker-end="url(#arr)"/>
+  <path class="ln" d="M900,345 H920" marker-end="url(#arr)"/>
+  <path class="ln" d="M730,428 V446" marker-end="url(#arr)"/>
+  <path class="ln" d="M900,517 H920" marker-end="url(#arr)"/>
+
+  <!-- frontend <-> backend -->
+  <path class="ln" d="M460,564 H510 V200 H560" marker-start="url(#arr)" marker-end="url(#arr)"/>
+  <text class="m" x="498" y="420" transform="rotate(-90 498 420)">HTTP · JSON</text>
+
+  <!-- ================= OPENAI ================= -->
+  <rect class="ext" x="1340" y="100" width="420" height="150" rx="12"/>
+  <text class="t" x="1358" y="128" font-size="17">OpenAI API (external)</text>
+  <text class="d" x="1358" y="154">gpt-4o-mini · structured outputs (JSON schema)</text>
+  <text class="d" x="1358" y="176">turns a message into constraints only:</text>
+  <text class="d" x="1358" y="196">never chooses or invents places</text>
+  <text class="d" x="1358" y="220">key lives in .env on the backend,</text>
+  <text class="d" x="1358" y="238">never sent to the browser or logged</text>
+  <path class="ln" d="M1260,330 H1300 V175 H1340" marker-start="url(#arr)" marker-end="url(#arr)"/>
+
+  <!-- ================= DATABASE ================= -->
+  <rect class="grp" x="1340" y="280" width="420" height="450" rx="12"/>
+  <rect class="hdr" x="1340" y="280" width="420" height="38" rx="12"/>
+  <rect class="hdr" x="1340" y="300" width="420" height="18"/>
+  <text class="hdrt" x="1358" y="305">PostgreSQL 16 + PostGIS 3.4 · :5433</text>
+
+  <rect class="box" x="1360" y="332" width="380" height="214" rx="8"/>
+  <text class="t" x="1374" y="356">table: locations</text>
+  <text class="d" x="1374" y="380">id · name · description</text>
+  <text class="d" x="1374" y="400">category: food, library, service, recreation,</text>
+  <text class="d" x="1374" y="418">  campus_building, residence</text>
+  <text class="d" x="1374" y="438">location: geography(POINT, 4326)</text>
+  <text class="d" x="1374" y="458">opening_hours · price_level</text>
+  <text class="d" x="1374" y="478">attributes: cuisine, amenity, accessibility…</text>
+  <text class="d" x="1374" y="498">source_name / url / ref · verified_at</text>
+  <text class="d" x="1374" y="518">provenance (missing fields, checks)</text>
+  <text class="m" x="1374" y="538">73 records, 71 hand-verified</text>
+
+  <rect class="plan" x="1360" y="560" width="380" height="58" rx="8"/>
+  <text class="t" x="1374" y="584">table: recommendation_feedback</text>
+  <text class="d" x="1374" y="606">model exists; feedback API planned</text>
+
+  <rect class="box" x="1360" y="632" width="380" height="80" rx="8"/>
+  <text class="d" x="1374" y="656">Docker volume pgdata (data survives restarts)</text>
+  <text class="d" x="1374" y="678">brockportai_test: separate DB used by</text>
+  <text class="d" x="1374" y="698">integration tests</text>
+
+  <path class="ln" d="M1260,517 H1360" marker-start="url(#arr)" marker-end="url(#arr)"/>
+  <text class="m" x="1290" y="507">SQL</text>
+
+  <!-- ================= DATA PIPELINE ================= -->
+  <rect class="grp" x="40" y="770" width="1240" height="190" rx="12"/>
+  <rect class="hdr" x="40" y="770" width="1240" height="38" rx="12"/>
+  <rect class="hdr" x="40" y="790" width="1240" height="18"/>
+  <text class="hdrt" x="58" y="795">Offline data pipeline (run by hand)</text>
+
+  <rect class="ext" x="60" y="830" width="180" height="108" rx="8"/>
+  <text class="t" x="72" y="854">OSM Overpass API</text>
+  <text class="d" x="72" y="876">(external) places</text>
+  <text class="d" x="72" y="894">around campus</text>
+
+  <rect class="box" x="265" y="830" width="180" height="108" rx="8"/>
+  <text class="t" x="277" y="854">scripts.fetch_osm</text>
+  <text class="d" x="277" y="876">→ data/raw/</text>
+  <text class="d" x="277" y="894">  overpass_*.json</text>
+  <text class="m" x="277" y="914">untouched export</text>
+
+  <rect class="box" x="470" y="830" width="180" height="108" rx="8"/>
+  <text class="t" x="482" y="854">osm.py classify</text>
+  <text class="d" x="482" y="876">→ data/processed/</text>
+  <text class="d" x="482" y="894">  locations.json</text>
+  <text class="m" x="482" y="914">nothing guessed</text>
+
+  <rect class="gold" x="675" y="830" width="180" height="108" rx="8"/>
+  <text class="t" x="687" y="854">data/manual/</text>
+  <text class="d" x="687" y="876">campus_verification</text>
+  <text class="d" x="687" y="894">.csv: hours, prices,</text>
+  <text class="d" x="687" y="912">access, checked by hand</text>
+
+  <rect class="box" x="880" y="830" width="180" height="108" rx="8"/>
+  <text class="t" x="892" y="854">scripts.apply_manual</text>
+  <text class="d" x="892" y="876">validates + merges</text>
+  <text class="d" x="892" y="894">→ locations_</text>
+  <text class="d" x="892" y="912">  verified.json</text>
+
+  <rect class="box" x="1085" y="830" width="180" height="108" rx="8"/>
+  <text class="t" x="1097" y="854">scripts.import_</text>
+  <text class="t" x="1097" y="872">locations</text>
+  <text class="d" x="1097" y="894">upsert into the DB</text>
+  <text class="d" x="1097" y="912">(--prune removes old)</text>
+
+  <path class="ln" d="M240,884 H265" marker-end="url(#arr)"/>
+  <path class="ln" d="M445,884 H470" marker-end="url(#arr)"/>
+  <path class="ln" d="M650,884 H675" marker-end="url(#arr)"/>
+  <path class="ln" d="M855,884 H880" marker-end="url(#arr)"/>
+  <path class="ln" d="M1060,884 H1085" marker-end="url(#arr)"/>
+  <path class="ln" d="M1265,884 H1310 V755 H1550 V730" marker-end="url(#arr)"/>
+
+  <!-- ================= EVALUATION ================= -->
+  <rect class="grp" x="40" y="985" width="1240" height="180" rx="12"/>
+  <rect class="hdr" x="40" y="985" width="1240" height="38" rx="12"/>
+  <rect class="hdr" x="40" y="1005" width="1240" height="18"/>
+  <text class="hdrt" x="58" y="1010">Evaluation and tests</text>
+
+  <rect class="box" x="60" y="1042" width="230" height="104" rx="8"/>
+  <text class="t" x="72" y="1066">evaluation/intent/</text>
+  <text class="d" x="72" y="1088">cases.jsonl: 44 labeled</text>
+  <text class="d" x="72" y="1106">messages incl. follow-ups</text>
+
+  <rect class="box" x="315" y="1042" width="270" height="104" rx="8"/>
+  <text class="t" x="327" y="1066">scripts.eval_intent</text>
+  <text class="d" x="327" y="1088">runs the real intent extractor,</text>
+  <text class="d" x="327" y="1106">scores food words by dataset tags,</text>
+  <text class="d" x="327" y="1124">penalizes guessed fields</text>
+
+  <rect class="box" x="610" y="1042" width="270" height="104" rx="8"/>
+  <text class="t" x="622" y="1066">evaluation/results/</text>
+  <text class="d" x="622" y="1088">JSON + Markdown per prompt version</text>
+  <text class="d" x="622" y="1106">intent-v1 67% → intent-v3 96%</text>
+  <text class="d" x="622" y="1124">(44 cases × 3 runs)</text>
+
+  <rect class="box" x="905" y="1042" width="355" height="104" rx="8"/>
+  <text class="t" x="917" y="1066">Automated tests</text>
+  <text class="d" x="917" y="1088">pytest: unit + integration (no paid API calls,</text>
+  <text class="d" x="917" y="1106">fake extractor, brockportai_test DB)</text>
+  <text class="d" x="917" y="1124">vitest: frontend components and hooks</text>
+
+  <path class="ln" d="M290,1094 H315" marker-end="url(#arr)"/>
+  <path class="ln" d="M585,1094 H610" marker-end="url(#arr)"/>
+
+  <!-- ================= FLOW + LEGEND ================= -->
+  <rect class="box" x="1340" y="770" width="420" height="395" rx="12" style="stroke:#C9A227;stroke-width:2"/>
+  <text class="t" x="1358" y="800" font-size="17">Chat request flow</text>
+  <g>
+    <circle class="num" cx="1370" cy="826" r="11"/><text class="numt" x="1366" y="830">1</text>
+    <text class="d" x="1390" y="822">Browser sends message + location + session id</text>
+    <text class="d" x="1390" y="839">to POST /chat</text>
+    <circle class="num" cx="1370" cy="866" r="11"/><text class="numt" x="1366" y="870">2</text>
+    <text class="d" x="1390" y="862">chat_service asks the intent extractor; OpenAI</text>
+    <text class="d" x="1390" y="879">returns constraints (food, budget, time…)</text>
+    <circle class="num" cx="1370" cy="906" r="11"/><text class="numt" x="1366" y="910">3</text>
+    <text class="d" x="1390" y="902">Pydantic validates; unclear → ask a question</text>
+    <text class="d" x="1390" y="919">instead of searching</text>
+    <circle class="num" cx="1370" cy="946" r="11"/><text class="numt" x="1366" y="950">4</text>
+    <text class="d" x="1390" y="942">context_manager merges with the session</text>
+    <text class="d" x="1390" y="959">(refine keeps earlier constraints)</text>
+    <circle class="num" cx="1370" cy="986" r="11"/><text class="numt" x="1366" y="990">5</text>
+    <text class="d" x="1390" y="982">PostGIS finds nearby places → filters →</text>
+    <text class="d" x="1390" y="999">ranker scores and explains each one</text>
+    <circle class="num" cx="1370" cy="1026" r="11"/><text class="numt" x="1366" y="1030">6</text>
+    <text class="d" x="1390" y="1022">Template reply + ranked cards + warnings</text>
+    <text class="d" x="1390" y="1039">→ chat cards and map pins</text>
+  </g>
+  <line x1="1358" y1="1062" x2="1742" y2="1062" stroke="#e2e8f0"/>
+  <text class="t" x="1358" y="1084" font-size="13">Legend</text>
+  <rect class="box" x="1358" y="1096" width="26" height="16" rx="3"/><text class="d" x="1392" y="1109">built</text>
+  <rect class="ext" x="1440" y="1096" width="26" height="16" rx="3"/><text class="d" x="1474" y="1109">external service</text>
+  <rect class="plan" x="1590" y="1096" width="26" height="16" rx="3"/><text class="d" x="1624" y="1109">planned</text>
+  <rect class="gold" x="1358" y="1122" width="26" height="16" rx="3"/><text class="d" x="1392" y="1135">validation / hand-checked data</text>
+  <text class="m" x="1358" y="1156">Docker Compose runs db, backend, frontend</text>
+
+  <!-- step badges on the diagram -->
+  <circle class="num" cx="510" cy="160" r="11"/><text class="numt" x="506" y="164">1</text>
+  <circle class="num" cx="1300" cy="150" r="11"/><text class="numt" x="1296" y="154">2</text>
+  <circle class="num" cx="1240" cy="261" r="11"/><text class="numt" x="1236" y="265">3</text>
+  <circle class="num" cx="762" cy="437" r="11"/><text class="numt" x="758" y="441">4</text>
+  <circle class="num" cx="1310" cy="535" r="11"/><text class="numt" x="1306" y="539">5</text>
+  <circle class="num" cx="490" cy="600" r="11"/><text class="numt" x="486" y="604">6</text>
+</svg>

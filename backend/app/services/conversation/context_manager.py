@@ -10,7 +10,8 @@ Rules (tested in tests/unit/test_context_manager.py):
      so an unrelated request never inherits old constraints.
 
 Storage: in memory, per backend process. Only the merged constraints are kept — no message text and no
-coordinates. Sessions expire after SESSION_TTL of inactivity, and the oldest are evicted beyond MAX_SESSIONS.
+coordinates. Sessions expire after SESSION_TTL of inactivity (sliding: every read or write resets the timer),
+and the least recently used are evicted beyond MAX_SESSIONS.
 """
 
 import threading
@@ -29,6 +30,7 @@ def _fresh(extracted: ExtractedIntent) -> Constraints:
         budget=extracted.budget,
         available_time_minutes=extracted.available_time_minutes,
         food_preference=extracted.food_preference or [],
+        service_type=extracted.service_type,
         transportation=extracted.transportation,
         open_now=extracted.open_now,
         accessibility_requirements=extracted.accessibility_requirements or [],
@@ -47,7 +49,7 @@ def merge(previous: Constraints | None, extracted: ExtractedIntent) -> Constrain
     data = previous.model_dump()
     for field in extracted.remove_constraints or []:
         data[field] = _DEFAULT_FIELDS[field]
-    for field in ("budget", "available_time_minutes", "open_now", "location_reference"):
+    for field in ("budget", "available_time_minutes", "service_type", "open_now", "location_reference"):
         value = getattr(extracted, field)
         if value is not None:
             data[field] = value
@@ -64,7 +66,7 @@ def merge(previous: Constraints | None, extracted: ExtractedIntent) -> Constrain
 
 class SessionStore:
     def __init__(
-        self, ttl_seconds: float = 30 * 60, max_sessions: int = 1000, clock: Callable[[], float] = time.monotonic
+        self, ttl_seconds: float = 60 * 60, max_sessions: int = 1000, clock: Callable[[], float] = time.monotonic
     ) -> None:
         self._ttl = ttl_seconds
         self._max = max_sessions
@@ -78,9 +80,14 @@ class SessionStore:
             if item is None:
                 return None
             stamp, constraints = item
-            if self._clock() - stamp > self._ttl:
+            now = self._clock()
+            if now - stamp > self._ttl:
                 del self._items[session_id]
                 return None
+            # Sliding expiration: any access (including turns that only ask a clarification question)
+            # keeps the session alive and marks it most recently used.
+            self._items[session_id] = (now, constraints)
+            self._items.move_to_end(session_id)
             return constraints
 
     def set(self, session_id: str, constraints: Constraints) -> None:

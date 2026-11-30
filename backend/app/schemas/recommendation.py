@@ -6,7 +6,9 @@ from typing import Literal
 
 from pydantic import BaseModel, Field, field_validator, model_validator
 
-Intent = Literal["find_food", "find_study_space", "find_service", "general"]
+Intent = Literal["find_food", "find_study_space", "find_service", "find_recreation", "general"]
+# Narrows find_service. Each maps to OSM kinds in recommendation/filters.py (SERVICE_KINDS).
+ServiceType = Literal["bank", "pharmacy", "post_office", "clinic", "grocery"]
 Method = Literal["weighted", "distance"]
 PriceStatus = Literal["not_requested", "within_budget", "over_budget", "unknown"]
 OpeningStatus = Literal["open", "closed", "unknown"]
@@ -37,6 +39,7 @@ class RecommendationRequest(BaseModel):
     budget: float | None = Field(None, ge=0, le=1000, description="Maximum spend in USD")
     available_time_minutes: int | None = Field(None, ge=1, le=600)
     food_preference: list[str] = Field(default_factory=list, max_length=10)
+    service_type: ServiceType | None = Field(None, description="Only for find_service: the kind of service wanted.")
     open_now: bool | None = None
     accessibility_requirements: list[Literal["wheelchair"]] = Field(default_factory=list, max_length=5)
     strict: bool = Field(

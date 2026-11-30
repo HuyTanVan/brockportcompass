@@ -17,11 +17,13 @@ DATA_DIR = Path(os.environ.get("DATA_DIR", Path(__file__).resolve().parents[2] /
 
 
 def main() -> int:
+    # 1. Parse command line arguments
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("path", nargs="?", type=Path, default=None)
     parser.add_argument("--prune", action="store_true", help="Delete rows whose source_ref is not in the file")
     args = parser.parse_args()
 
+    # 2. Determine which file to import
     path = args.path
     if path is None:
         verified = DATA_DIR / "processed" / "locations_verified.json"

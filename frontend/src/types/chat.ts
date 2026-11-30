@@ -2,13 +2,15 @@
 
 import type { Coordinates } from "./location";
 
-export type Intent = "find_food" | "find_study_space" | "find_service" | "general";
+export type Intent = "find_food" | "find_study_space" | "find_service" | "find_recreation" | "general";
+export type ServiceType = "bank" | "pharmacy" | "post_office" | "clinic" | "grocery";
 
 export interface Constraints {
   intent: Intent;
   budget: number | null;
   available_time_minutes: number | null;
   food_preference: string[];
+  service_type: ServiceType | null;
   transportation: "walking" | "driving" | "cycling" | "unknown";
   open_now: boolean | null;
   accessibility_requirements: string[];

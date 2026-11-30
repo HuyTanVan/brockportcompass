@@ -34,6 +34,7 @@ def chat(
     extractor: Annotated[IntentExtractor | None, Depends(_extractor)],
     store: Annotated[SessionStore, Depends(get_session_store)],
 ) -> ChatResponse:
+    
     if extractor is None:
         raise HTTPException(status_code=503, detail="Chat is not configured: set OPENAI_API_KEY and OPENAI_MODEL.")
     try:

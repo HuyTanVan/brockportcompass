@@ -25,7 +25,17 @@ _INTENT_NOUN = {
     "find_food": ("place to eat", "places to eat"),
     "find_study_space": ("study space", "study spaces"),
     "find_service": ("campus service", "campus services"),
+    "find_recreation": ("recreation spot", "recreation spots"),
     "general": ("place", "places"),
+}
+
+
+_SERVICE_NOUN = {
+    "bank": ("bank", "banks"),
+    "pharmacy": ("pharmacy", "pharmacies"),
+    "post_office": ("post office", "post offices"),
+    "clinic": ("clinic", "clinics"),
+    "grocery": ("grocery store", "grocery stores"),
 }
 
 
@@ -34,7 +44,7 @@ def _describe(c: Constraints) -> str:
     (e.g. price data may be unknown); per-result status is in the cards and warnings."""
     parts = []
     if c.food_preference:
-        parts.append(" / ".join(c.food_preference))
+        parts.append(" / ".join(p.replace("_", " ") for p in c.food_preference))
     if c.budget is not None:
         parts.append(f"budget ${c.budget:g}")
     if c.available_time_minutes is not None:
@@ -49,7 +59,9 @@ def _describe(c: Constraints) -> str:
 
 
 def _reply(c: Constraints, results: list[Recommendation]) -> str:
-    singular, plural = _INTENT_NOUN[c.intent]
+    singular, plural = (
+        _SERVICE_NOUN[c.service_type] if c.intent == "find_service" and c.service_type else _INTENT_NOUN[c.intent]
+    )
     if not results:
         return f"I couldn't find any {plural} for that.{_describe(c)} Try relaxing a constraint."
     top = results[0]
@@ -65,20 +77,22 @@ def to_recommendation_request(c: Constraints, latitude: float, longitude: float)
         budget=c.budget,
         available_time_minutes=c.available_time_minutes,
         food_preference=c.food_preference,
+        service_type=c.service_type,
         open_now=c.open_now,
         accessibility_requirements=c.accessibility_requirements,
         weights=CLOSER_WEIGHTS if c.prefer_closer else None,
     )
 
-
-def handle_message(
-    db: Session, request: ChatRequest, extractor: IntentExtractor, store: SessionStore
-) -> ChatResponse:
+# this is the main entry point for the chat pipeline; 
+# the route handler is just a thin wrapper that handles errors and HTTP details
+def handle_message( db: Session, request: ChatRequest, extractor: IntentExtractor, store: SessionStore) -> ChatResponse:
     """Raises LLMUnavailableError if the provider can't be reached (the route maps it to 502)."""
+    # 1. Get the session ID and previous constraints (if any)
     session_id = request.session_id or uuid.uuid4().hex
     previous = store.get(session_id)
 
     try:
+        # 2. Extract the intent and constraints from the message using the LLM
         extracted = extractor.extract(request.message, previous)
     except InvalidLLMOutputError:
         return ChatResponse(
@@ -86,6 +100,7 @@ def handle_message(
             recommendations=[], warnings=[],
         )  # fmt: skip
 
+    # 3. If the LLM asks for clarification, return that to the user without changing the session state
     if extracted.clarification_question:
         return ChatResponse(
             session_id=session_id, message=extracted.clarification_question, intent=previous,
@@ -104,12 +119,14 @@ def handle_message(
     if constraints.location_reference not in (None, "current_location"):
         warnings.append("Searching from a named place isn't supported yet; results use your current location.")
 
+    # current/picked location is required for recommendations
     if request.location is None:
         return ChatResponse(
             session_id=session_id, message=NO_LOCATION_REPLY, intent=constraints, needs_clarification=False,
             recommendations=[], warnings=warnings,
         )  # fmt: skip
 
+    # 4. Get recommendations from the deterministic service, and return them with a templated reply
     result = recommendation_service.recommend(
         db, to_recommendation_request(constraints, request.location.latitude, request.location.longitude)
     )

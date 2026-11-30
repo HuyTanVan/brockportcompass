@@ -116,6 +116,7 @@ export default function App() {
             destinations={mapPoints}
             selectedId={selectedId}
             onSelectDestination={setSelectedId}
+            onClearSelection={() => setSelectedId(null)}
           />
           <div className="absolute bottom-8 right-3">
             <RecenterButton hasPosition={position !== null} onRecenter={() => setRecenterToken((t) => t + 1)} />
