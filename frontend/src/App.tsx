@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useMemo, useState } from "react";
 
 import ChatPanel from "./components/Chat/ChatPanel";
 import DebugFiltersPanel from "./components/DebugFilters/DebugFiltersPanel";
@@ -6,7 +6,6 @@ import DebugFiltersPanel from "./components/DebugFilters/DebugFiltersPanel";
 import LocationPanel from "./components/LocationPermission/LocationPanel";
 import CampusMap, { type MapPoint } from "./components/Map/CampusMap";
 import MenuCalendar from "./components/MenuCalendar/MenuCalendar";
-import { distanceMeters } from "./components/Map/geo";
 import RecenterButton from "./components/NavigationControls/RecenterButton";
 import RoutePanel from "./components/NavigationControls/RoutePanel";
 import DestinationList from "./components/RecommendationCard/DestinationList";
@@ -29,7 +28,7 @@ export default function App() {
   const destinations = useDestinations(position);
   const allDestinations = useDestinations(null, position !== null);
   const [selectedId, setSelectedId] = useState<string | null>(null);
-  const route = useRoute();
+  const route = useRoute(position);
   const chat = useChat();
   const [tab, setTab] = useState<"chat" | "nearby">("chat");
   const [menuCalendarOpen, setMenuCalendarOpen] = useState(false);
@@ -76,26 +75,21 @@ export default function App() {
     [route.clear],
   );
 
-  const routeOrigin = route.state.status === "loaded" ? route.state.origin : null;
-  useEffect(() => {
-    if (routeOrigin && (!position || distanceMeters(routeOrigin, position) >= 75)) route.clear();
-  }, [position?.latitude, position?.longitude, routeOrigin?.latitude, routeOrigin?.longitude, route.clear]);
-
   const useGps = useCallback(() => {
-    route.clear();
+    route.resetOrigin();
     setPickingLocation(false);
     setManualPosition(null);
     gps.start();
-  }, [gps, route.clear]);
+  }, [gps, route.resetOrigin]);
 
   const pickLocation = useCallback(
     (coords: Coordinates) => {
-      route.clear();
+      route.resetOrigin();
       gps.stop();
       setManualPosition({ ...coords, source: "manual", accuracyMeters: null, timestamp: Date.now() });
       setPickingLocation(false);
     },
-    [gps, route.clear],
+    [gps, route.resetOrigin],
   );
 
   return (

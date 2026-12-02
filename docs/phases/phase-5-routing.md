@@ -28,11 +28,12 @@
 - `data/graph/campus_pedestrian.json` is the required input file. Its format
   and edge direction rules are documented in [data/README.md](../../data/README.md#pedestrian-graph).
 
-## Not yet complete
+## Remaining limitations
 
-The map UI does not yet request or draw routes. A* optimizes distance only;
-accessibility and travel-time weighting are not modeled. Review OSM access tags
-and visually validate the fetched campus graph before relying on its routes.
+The map UI requests and draws routes, and recalculates an active route when
+live location moves at least 75 meters. A* optimizes distance only;
+accessibility and travel-time weighting are not modeled. Review OSM access
+tags and visually validate the fetched campus graph before relying on routes.
 
 ## Verification
 
