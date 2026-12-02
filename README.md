@@ -623,9 +623,11 @@ available. Acquire it with
 `docker compose exec backend python -m scripts.fetch_pedestrian_graph`; this
 saves a dated raw Overpass response and generates the processed graph. Use
 `--from-raw /data/raw/<snapshot>.json` to reprocess a saved response. Missing
-graph data is reported as unavailable, and disconnected endpoints do not
-produce a fabricated path. The current snapshot is from 2026-11-23; a smoke
-test reached 71 of 73 stored destinations from the campus center. See
+graph data is reported as unavailable. If the nearest endpoint snaps are
+disconnected, the API tries other graph nodes within 100 meters and uses them
+only when a walking path exists; otherwise it returns no route. The current
+snapshot is from 2026-11-23; a smoke test reached all 73 stored destinations
+from the campus center. See
 [the graph format and data workflow](data/README.md#pedestrian-graph).
 
 The endpoint snaps origin and destination to graph nodes within 100 meters.
