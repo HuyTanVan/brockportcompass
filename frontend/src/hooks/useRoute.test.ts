@@ -43,6 +43,48 @@ describe("useRoute", () => {
     expect(result.current.state).toMatchObject({ status: "loaded", route: ROUTE, origin: ORIGIN });
   });
 
+  it("automatically requests an updated route after moving at least 75 meters", async () => {
+    const { result, rerender } = renderHook(
+      ({ position }) => useRoute(position),
+      { initialProps: { position: ORIGIN } },
+    );
+
+    act(() => result.current.findRoute("destination-1", ORIGIN));
+    await waitFor(() => expect(result.current.state.status).toBe("loaded"));
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+
+    const smallMove = { latitude: ORIGIN.latitude + 0.0003, longitude: ORIGIN.longitude };
+    rerender({ position: smallMove });
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+
+    const moved = { latitude: ORIGIN.latitude + 0.0008, longitude: ORIGIN.longitude };
+    rerender({ position: moved });
+    await waitFor(() => expect(fetchMock).toHaveBeenCalledTimes(2));
+
+    const body = JSON.parse(fetchMock.mock.calls[1][1].body as string);
+    expect(body).toEqual({ destination_id: "destination-1", origin: moved });
+    expect(result.current.state).toMatchObject({ status: "loaded", origin: moved });
+  });
+
+  it("recalculates after the route origin is reset", async () => {
+    const { result, rerender } = renderHook(
+      ({ position }) => useRoute(position),
+      { initialProps: { position: ORIGIN } },
+    );
+    act(() => result.current.findRoute("destination-1", ORIGIN));
+    await waitFor(() => expect(result.current.state.status).toBe("loaded"));
+
+    const newOrigin = { latitude: ORIGIN.latitude + 0.0001, longitude: ORIGIN.longitude };
+    rerender({ position: newOrigin });
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+
+    act(() => result.current.resetOrigin());
+    await waitFor(() => expect(fetchMock).toHaveBeenCalledTimes(2));
+
+    const body = JSON.parse(fetchMock.mock.calls[1][1].body as string);
+    expect(body).toEqual({ destination_id: "destination-1", origin: newOrigin });
+  });
+
   it("shows the backend's no-route detail", async () => {
     fetchMock.mockResolvedValueOnce(json({ detail: "No walking route exists on the campus graph" }, 404));
     const { result } = renderHook(() => useRoute());
@@ -62,12 +104,16 @@ describe("useRoute", () => {
       requestSignal = init.signal ?? undefined;
       return new Promise<Response>(() => {});
     });
-    const { result } = renderHook(() => useRoute());
+    const { result, rerender } = renderHook(({ position }) => useRoute(position), {
+      initialProps: { position: ORIGIN },
+    });
 
     act(() => result.current.findRoute("destination-1", ORIGIN));
     act(() => result.current.clear());
+    rerender({ position: { latitude: ORIGIN.latitude + 0.001, longitude: ORIGIN.longitude } });
 
     expect(requestSignal?.aborted).toBe(true);
+    expect(fetchMock).toHaveBeenCalledTimes(1);
     expect(result.current.state).toEqual({ status: "idle" });
   });
 });

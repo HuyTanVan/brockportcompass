@@ -60,6 +60,43 @@ def test_route_snaps_endpoints_and_returns_geojson_order() -> None:
     assert result.destination_snap_distance_meters == 0
 
 
+def test_route_uses_nearby_reachable_snaps_when_nearest_nodes_are_disconnected() -> None:
+    nodes = {
+        "origin-island": Node("origin-island", 0.0, 0.0),
+        "connected-start": Node("connected-start", 0.0, 0.00005),
+        "connected-end": Node("connected-end", 0.0, 0.001),
+        "destination-island": Node("destination-island", 0.0, 0.00101),
+    }
+    graph = PedestrianGraph(
+        nodes=nodes,
+        adjacency={
+            "origin-island": (),
+            "connected-start": ("connected-end",),
+            "connected-end": ("connected-start",),
+            "destination-island": (),
+        },
+    )
+
+    result = calculate_route(
+        graph,
+        origin=(0.0, 0.0),
+        destination=(0.0, 0.00101),
+    )
+
+    assert result is not None
+    assert result.geometry_coordinates == ((0.00005, 0.0), (0.001, 0.0))
+    assert result.origin_snap_distance_meters == pytest.approx(5.56, abs=0.1)
+    assert result.destination_snap_distance_meters == pytest.approx(1.11, abs=0.1)
+
+
+def test_route_returns_none_when_nearby_nodes_cannot_connect() -> None:
+    assert calculate_route(
+        graph_fixture(),
+        origin=(0.0, 0.0),
+        destination=(0.0, 0.003),
+    ) is None
+
+
 def test_route_rejects_endpoints_too_far_from_network() -> None:
     with pytest.raises(EndpointOutsideGraphError, match="Origin"):
         calculate_route(graph_fixture(), origin=(0.0, 0.01), destination=(0.0, 0.002))

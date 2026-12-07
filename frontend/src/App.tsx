@@ -1,11 +1,11 @@
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useMemo, useState } from "react";
 
 import ChatPanel from "./components/Chat/ChatPanel";
+import DebugFiltersPanel from "./components/DebugFilters/DebugFiltersPanel";
 
 import LocationPanel from "./components/LocationPermission/LocationPanel";
 import CampusMap, { type MapPoint } from "./components/Map/CampusMap";
 import MenuCalendar from "./components/MenuCalendar/MenuCalendar";
-import { distanceMeters } from "./components/Map/geo";
 import RecenterButton from "./components/NavigationControls/RecenterButton";
 import RoutePanel from "./components/NavigationControls/RoutePanel";
 import DestinationList from "./components/RecommendationCard/DestinationList";
@@ -15,6 +15,7 @@ import { useDestinations } from "./hooks/useDestinations";
 import { useGeolocation } from "./hooks/useGeolocation";
 import { useRoute } from "./hooks/useRoute";
 import type { Coordinates, UserPosition } from "./types/location";
+import type { RecommendationResponse } from "./types/recommendation";
 
 export default function App() {
   const gps = useGeolocation();
@@ -25,18 +26,38 @@ export default function App() {
   // GPS wins while it's active; otherwise fall back to a manually picked spot.
   const position = gps.position ?? manualPosition;
   const destinations = useDestinations(position);
+  const allDestinations = useDestinations(null, position !== null);
   const [selectedId, setSelectedId] = useState<string | null>(null);
-  const route = useRoute();
+  const route = useRoute(position);
   const chat = useChat();
   const [tab, setTab] = useState<"chat" | "nearby">("chat");
   const [menuCalendarOpen, setMenuCalendarOpen] = useState(false);
+  const [debugOpen, setDebugOpen] = useState(false);
+  const [debugResults, setDebugResults] = useState<RecommendationResponse | null>(null);
 
-  // On the chat tab the map shows the latest recommendations; otherwise (or before any) the nearby places.
+  // Keep the sidebar's nearby query separate from the complete set of map markers.
   const chatPoints = useMemo<MapPoint[]>(
     () => chat.latestRecommendations.map((r) => ({ ...r, id: r.location_id })),
     [chat.latestRecommendations],
   );
-  const mapPoints: MapPoint[] = tab === "chat" && chatPoints.length > 0 ? chatPoints : destinations.items;
+  const debugPoints = useMemo<MapPoint[]>(
+    () => (debugResults?.recommendations ?? []).map((r) => ({ ...r, id: r.location_id })),
+    [debugResults],
+  );
+  const recommendationPoints: MapPoint[] = debugOpen && debugResults
+    ? debugPoints
+    : tab === "chat" && chatPoints.length > 0 ? chatPoints : [];
+  const mapPoints = useMemo(() => {
+    const points: MapPoint[] = [
+      ...(position && allDestinations.status === "loaded" ? allDestinations.items : destinations.items),
+    ];
+    for (const point of recommendationPoints) {
+      const index = points.findIndex((destination) => destination.id === point.id);
+      if (index === -1) points.push(point);
+      else points[index] = point;
+    }
+    return points;
+  }, [allDestinations.items, allDestinations.status, destinations.items, position, recommendationPoints]);
   const selectedDestination = mapPoints.find((point) => point.id === selectedId) ?? null;
 
   const toggleSelected = useCallback(
@@ -54,26 +75,21 @@ export default function App() {
     [route.clear],
   );
 
-  const routeOrigin = route.state.status === "loaded" ? route.state.origin : null;
-  useEffect(() => {
-    if (routeOrigin && (!position || distanceMeters(routeOrigin, position) >= 75)) route.clear();
-  }, [position?.latitude, position?.longitude, routeOrigin?.latitude, routeOrigin?.longitude, route.clear]);
-
   const useGps = useCallback(() => {
-    route.clear();
+    route.resetOrigin();
     setPickingLocation(false);
     setManualPosition(null);
     gps.start();
-  }, [gps, route.clear]);
+  }, [gps, route.resetOrigin]);
 
   const pickLocation = useCallback(
     (coords: Coordinates) => {
-      route.clear();
+      route.resetOrigin();
       gps.stop();
       setManualPosition({ ...coords, source: "manual", accuracyMeters: null, timestamp: Date.now() });
       setPickingLocation(false);
     },
-    [gps, route.clear],
+    [gps, route.resetOrigin],
   );
 
   return (
@@ -95,10 +111,24 @@ export default function App() {
           <button
             type="button"
             className="rounded-lg bg-white/10 px-3 py-1.5 text-sm font-medium text-white ring-1 ring-white/25 transition hover:bg-white/20"
+            onClick={() => {
+              setDebugResults(null);
+              setSelectedId(null);
+              route.clear();
+              setDebugOpen(true);
+            }}
+          >
+            <span className="hidden sm:inline">Debug filters</span>
+            <span className="sm:hidden">Debug</span>
+          </button>
+          <button
+            type="button"
+            className="rounded-lg bg-white/10 px-3 py-1.5 text-sm font-medium text-white ring-1 ring-white/25 transition hover:bg-white/20"
             aria-haspopup="dialog"
             onClick={() => setMenuCalendarOpen(true)}
           >
-            Menu calendar
+            <span className="hidden sm:inline">Menu calendar</span>
+            <span className="sm:hidden">Menus</span>
           </button>
           <StatusBadge />
         </div>
@@ -159,6 +189,9 @@ export default function App() {
             onPickLocation={pickLocation}
             recenterToken={recenterToken}
             destinations={mapPoints}
+            destinationLoadError={
+              position && allDestinations.status === "error" ? allDestinations.message : null
+            }
             selectedId={selectedId}
             onSelectDestination={selectDestination}
             route={route.state.status === "loaded" ? route.state.route : null}
@@ -186,6 +219,15 @@ export default function App() {
         </main>
       </div>
       {menuCalendarOpen && <MenuCalendar onClose={() => setMenuCalendarOpen(false)} />}
+      {debugOpen && (
+        <DebugFiltersPanel
+          location={position}
+          selectedId={selectedId}
+          onSelect={toggleSelected}
+          onClose={() => setDebugOpen(false)}
+          onResults={setDebugResults}
+        />
+      )}
     </div>
   );
 }

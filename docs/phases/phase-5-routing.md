@@ -5,8 +5,9 @@
 - `services/routing/astar.py` runs A* over pedestrian nodes. Edge weights and
   the admissible heuristic are great-circle distances in meters.
 - `services/routing/routing_service.py` validates and loads the campus graph,
-  snaps route endpoints to nodes within 100 meters, and formats the path as
-  GeoJSON coordinates.
+  snaps route endpoints to nodes within 100 meters, and, when the nearest
+  nodes are disconnected, chooses nearby nodes only if a directed walking path
+  exists between them. It formats the path as GeoJSON coordinates.
 - `scripts.fetch_pedestrian_graph` mirrors the destination-data workflow:
   download an Overpass snapshot with metadata, then process it into
   `data/graph/campus_pedestrian.json`. It can reprocess snapshots with
@@ -27,11 +28,12 @@
 - `data/graph/campus_pedestrian.json` is the required input file. Its format
   and edge direction rules are documented in [data/README.md](../../data/README.md#pedestrian-graph).
 
-## Not yet complete
+## Remaining limitations
 
-The map UI does not yet request or draw routes. A* optimizes distance only;
-accessibility and travel-time weighting are not modeled. Review OSM access tags
-and visually validate the fetched campus graph before relying on its routes.
+The map UI requests and draws routes, and recalculates an active route when
+live location moves at least 75 meters. A* optimizes distance only;
+accessibility and travel-time weighting are not modeled. Review OSM access
+tags and visually validate the fetched campus graph before relying on routes.
 
 ## Verification
 
