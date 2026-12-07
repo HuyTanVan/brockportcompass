@@ -64,9 +64,12 @@ location opening hours remain in `locations.opening_hours`; normalized dining
 hours are stored separately in `operating_hours`. New schema changes should be
 added as Alembic migrations; do not run destructive database recreation SQL.
 
-To enable chat (Phase 4), set `OPENAI_API_KEY` / `OPENAI_MODEL` in a root
-`.env` file (Compose forwards them to the backend only) or in `backend/.env`.
-Both are git-ignored. Restart the backend after changing them.
+To enable chat (Phase 4), set `LLM_PROVIDER`, `LLM_MODEL` and `LLM_API_KEY` in a
+root `.env` file (Compose forwards them to the backend only) or in `backend/.env`.
+Both are git-ignored. Restart the backend after changing them. Providers:
+`openai`, `ollama` (local, no key), `gemini`, `groq`, `openrouter`, `deepseek`,
+`mistral`, `together`, or `custom` with `LLM_BASE_URL`. See `backend/.env.example`.
+The old `OPENAI_API_KEY` / `OPENAI_MODEL` names still work.
 
 ### Running without Docker (optional)
 
@@ -1155,8 +1158,9 @@ Create `.env.example` files. Do not commit actual credentials.
 ```dotenv
 APP_ENV=development
 DATABASE_URL=postgresql+psycopg://postgres:postgres@localhost:5433/brockportai
-OPENAI_API_KEY=
-OPENAI_MODEL=
+LLM_PROVIDER=openai
+LLM_MODEL=
+LLM_API_KEY=
 CORS_ORIGINS=http://localhost:5173
 ```
 

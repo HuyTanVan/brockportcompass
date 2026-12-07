@@ -21,8 +21,18 @@ services:
     environment:
       APP_ENV: development
       DATABASE_URL: postgresql+psycopg://postgres:postgres@db:5432/brockportai
+      # LLM: set these in the root .env. Old OPENAI_* names still work.
+      LLM_PROVIDER: ${LLM_PROVIDER:-}
+      LLM_MODEL: ${LLM_MODEL:-}
+      LLM_API_KEY: ${LLM_API_KEY:-}
+      LLM_BASE_URL: ${LLM_BASE_URL:-}
+      LLM_TIMEOUT_SECONDS: ${LLM_TIMEOUT_SECONDS:-}
+      LLM_NO_THINK: ${LLM_NO_THINK:-}
+      LLM_TEMPERATURE: ${LLM_TEMPERATURE:-}
       OPENAI_API_KEY: ${OPENAI_API_KEY:-}
       OPENAI_MODEL: ${OPENAI_MODEL:-}
+      # Ollama runs on the host machine, not in this container.
+      OLLAMA_HOST: ${OLLAMA_HOST:-http://host.docker.internal:11434}
       CORS_ORIGINS: http://localhost:5173
       WATCHFILES_FORCE_POLLING: "true"
       DATA_DIR: /data

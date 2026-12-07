@@ -40,7 +40,7 @@ def test_readme_three_turn_example() -> None:
 def test_new_request_inherits_nothing() -> None:
     previous = Constraints(budget=12, food_preference=["asian"], open_now=True, prefer_closer=True)
     result = merge(previous, extracted(food_preference=["pizza"]))
-    assert result == Constraints(food_preference=["pizza"])
+    assert result == Constraints(intent="find_food", food_preference=["pizza"])
 
 
 def test_refine_with_different_intent_is_treated_as_new() -> None:
@@ -56,11 +56,11 @@ def test_refine_with_general_intent_keeps_context() -> None:
 
 
 def test_refine_without_context_is_new() -> None:
-    assert merge(None, extracted(follow_up_action="refine", budget=8)) == Constraints(budget=8)
+    assert merge(None, extracted(follow_up_action="refine", budget=8)) == Constraints(intent="find_food", budget=8)
 
 
 def test_refine_overrides_and_removes() -> None:
-    previous = Constraints(budget=12, food_preference=["asian"], available_time_minutes=20)
+    previous = Constraints(intent="find_food", budget=12, food_preference=["asian"], available_time_minutes=20)
     result = merge(
         previous,
         extracted(follow_up_action="refine", budget=8, remove_constraints=["food_preference"]),
@@ -78,14 +78,14 @@ def test_service_type_is_kept_on_refine_and_can_be_removed() -> None:
 
 
 def test_refine_keeps_transportation_unless_stated() -> None:
-    previous = Constraints(transportation="cycling")
+    previous = Constraints(intent="find_food", transportation="cycling")
     assert merge(previous, extracted(follow_up_action="refine")).transportation == "cycling"
     assert merge(previous, extracted(follow_up_action="refine", transportation="walking")).transportation == "walking"
 
 
 def test_reset_starts_over() -> None:
     previous = Constraints(budget=12, food_preference=["asian"])
-    assert merge(previous, extracted(follow_up_action="reset")) == Constraints()
+    assert merge(previous, extracted(follow_up_action="reset")) == Constraints(intent="find_food")
 
 
 class FakeClock:
