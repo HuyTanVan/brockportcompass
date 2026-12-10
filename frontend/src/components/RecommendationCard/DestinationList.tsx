@@ -1,3 +1,5 @@
+import { useMemo, useState } from "react";
+
 import type { DestinationsState } from "../../hooks/useDestinations";
 import type { Destination } from "../../types/destination";
 
@@ -119,8 +121,53 @@ function DestinationItem({
   );
 }
 
+/** Categories in the list, with counts, in the order they first appear (the list is sorted by distance). */
+export function categoryCounts(items: Destination[]): [string, number][] {
+  const counts = new Map<string, number>();
+  for (const d of items) counts.set(d.category, (counts.get(d.category) ?? 0) + 1);
+  return [...counts.entries()];
+}
+
+function CategoryFilter({
+  categories,
+  total,
+  active,
+  onChange,
+}: {
+  categories: [string, number][];
+  total: number;
+  active: string | null;
+  onChange: (category: string | null) => void;
+}) {
+  const chip = (key: string | null, text: string, count: number) => {
+    const on = active === key;
+    return (
+      <button
+        key={key ?? "__all"}
+        type="button"
+        onClick={() => onChange(key)}
+        aria-pressed={on}
+        className={`shrink-0 rounded-full border px-2.5 py-0.5 text-xs capitalize transition ${on ? "border-brand-600 bg-brand-600 text-white" : "border-slate-300 bg-white text-slate-700 hover:border-brand-300"}`}
+      >
+        {text} <span className={on ? "text-brand-100" : "text-slate-400"}>{count}</span>
+      </button>
+    );
+  };
+  return (
+    <div role="group" aria-label="Filter by category" className="flex flex-wrap gap-1.5">
+      {chip(null, "All", total)}
+      {categories.map(([c, n]) => chip(c, label(c), n))}
+    </div>
+  );
+}
+
 export default function DestinationList({ state, selectedId, onSelect }: DestinationListProps) {
   const heading = state.status === "loaded" && state.mode === "nearby" ? "Nearby places" : "Places";
+  const [category, setCategory] = useState<string | null>(null);
+  const categories = useMemo(() => categoryCounts(state.items), [state.items]);
+  // A category can disappear when the location changes; then show all.
+  const active = category !== null && categories.some(([c]) => c === category) ? category : null;
+  const shown = active === null ? state.items : state.items.filter((d) => d.category === active);
 
   return (
     <section aria-labelledby="destinations-heading" className="space-y-3">
@@ -128,7 +175,11 @@ export default function DestinationList({ state, selectedId, onSelect }: Destina
         <h2 id="destinations-heading" className="text-base font-semibold text-brand-900">
           {heading}
         </h2>
-        {state.items.length > 0 && <span className="text-xs text-slate-500">{state.items.length}</span>}
+        {state.items.length > 0 && (
+          <span className="text-xs text-slate-500">
+            {active === null ? state.items.length : `${shown.length} of ${state.items.length}`}
+          </span>
+        )}
       </div>
 
       {state.status === "loading" && state.items.length === 0 && (
@@ -147,9 +198,13 @@ export default function DestinationList({ state, selectedId, onSelect }: Destina
         </p>
       )}
 
-      {state.items.length > 0 && (
+      {categories.length > 1 && (
+        <CategoryFilter categories={categories} total={state.items.length} active={active} onChange={setCategory} />
+      )}
+
+      {shown.length > 0 && (
         <ul className="space-y-2">
-          {state.items.map((d) => (
+          {shown.map((d) => (
             <DestinationItem key={d.id} destination={d} selected={d.id === selectedId} onSelect={() => onSelect(d.id)} />
           ))}
         </ul>
