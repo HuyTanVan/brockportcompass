@@ -1,18 +1,51 @@
-# BrockportAI
+# Brockport Campus Compass 
 
 ### AI-Powered Context-Aware Campus Recommendation & Navigation System
 
-> **Your Campus. Your AI. Your Way.**
+> **Your AI Campus Discovery Assistant**
 
-BrockportAI is a conversational campus companion for SUNY Brockport.
+Brockport Campus Compass is a conversational campus companion for SUNY Brockport.
 Students describe what they need in natural language, and the system
 uses their current location, preferences, constraints, and verified
 campus data to recommend relevant destinations and display walking
 directions on an interactive map.
 
-The initial release focuses on **food discovery and walking navigation**.
-The architecture should allow future expansion to study spaces,
-libraries, campus services, events, and other points of interest.
+## Features
+
+### Ask AI what you want
+- Write what you need in normal language, for example "I'm hungry and have $12" or "Where can I study?".
+- BCC finds food, study spaces, campus services (bank or ATM, pharmacy, post office, clinic, groceries) and recreation places.
+- It understands your budget, how much time you have, the type of food you want, "open now", wheelchair access and "closer".
+- Chips under each answer show what BrockportAI understood, so you can see if it understood you correctly.
+- You can ask follow-up questions, for example "Show me somewhere cheaper". BrockportAI keeps your other conditions.
+
+### Recommendations
+- Each recommendation shows the distance and the walking time.
+- Each recommendation shows why it was chosen, for example "Within budget", "Open now" or "Fits your time".
+- If data is missing, BrockportAI tells you, for example "Price unknown" or "Hours unknown".
+- A "Verified" label shows places that a developer checked by hand.
+- All places, prices, hours and routes come from the database, not from the AI.
+
+### Your location
+- Share your device location. BrockportAI updates it while you move.
+- If you do not want to share your location, pick a spot on the map.
+- You can stop sharing your location at any time.
+
+### Campus map
+- A button moves the map back to your position.
+
+### Walking routes
+- Get a walking route on campus paths to any place.
+- The route updates when your location changes.
+
+### Nearby places
+- View a list of places near you, from the nearest to the farthest.
+- Filter the list by category (food, library, service and so on)
+- View operation hours, price, wheelchair access, services inside, and etc.
+
+### Dining hall menus
+- Open the menu calendar to see the menus of the Brockway and Harrison dining halls by date.
+- A green dot marks the dates that have menu data.
 
 ---
 
