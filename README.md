@@ -10,7 +10,7 @@ uses their current location, preferences, constraints, and verified
 campus data to recommend relevant destinations and display walking
 directions on an interactive map.
 
-![Brockport Campus Compass: the map, your location and the list of nearby places](docs/images/ui.png)
+![Brockport Campus Compass: the chat panel and the campus map](docs/images/ui.png)
 
 The LLM only changes the message into structured constraints.
 The database and normal code do the search, the filters, the ranking and the routes.
