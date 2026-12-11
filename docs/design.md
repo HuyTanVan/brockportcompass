@@ -524,6 +524,15 @@ erDiagram
 Avoid collecting personally identifying information unless it is
 necessary and explicitly justified.
 
+### Dining menus
+
+The current implementation stores date-specific meal periods and offerings
+separately from reusable food catalog items. Menu items can include category,
+description, nutrition values, dietary flags, ingredients, and allergens.
+Offerings store their station and display order; optional prices are stored
+with effective dates. See [the menu data workflow](../data/README.md#dining-menu-imports)
+for the editor and API behavior.
+
 ### Conversation storage
 
 For the MVP, store only the minimum session context needed to support
@@ -601,6 +610,13 @@ explicit about unknown values.
 | `GET` | `/api/v1/locations` | List/filter destinations |
 | `GET` | `/api/v1/locations/nearby` | Find destinations near coordinates |
 | `GET` | `/api/v1/locations/{id}` | Destination details |
+| `GET` | `/api/v1/menus/locations` | Locations with available menu data |
+| `GET` | `/api/v1/menus/{location_id}` | Date-bounded calendar data (`start_date`, `end_date`) |
+| `GET` | `/api/v1/menus/editor/locations` | All active locations available to the menu editor |
+| `GET` | `/api/v1/menus/items` | Active food-item catalog and associated details |
+| `POST` | `/api/v1/menus/items` | Create a food catalog item |
+| `PUT` | `/api/v1/menus/items/{item_id}` | Update a food catalog item and its associated details |
+| `PUT` | `/api/v1/menus/{location_id}/{service_date}` | Replace a location's complete menu for one date |
 | `POST` | `/api/v1/recommendations` | Rank candidates for structured constraints |
 | `POST` | `/api/v1/routes` | Calculate route to a destination |
 | `POST` | `/api/v1/feedback` | Record recommendation feedback |
@@ -610,6 +626,11 @@ explicit about unknown values.
 node count, and endpoint snap distances. It returns 503 when graph data is
 missing or invalid, 422 when an endpoint is outside graph coverage, and 404
 when the destination or a connecting path does not exist.
+
+Menu writes are currently public and do not require authentication. A
+`PUT` for one location and service date replaces that date's submitted meals
+and offerings; omitted meals are removed. Menu-item writes update the shared
+catalog entry, so changes to a catalog item are reflected wherever it appears.
 
 Use Pydantic request and response models. Validate coordinate ranges,
 numeric limits, enum values, and request sizes. Do not expose API keys to
@@ -629,6 +650,8 @@ MVP interface:
 - Recommendation cards.
 - Destination details and data-confidence labels.
 - Route display and navigation controls.
+- Map location popups with menu access when that location has menus, and the route controls for the selected destination.
+- A date-based menu calendar with a hide/show calendar toggle and a public editor for meals, offerings, and food-item details.
 - Loading, empty, permission-denied, and error states.
 
 Keep the UI usable on both desktop and mobile. Do not make the map the
