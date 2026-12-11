@@ -3,7 +3,13 @@
 import type { ChatRequest, ChatResponse } from "../types/chat";
 import type { Destination } from "../types/destination";
 import type { Coordinates } from "../types/location";
-import type { MenuCalendarData, MenuLocation } from "../types/menu";
+import type {
+  MenuCalendarData,
+  MenuDayEdit,
+  MenuItemEditor,
+  MenuItemEditorInput,
+  MenuLocation,
+} from "../types/menu";
 import type { RecommendationRequest, RecommendationResponse } from "../types/recommendation";
 import type { RouteRequest, WalkingRoute } from "../types/route";
 
@@ -114,6 +120,29 @@ export function listMenuLocations(signal?: AbortSignal): Promise<MenuLocation[]>
   return request<MenuLocation[]>("/menus/locations", { signal });
 }
 
+export function listMenuEditorLocations(signal?: AbortSignal): Promise<MenuLocation[]> {
+  return request<MenuLocation[]>("/menus/editor/locations", { signal });
+}
+
+export function listMenuItems(signal?: AbortSignal): Promise<MenuItemEditor[]> {
+  return request<MenuItemEditor[]>("/menus/items", { signal });
+}
+
+export function saveMenuItem(
+  item: MenuItemEditorInput,
+  itemId?: string,
+): Promise<MenuItemEditor> {
+  const isUpdate = itemId !== undefined;
+  return request<MenuItemEditor>(
+    isUpdate ? `/menus/items/${encodeURIComponent(itemId)}` : "/menus/items",
+    {
+      method: isUpdate ? "PUT" : "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(item),
+    },
+  );
+}
+
 export function getMenuCalendar(
   locationId: string,
   startDate: string,
@@ -124,5 +153,20 @@ export function getMenuCalendar(
   return request<MenuCalendarData>(
     `/menus/${encodeURIComponent(locationId)}?${params}`,
     { signal },
+  );
+}
+
+export function saveMenuDay(
+  locationId: string,
+  serviceDate: string,
+  day: MenuDayEdit,
+): Promise<MenuCalendarData> {
+  return request<MenuCalendarData>(
+    `/menus/${encodeURIComponent(locationId)}/${encodeURIComponent(serviceDate)}`,
+    {
+      method: "PUT",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(day),
+    },
   );
 }

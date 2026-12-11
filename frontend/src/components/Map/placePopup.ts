@@ -109,11 +109,9 @@ function row(label: string, value: string | null): HTMLElement | null {
   return wrap;
 }
 
-export function buildPlacePopup(place: PopupPlace, status: "ready" | "loading" | "error" = "ready"): HTMLElement {
-  const root = el("div", "max-h-72 w-64 overflow-y-auto pr-1 text-sm text-slate-800");
-  root.setAttribute("data-testid", "place-popup");
-
-  root.append(el("h3", "pr-4 text-base font-semibold leading-snug text-brand-800", place.name));
+function buildPlaceDetails(place: PopupPlace, status: "ready" | "loading" | "error"): HTMLElement {
+  const details = el("div", "place-popup-details");
+  details.append(el("h3", "pr-4 text-base font-semibold leading-snug text-brand-800", place.name));
 
   const meta = el("div", "mt-1 flex flex-wrap items-center gap-1.5 text-xs");
   meta.append(el("span", "rounded-full bg-brand-50 px-2 py-0.5 font-medium text-brand-800", categoryLabel(place.category)));
@@ -124,20 +122,20 @@ export function buildPlacePopup(place: PopupPlace, status: "ready" | "loading" |
         : el("span", "rounded-full bg-amber-50 px-2 py-0.5 text-amber-700", "Unverified"),
     );
   }
-  root.append(meta);
+  details.append(meta);
 
   if (status === "loading") {
-    root.append(el("p", "mt-2 text-xs text-slate-500", "Loading details…"));
-    return root;
+    details.append(el("p", "mt-2 text-xs text-slate-500", "Loading details…"));
+    return details;
   }
   if (status === "error") {
-    root.append(el("p", "mt-2 text-xs text-red-600", "Could not load details for this place."));
-    return root;
+    details.append(el("p", "mt-2 text-xs text-red-600", "Could not load details for this place."));
+    return details;
   }
 
   const attrs = place.attributes ?? {};
   const description = text(place.description);
-  if (description) root.append(el("p", "mt-2 text-slate-700", description));
+  if (description) details.append(el("p", "mt-2 text-slate-700", description));
 
   const rows = [
     row("Address", formatAddress(attrs.address)),
@@ -149,10 +147,10 @@ export function buildPlacePopup(place: PopupPlace, status: "ready" | "loading" |
     row("Accessibility", text(attrs.accessibility_notes)),
     row("Notes", text(attrs.notes)),
   ].filter((r): r is HTMLElement => r !== null);
-  root.append(...rows);
+  details.append(...rows);
 
   if (!description && rows.length === 0) {
-    root.append(el("p", "mt-2 text-xs italic text-slate-500", "No details yet."));
+    details.append(el("p", "mt-2 text-xs italic text-slate-500", "No details yet."));
   }
 
   const links = placeLinks(place);
@@ -167,8 +165,65 @@ export function buildPlacePopup(place: PopupPlace, status: "ready" | "loading" |
       li.append(a);
       list.append(li);
     }
-    root.append(list);
+    details.append(list);
   }
+
+  return details;
+}
+
+export function updatePlacePopup(
+  root: HTMLElement,
+  place: PopupPlace,
+  status: "ready" | "loading" | "error" = "ready",
+): void {
+  const previous = root.querySelector(".place-popup-details");
+  if (!previous) return;
+  previous.replaceWith(buildPlaceDetails(place, status));
+}
+
+function createMenuButton(place: PopupPlace, onOpenMenu: (locationId: string) => void): HTMLButtonElement {
+  const button = el(
+    "button",
+    "mt-3 rounded-lg bg-brand-50 px-3 py-1.5 text-sm font-semibold text-brand-800 ring-1 ring-brand-200 hover:bg-brand-100",
+    "Menu",
+  );
+  button.type = "button";
+  button.setAttribute("data-menu-button", "");
+  button.addEventListener("click", () => onOpenMenu(place.id));
+  return button;
+}
+
+export function updatePlacePopupMenu(
+  root: HTMLElement,
+  place: PopupPlace,
+  onOpenMenu: (locationId: string) => void,
+  available: boolean,
+): void {
+  const existing = root.querySelector("[data-menu-button]");
+  if (!available) {
+    existing?.remove();
+    return;
+  }
+  if (existing) return;
+
+  const routeContainer = root.querySelector("[data-route-panel-root]");
+  if (routeContainer) root.insertBefore(createMenuButton(place, onOpenMenu), routeContainer);
+}
+
+export function buildPlacePopup(
+  place: PopupPlace,
+  status: "ready" | "loading" | "error" = "ready",
+  onOpenMenu?: (locationId: string) => void,
+  menuAvailable = onOpenMenu !== undefined,
+): HTMLElement {
+  const root = el("div", "max-h-96 w-80 overflow-y-auto pr-1 text-sm text-slate-800");
+  root.setAttribute("data-testid", "place-popup");
+  root.append(buildPlaceDetails(place, status));
+
+  const routeContainer = el("div", "mt-3 border-t border-slate-200 pt-3");
+  routeContainer.setAttribute("data-route-panel-root", "");
+  root.append(routeContainer);
+  if (onOpenMenu) updatePlacePopupMenu(root, place, onOpenMenu, menuAvailable);
 
   return root;
 }

@@ -39,9 +39,10 @@ Thus, the LLM cannot invent a place, a price, opening hours or a route.
 
 ### Campus map
 - A button moves the map back to your position.
+- Click a location to open its details. The popup includes a **Menu** button when menu data is available for that location.
 
 ### Walking routes
-- Get a walking route on campus paths to any place.
+- Find a walking route from your current or picked location to the selected place. The route controls are inside the location popup.
 - The route updates when your location changes.
 
 ### Nearby places
@@ -50,8 +51,11 @@ Thus, the LLM cannot invent a place, a price, opening hours or a route.
 - View operation hours, price, wheelchair access, services inside, and etc.
 
 ### Dining hall menus
-- Open the menu calendar to see the menus of the Brockway and Harrison dining halls by date.
-- A green dot marks the dates that have menu data.
+- Open **Menu calendar** to browse the Brockway and Harrison dining hall menus by date. You can also open a location's calendar from its map popup when that location has menu data.
+- A green dot marks dates with menu data. Use **Hide calendar** to expand the selected day's menu; **Show calendar** restores the date grid.
+- Select **Edit menus** to add menus for any active location, including locations with no menu yet. Add or edit a date's mealtimes, meal times, food offerings, stations, and prices, or remove offerings, meals, or the whole day's menu.
+- Create or edit food catalog items with descriptions, categories, nutrition, dietary flags, ingredients, and allergens. The food-item selector is searchable.
+- Menu editing is currently public and does not require sign-in; anyone with access to the app can change menu data.
 
 ## Quick start
 
@@ -72,7 +76,7 @@ docker compose exec backend python -m scripts.import_locations   # once: load th
 - The database uses port 5433, so it does not clash with a local PostgreSQL. To change it: `DB_HOST_PORT=5432 docker compose up`.
 - The backend and frontend reload when you change the code.
 - The backend runs `alembic upgrade head` when it starts. Add each schema change as an Alembic migration.
-- To see dining hall menus, import the menu CSV files (see [data/README.md](data/README.md)). Then use the **Menu calendar** button.
+- To preload dining hall menus, import the menu CSV files (see [data/README.md](data/README.md)). You can also add menus directly from the calendar's **Edit menus** mode.
 
 ### Chat (LLM) setup
 
