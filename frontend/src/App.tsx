@@ -7,7 +7,6 @@ import LocationPanel from "./components/LocationPermission/LocationPanel";
 import CampusMap, { type MapPoint } from "./components/Map/CampusMap";
 import MenuCalendar from "./components/MenuCalendar/MenuCalendar";
 import RecenterButton from "./components/NavigationControls/RecenterButton";
-import RoutePanel from "./components/NavigationControls/RoutePanel";
 import DestinationList from "./components/RecommendationCard/DestinationList";
 import StatusBadge from "./components/StatusBadge";
 import { useChat } from "./hooks/useChat";
@@ -31,7 +30,7 @@ export default function App() {
   const route = useRoute(position);
   const chat = useChat();
   const [tab, setTab] = useState<"chat" | "nearby">("chat");
-  const [menuCalendarOpen, setMenuCalendarOpen] = useState(false);
+  const [menuCalendarLocationId, setMenuCalendarLocationId] = useState<string | null>(null);
   const [debugOpen, setDebugOpen] = useState(false);
   const [debugResults, setDebugResults] = useState<RecommendationResponse | null>(null);
 
@@ -58,8 +57,6 @@ export default function App() {
     }
     return points;
   }, [allDestinations.items, allDestinations.status, destinations.items, position, recommendationPoints]);
-  const selectedDestination = mapPoints.find((point) => point.id === selectedId) ?? null;
-
   const toggleSelected = useCallback(
     (id: string) => {
       route.clear();
@@ -125,7 +122,7 @@ export default function App() {
             type="button"
             className="rounded-lg bg-white/10 px-3 py-1.5 text-sm font-medium text-white ring-1 ring-white/25 transition hover:bg-white/20"
             aria-haspopup="dialog"
-            onClick={() => setMenuCalendarOpen(true)}
+            onClick={() => setMenuCalendarLocationId("")}
           >
             <span className="hidden sm:inline">Menu calendar</span>
             <span className="sm:hidden">Menus</span>
@@ -194,31 +191,30 @@ export default function App() {
             }
             selectedId={selectedId}
             onSelectDestination={selectDestination}
+            onOpenMenu={setMenuCalendarLocationId}
+            origin={position}
+            routeState={route.state}
+            onFindRoute={(destinationId) => {
+              if (position) route.findRoute(destinationId, position);
+            }}
+            onClearRoute={route.clear}
             route={route.state.status === "loaded" ? route.state.route : null}
             onClearSelection={() => {
               route.clear();
               setSelectedId(null);
             }}
           />
-          {selectedDestination && (
-            <div className="absolute bottom-8 left-3 right-16 z-10">
-              <RoutePanel
-                destination={selectedDestination}
-                origin={position}
-                state={route.state}
-                onFindRoute={() => {
-                  if (position) route.findRoute(selectedDestination.id, position);
-                }}
-                onClearRoute={route.clear}
-              />
-            </div>
-          )}
           <div className="absolute bottom-8 right-3">
             <RecenterButton hasPosition={position !== null} onRecenter={() => setRecenterToken((t) => t + 1)} />
           </div>
         </main>
       </div>
-      {menuCalendarOpen && <MenuCalendar onClose={() => setMenuCalendarOpen(false)} />}
+      {menuCalendarLocationId !== null && (
+        <MenuCalendar
+          initialLocationId={menuCalendarLocationId || undefined}
+          onClose={() => setMenuCalendarLocationId(null)}
+        />
+      )}
       {debugOpen && (
         <DebugFiltersPanel
           location={position}

@@ -1,6 +1,14 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 
-import { buildPlacePopup, categoryLabel, placeLinks, safeUrl, type PopupPlace } from "./placePopup";
+import {
+  buildPlacePopup,
+  categoryLabel,
+  placeLinks,
+  safeUrl,
+  type PopupPlace,
+  updatePlacePopup,
+  updatePlacePopupMenu,
+} from "./placePopup";
 
 const base: PopupPlace = { id: "1", name: "Seymour Union", category: "campus_building" };
 
@@ -93,5 +101,29 @@ describe("buildPlacePopup", () => {
   it("shows loading and error states", () => {
     expect(buildPlacePopup(base, "loading").textContent).toContain("Loading details…");
     expect(buildPlacePopup(base, "error").textContent).toContain("Could not load details");
+  });
+
+  it("opens the menu for the selected location and retains popup controls when details update", () => {
+    const onOpenMenu = vi.fn();
+    const node = buildPlacePopup(base, "loading", onOpenMenu);
+    const routeContainer = node.querySelector("[data-route-panel-root]");
+
+    node.querySelector<HTMLButtonElement>("button")?.click();
+    updatePlacePopup(node, { ...base, attributes: {} });
+
+    expect(onOpenMenu).toHaveBeenCalledWith(base.id);
+    expect(node.textContent).toContain("No details yet.");
+    expect(node.querySelector("[data-route-panel-root]")).toBe(routeContainer);
+  });
+
+  it("only includes the menu button when the location has a menu", () => {
+    const onOpenMenu = vi.fn();
+    const node = buildPlacePopup(base, "ready", onOpenMenu, false);
+
+    expect(node.querySelector("[data-menu-button]")).toBeNull();
+    updatePlacePopupMenu(node, base, onOpenMenu, true);
+    expect(node.querySelector("[data-menu-button]")?.textContent).toBe("Menu");
+    updatePlacePopupMenu(node, base, onOpenMenu, false);
+    expect(node.querySelector("[data-menu-button]")).toBeNull();
   });
 });

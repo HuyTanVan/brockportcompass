@@ -4,6 +4,7 @@ import { ApiError, getMenuCalendar, listMenuLocations } from "../../services/api
 import type { MenuDay, MenuLocation } from "../../types/menu";
 
 interface MenuCalendarProps {
+  initialLocationId?: string;
   onClose: () => void;
 }
 
@@ -30,9 +31,9 @@ function groupByStation(day: MenuDay | undefined) {
   return groups;
 }
 
-export default function MenuCalendar({ onClose }: MenuCalendarProps) {
+export default function MenuCalendar({ initialLocationId, onClose }: MenuCalendarProps) {
   const [locations, setLocations] = useState<MenuLocation[]>([]);
-  const [locationId, setLocationId] = useState("");
+  const [locationId, setLocationId] = useState(initialLocationId ?? "");
   const [locationsLoading, setLocationsLoading] = useState(true);
   const [locationsError, setLocationsError] = useState<string | null>(null);
   const [month, setMonth] = useState(() => {
@@ -53,7 +54,10 @@ export default function MenuCalendar({ onClose }: MenuCalendarProps) {
     listMenuLocations(controller.signal)
       .then((result) => {
         setLocations(result);
-        setLocationId((current) => current || result[0]?.id || "");
+        setLocationId((current) => {
+          if (current && result.some((location) => location.id === current)) return current;
+          return initialLocationId ? "" : result[0]?.id || "";
+        });
       })
       .catch((error: unknown) => {
         if (!controller.signal.aborted) setLocationsError(errorText(error));
@@ -62,10 +66,11 @@ export default function MenuCalendar({ onClose }: MenuCalendarProps) {
         if (!controller.signal.aborted) setLocationsLoading(false);
       });
     return () => controller.abort();
-  }, []);
+  }, [initialLocationId]);
 
   useEffect(() => {
-    if (!locationId) {
+    if (locationsLoading) return;
+    if (!locationId || !locations.some((location) => location.id === locationId)) {
       setDays([]);
       return;
     }
@@ -89,7 +94,7 @@ export default function MenuCalendar({ onClose }: MenuCalendarProps) {
         if (!controller.signal.aborted) setCalendarLoading(false);
       });
     return () => controller.abort();
-  }, [locationId, startDate, endDate]);
+  }, [locationId, locations, locationsLoading, startDate, endDate]);
 
   useEffect(() => {
     const onKeyDown = (event: KeyboardEvent) => {
@@ -156,6 +161,11 @@ export default function MenuCalendar({ onClose }: MenuCalendarProps) {
           {!locationsLoading && !locationsError && locations.length === 0 && (
             <p className="rounded-lg bg-amber-50 p-3 text-sm text-amber-900">No dining-hall menus are available.</p>
           )}
+          {!locationsLoading && !locationsError && locations.length > 0 && initialLocationId && !locationId && (
+            <p className="rounded-lg bg-amber-50 p-3 text-sm text-amber-900">
+              Menus are not available for this location. Choose a dining hall to browse its menus.
+            </p>
+          )}
 
           {locations.length > 0 && (
             <>
@@ -167,6 +177,7 @@ export default function MenuCalendar({ onClose }: MenuCalendarProps) {
                     value={locationId}
                     onChange={(event) => setLocationId(event.target.value)}
                   >
+                    {!locationId && <option value="">Choose a dining hall</option>}
                     {locations.map((location) => (
                       <option key={location.id} value={location.id}>{location.name}</option>
                     ))}

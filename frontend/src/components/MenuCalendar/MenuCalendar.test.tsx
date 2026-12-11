@@ -19,6 +19,7 @@ describe("MenuCalendar", () => {
   afterEach(cleanup);
 
   beforeEach(() => {
+    vi.clearAllMocks();
     vi.mocked(listMenuLocations).mockResolvedValue([{ id: "hall-1", name: "Test Dining Hall" }]);
     vi.mocked(getMenuCalendar).mockImplementation(async (locationId, startDate, endDate) => ({
       location_id: locationId,
@@ -55,5 +56,29 @@ describe("MenuCalendar", () => {
       expect.any(String),
       expect.any(AbortSignal),
     );
+  });
+
+  it("opens directly to the requested location", async () => {
+    vi.mocked(listMenuLocations).mockResolvedValue([
+      { id: "hall-1", name: "Test Dining Hall" },
+      { id: "hall-2", name: "Other Dining Hall" },
+    ]);
+
+    render(<MenuCalendar initialLocationId="hall-2" onClose={vi.fn()} />);
+
+    expect(await screen.findByText("Crispy Tofu")).toBeTruthy();
+    expect(getMenuCalendar).toHaveBeenCalledWith(
+      "hall-2",
+      expect.any(String),
+      expect.any(String),
+      expect.any(AbortSignal),
+    );
+  });
+
+  it("does not silently switch to another hall when the requested location has no menu", async () => {
+    render(<MenuCalendar initialLocationId="unlisted-location" onClose={vi.fn()} />);
+
+    expect(await screen.findByText(/Menus are not available for this location/)).toBeTruthy();
+    expect(getMenuCalendar).not.toHaveBeenCalled();
   });
 });
