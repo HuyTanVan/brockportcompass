@@ -39,6 +39,8 @@ interface CampusMapProps {
   onPickLocation: (coords: Coordinates) => void;
   /** Increment to recenter the map on the user's position (or campus if none). */
   recenterToken: number;
+  /** Increment after editing menus so popup actions refresh their availability. */
+  menuListRefreshToken: number;
   destinations: MapPoint[];
   destinationLoadError: string | null;
   selectedId: string | null;
@@ -87,6 +89,7 @@ export default function CampusMap({
   pickingLocation,
   onPickLocation,
   recenterToken,
+  menuListRefreshToken,
   destinations,
   destinationLoadError,
   selectedId,
@@ -123,14 +126,17 @@ export default function CampusMap({
   useEffect(() => {
     const controller = new AbortController();
     listMenuLocations(controller.signal)
-      .then((locations) => setMenuLocationIds(new Set(locations.map((location) => location.id))))
+      .then((locations) => {
+        setMenuLocationsError(null);
+        setMenuLocationIds(new Set(locations.map((location) => location.id)));
+      })
       .catch((error: unknown) => {
         if (!controller.signal.aborted) {
           setMenuLocationsError(error instanceof Error ? error.message : String(error));
         }
       });
     return () => controller.abort();
-  }, []);
+  }, [menuListRefreshToken]);
 
   // Create the map once.
   useEffect(() => {

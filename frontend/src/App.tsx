@@ -21,6 +21,7 @@ export default function App() {
   const [manualPosition, setManualPosition] = useState<UserPosition | null>(null);
   const [pickingLocation, setPickingLocation] = useState(false);
   const [recenterToken, setRecenterToken] = useState(0);
+  const [menuListRefreshToken, setMenuListRefreshToken] = useState(0);
 
   // GPS wins while it's active; otherwise fall back to a manually picked spot.
   const position = gps.position ?? manualPosition;
@@ -185,6 +186,7 @@ export default function App() {
             pickingLocation={pickingLocation}
             onPickLocation={pickLocation}
             recenterToken={recenterToken}
+            menuListRefreshToken={menuListRefreshToken}
             destinations={mapPoints}
             destinationLoadError={
               position && allDestinations.status === "error" ? allDestinations.message : null
@@ -212,7 +214,10 @@ export default function App() {
       {menuCalendarLocationId !== null && (
         <MenuCalendar
           initialLocationId={menuCalendarLocationId || undefined}
-          onClose={() => setMenuCalendarLocationId(null)}
+          onClose={() => {
+            setMenuCalendarLocationId(null);
+            setMenuListRefreshToken((token) => token + 1);
+          }}
         />
       )}
       {debugOpen && (
