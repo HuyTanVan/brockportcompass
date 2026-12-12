@@ -1,0 +1,61 @@
+{
+  "meta": {
+    "prompt_version": "intent-v3",
+    "provider": "ollama",
+    "model": "qwen3:1.7b",
+    "timestamp": "2026-12-02T18:58:15",
+    "cases": 1,
+    "runs": 1
+  },
+  "rows": [
+    {
+      "id": "food-01",
+      "message": "I'm hungry and have $12, I need to be back in 20 minutes",
+      "tags": [
+        "food",
+        "budget",
+        "time"
+      ],
+      "expected": {
+        "intent": "find_food",
+        "budget": 12,
+        "available_time_minutes": 20
+      },
+      "predicted": {
+        "intent": "find_food",
+        "budget": 12.0,
+        "available_time_minutes": 20,
+        "food_preference": null,
+        "service_type": null,
+        "transportation": "unknown",
+        "open_now": null,
+        "accessibility_requirements": null,
+        "location_reference": null,
+        "follow_up_action": "refine",
+        "remove_constraints": [
+          "budget"
+        ],
+        "prefer_closer": null,
+        "clarification_question": null
+      },
+      "error": null,
+      "passed": false,
+      "fields": {
+        "follow_up_action": false,
+        "budget": true,
+        "available_time_minutes": true,
+        "food_preference": true,
+        "service_type": true,
+        "transportation": true,
+        "open_now": true,
+        "accessibility_requirements": true,
+        "location_reference": true,
+        "remove_constraints": false,
+        "prefer_closer": true,
+        "clarification": true,
+        "intent": true
+      },
+      "unsupported": []
+    }
+  ]
+}

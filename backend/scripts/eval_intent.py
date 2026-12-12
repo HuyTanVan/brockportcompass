@@ -1,6 +1,6 @@
 """Score the intent extractor against the labeled cases in evaluation/intent/cases.jsonl.
 
-    python -m scripts.eval_intent                 # real OpenAI calls (needs OPENAI_API_KEY / OPENAI_MODEL)
+    python -m scripts.eval_intent                 # real model calls (uses LLM_PROVIDER / LLM_MODEL / LLM_API_KEY)
     python -m scripts.eval_intent --runs 3        # repeat each case to see how stable the answers are
     python -m scripts.eval_intent --only food-05 follow-03
 
@@ -33,7 +33,7 @@ from app.core.config import get_settings
 from app.schemas.chat import Constraints, ExtractedIntent
 from app.schemas.recommendation import Intent
 from app.services.llm import prompts
-from app.services.llm.intent_extractor import IntentExtractionError, IntentExtractor, get_intent_extractor
+from app.services.llm.intent_extractor import IntentExtractor, LLMError, get_intent_extractor
 from app.services.recommendation.ranker import _expand, _normalize
 
 _ROOT = Path(__file__).resolve().parents[2]
@@ -159,7 +159,7 @@ def _run_one(extractor: IntentExtractor, case: dict[str, Any]) -> tuple[Extracte
     previous = Constraints.model_validate(case["previous"]) if case.get("previous") else None
     try:
         return extractor.extract(case["message"], previous), None
-    except IntentExtractionError as exc:
+    except LLMError as exc:
         return None, f"{type(exc).__name__}: {exc}"
 
 
@@ -245,7 +245,8 @@ def main() -> int:
     now = datetime.now()
     meta = {
         "prompt_version": prompts.PROMPT_VERSION,
-        "model": get_settings().openai_model,
+        "provider": get_settings().llm_provider,
+        "model": get_settings().llm_model,
         "timestamp": now.isoformat(timespec="seconds"),
         "cases": len(cases),
         "runs": args.runs,

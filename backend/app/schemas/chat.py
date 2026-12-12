@@ -46,7 +46,7 @@ class ExtractedIntent(BaseModel):
 class Constraints(BaseModel):
     """Effective constraints for a session after merging follow-ups. This is what gets searched."""
 
-    intent: Intent = "find_food"
+    intent: Intent = "general"
     budget: float | None = Field(None, ge=0, le=1000)
     available_time_minutes: int | None = Field(None, ge=1, le=600)
     food_preference: list[str] = Field(default_factory=list, max_length=10)

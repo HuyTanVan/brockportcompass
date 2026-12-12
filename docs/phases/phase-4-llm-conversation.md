@@ -242,6 +242,52 @@ Tests: 102 backend unit tests pass, and 33 frontend tests pass with `tsc` clean.
 
 Open: the eval set is small and was written by us, so the same prompt can overfit to it. Add fresh messages, ideally from real users, before Phase 6.
 
+### 2026-11-30: local model option (Ollama)
+
+- The extractor can now use any OpenAI-compatible server. New settings:
+  - `OPENAI_BASE_URL`, e.g. Ollama at `http://localhost:11434/v1`. With it set, `OPENAI_API_KEY` can stay empty.
+  - `LLM_NO_THINK`, which appended Qwen3's `/no_think` switch to the system prompt (did not work; replaced 2026-12-02, see below).
+- Target model is `qwen3:1.7b`, picked to fit in about 2 GB of RAM. Docker reaches the host's Ollama through `host.docker.internal`.
+- Setup commands are in `data.txt`, the example config is in `backend/.env.example`, and 5 new unit tests were added (125 unit tests pass).
+- Not run yet: the intent eval against `qwen3:1.7b`, to compare with gpt-4o-mini's 96%.
+
+### 2026-11-30: provider-neutral LLM config
+
+- **Switching provider means changing three env vars:** `LLM_PROVIDER`, `LLM_MODEL` and `LLM_API_KEY`.
+  - Presets in `app/services/llm/providers.py` cover openai, ollama, gemini, groq, openrouter, deepseek, mistral and together.
+  - `custom` takes any OpenAI-compatible `LLM_BASE_URL`.
+- **Optional settings:**
+  - `LLM_BASE_URL` overrides the provider's endpoint.
+  - `LLM_TIMEOUT_SECONDS` defaults to 20 s for cloud providers and 120 s for local ones.
+  - `LLM_NO_THINK` turns on automatically for qwen3 models.
+- **Backwards compatible:** the old `OPENAI_*` names still work as aliases.
+- **Docker:** Compose sets `OLLAMA_HOST=http://host.docker.internal:11434`, so `LLM_PROVIDER=ollama` works in Docker with no extra lines.
+- **Claude is not included.** The skill guidance is to call Claude through the Anthropic SDK, not an OpenAI-compatible shim, so it would need its own small extractor class. The commented-out Claude stub in `intent_extractor.py` was removed; it passed an Anthropic client into the OpenAI extractor and would not have worked.
+- **Eval output:** results now record `provider` in `meta`.
+
+### 2026-12-02: LLM layer refactor + working no-think
+
+- **Bug:** `LLM_NO_THINK` did nothing. Tested on Ollama 0.40 with `qwen3:1.7b`:
+  - Ignored on Ollama's `/v1` endpoint: the `/no_think` text (in the system prompt or the user message) and `think: false`. All of these still produced about 400 reasoning tokens.
+  - Works: only `reasoning_effort: "none"`.
+  - The no-think switch is now sent as that request field, not as prompt text. Result: 23.5 s → 10.4 s per extraction.
+- **Split into three layers:**
+  - `providers.py`: a `Provider` class (subclasses `OllamaProvider` and `CustomProvider`) in a `PROVIDERS` registry. Each provider owns its endpoint, whether it needs a key, its timeout, and its no-think params. Adding a provider is one entry.
+  - `client.py` (new): `LLMClient.parse(messages, schema)`. This is the only code that touches the openai SDK, and it maps errors to `LLMError` / `LLMUnavailableError` / `InvalidLLMOutputError`.
+  - `intent_extractor.py`: `OpenAIIntentExtractor` → `LLMIntentExtractor(llm: LLMClient)`. It holds prompts and logging only.
+- **No-think support by provider:**
+  - Supported on ollama, gemini and groq. Auto-on when the model name contains `qwen3`.
+  - On other providers, setting it logs a warning and is ignored, so no unknown field is sent.
+  - Gemini and groq were not tested live.
+- `main.py` against `qwen3:1.7b`: 9/10, about 8 s per message. The one miss was "I want some coffee" → `find_service`. 134 unit tests pass.
+
+### 2026-12-03: budget only when stated (intent-v4)
+
+- **Bug:** `qwen3:1.7b` returned `budget = 20.0` for "I have x dollars, I need to be back in 20 minutes". It took the number from the time. A prompt edit that listed "dollars" as an example made this worse.
+- **Prompt (`intent-v4`):** the budget needs a number written with the money. "x dollars" or "some money" gives null, and a time number is never a budget. On its own, this did not fix `qwen3:1.7b` (still 20.0 in 3 of 3 runs).
+- **Code check:** `LLMIntentExtractor` now keeps `budget` only if the message states that amount next to `$`, "dollars", "bucks" or "usd". Digits and the number words one to twenty, thirty, forty, fifty and hundred count. 9 new unit tests; 145 unit tests pass.
+- **Case `food-01`:** now "x dollars", expecting `budget: null`. It passes 3 of 3 runs on `qwen3:1.7b`.
+
 ## Next
 
 Phase 5: routing and map integration.

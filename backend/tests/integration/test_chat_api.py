@@ -143,7 +143,8 @@ def test_unsupported_transport_warns(client: TestClient, db: Session, llm: Scrip
 def test_not_configured_is_503(client: TestClient, db: Session, monkeypatch: pytest.MonkeyPatch) -> None:
     from app.core import config
 
-    monkeypatch.setattr(config.get_settings(), "openai_api_key", "")
+    monkeypatch.setattr(config.get_settings(), "llm_provider", "openai")
+    monkeypatch.setattr(config.get_settings(), "llm_api_key", "")
     response = client.post("/api/v1/chat", json={"message": "food"})
     assert response.status_code == 503
 
