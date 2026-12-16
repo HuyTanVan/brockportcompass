@@ -46,8 +46,11 @@ def _warnings(request: RecommendationRequest, results: list[Recommendation], con
         warnings.append("Opening hours are unknown for some results; they may be closed.")
     if any(r.accessibility_status in ("unknown", "unverified") for r in results):
         warnings.append("Accessibility is not verified for some results.")
-    if request.available_time_minutes is not None and results:
-        warnings.append("Walking times are straight-line estimates; actual walking routes take longer.")
+    if request.available_time_minutes is not None:
+        warning = "Time fit uses a round-trip straight-line walking estimate; actual routes take longer."
+        if request.intent == "find_food":
+            warning += " Food searches also reserve 10 minutes to eat."
+        warnings.append(warning)
     if any(not r.verified for r in results):
         warnings.append("Some results have not been verified by a person.")
     return warnings

@@ -37,7 +37,12 @@ class RecommendationRequest(BaseModel):
     longitude: float = Field(ge=-180, le=180)
     intent: Intent = "find_food"
     budget: float | None = Field(None, ge=0, le=1000, description="Maximum spend in USD")
-    available_time_minutes: int | None = Field(None, ge=1, le=600)
+    available_time_minutes: int | None = Field(
+        None,
+        ge=1,
+        le=600,
+        description="Total outing time. Filters allow for a round-trip walk and reserve 10 minutes for food.",
+    )
     food_preference: list[str] = Field(default_factory=list, max_length=10)
     service_type: ServiceType | None = Field(None, description="Only for find_service: the kind of service wanted.")
     open_now: bool | None = None

@@ -27,6 +27,7 @@ service inquiries, recreation activities, unclear intents, and follow-up interac
 // {"id": "food-18", "tags": ["food", "cuisine", "vocab"], "message": "just some fast food", "expected": {"intent": "find_food", "food_preference": ["fast_food"]}}
 // {"id": "food-19", "tags": ["food", "cuisine", "vocab"], "message": "somewhere to get a beer and watch the game", "expected": {"intent": "find_food", "food_preference": ["sports_bar"]}}
 {"id": "food-20", "tags": ["food", "cuisine", "vocab"], "message": "dining hall", "expected": {"intent": "find_food", "food_preference": ["campus_dining"], "prefer_closer": "*"}}
+{"id": "food-23", "tags": ["food", "cuisine", "budget", "time"], "message": "I want a pizza and have $15, and I only have 20 min before class", "expected": {"intent": "find_food", "food_preference": ["pizza"], "budget": 15, "available_time_minutes": 20}}
 // {"id": "food-21", "tags": ["food", "transport"], "message": "I'm driving, where can I get dinner", "expected": {"intent": "find_food", "transportation": "driving", "food_preference": "*"}}
 // {"id": "food-22", "tags": ["food", "location_ref"], "message": "food near the library", "expected": {"intent": "find_food", "location_reference": "library"}}
 // // Study space intents

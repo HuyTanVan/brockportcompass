@@ -3,7 +3,7 @@ import type { Recommendation } from "../../types/chat";
 /** Plain-language labels for backend reason codes (see docs/recommendation.md). */
 export const REASON_LABELS: Record<string, string> = {
   nearby: "Nearby",
-  reachable_in_time: "Fits your time",
+  reachable_in_time: "Estimated outing fits",
   preference_match: "Matches what you asked for",
   preference_mismatch: "Different from what you asked for",
   preference_unknown: "Menu type unknown",

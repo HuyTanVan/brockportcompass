@@ -38,3 +38,11 @@ def test_every_food_tag_in_the_dataset_is_in_the_prompt() -> None:
 
 def test_prompt_lists_the_terms() -> None:
     assert all(t in prompts.INTENT_SYSTEM_PROMPT for t in prompts.FOOD_TERMS)
+
+
+def test_prompt_extracts_food_preference_alongside_budget_and_time() -> None:
+    prompt = " ".join(prompts.INTENT_SYSTEM_PROMPT.split())
+    assert (
+        '"I want a pizza and have $15, and I only have 20 min before class" means '
+        'food_preference=["pizza"], budget=15, available_time_minutes=20.'
+    ) in prompt

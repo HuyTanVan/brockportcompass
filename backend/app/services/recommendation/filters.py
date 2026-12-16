@@ -49,6 +49,7 @@ def matches_service_type(candidate: NearbyLocationOut, request: RecommendationRe
 # Average adult walking speed (~1.4 m/s). Straight-line time is a lower bound on real walking time,
 # so it can only prove a destination is unreachable, never that it is reachable.
 WALKING_METERS_PER_MINUTE = 84.0
+FOOD_EATING_BUFFER_MINUTES = 10
 
 # ASSUMPTION (documented in docs/recommendation.md): typical spend per person for each price level, USD.
 # Applied only to records that actually carry a price_level; none are guessed.
@@ -125,10 +126,13 @@ def accessibility_status(candidate: NearbyLocationOut, requirements: list[str]) 
     return "met"
 
 
-def time_status(candidate: NearbyLocationOut, available_minutes: int | None) -> TimeStatus:
+def time_status(candidate: NearbyLocationOut, available_minutes: int | None, intent: Intent) -> TimeStatus:
     if available_minutes is None:
         return "not_requested"
-    return "too_far" if walking_minutes(candidate.distance_meters) > available_minutes else "possible"
+    estimated_minutes = 2 * walking_minutes(candidate.distance_meters)
+    if intent == "find_food":
+        estimated_minutes += FOOD_EATING_BUFFER_MINUTES
+    return "too_far" if estimated_minutes > available_minutes else "possible"
 
 
 @dataclass(frozen=True)
@@ -147,7 +151,7 @@ def evaluate(
     price = price_status(candidate, request.budget)
     opening = opening_status(candidate, at)
     access = accessibility_status(candidate, request.accessibility_requirements)
-    time = time_status(candidate, request.available_time_minutes)
+    time = time_status(candidate, request.available_time_minutes, request.intent)
     strict = request.strict
 
     excluded_by: str | None = None

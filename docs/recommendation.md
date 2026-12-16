@@ -26,7 +26,7 @@ with `strict: true` they are excluded. Counts per reason are returned in `exclud
 | Constraint | Excluded when | Unknown when |
 | --- | --- | --- |
 | Category | category differs | — |
-| `available_time_minutes` | straight-line walking time (84 m/min) > available time | — (straight line is a lower bound, so it can only prove "too far") |
+| `available_time_minutes` | estimated round-trip straight-line walk (84 m/min), plus 10 minutes to eat for `find_food`, exceeds available time | — (straight-line distance is a lower bound, so a candidate that passes may still take too long on actual routes) |
 | `open_now: true` | parsed hours say closed | hours missing or unparseable |
 | `budget` | price level's lowest typical spend > budget | no `price_level`, or budget falls inside the band |
 | `accessibility_requirements: ["wheelchair"]` | OSM `wheelchair=no` | tag missing, or `yes` on an unverified record |
@@ -36,6 +36,8 @@ with `strict: true` they are excluded. Counts per reason are returned in `exclud
 
 Opening hours are evaluated in campus local time (`CAMPUS_TIMEZONE`, default `America/New_York`). The parser
 supports a subset of the OSM syntax (see `opening_hours.py`); anything else counts as unknown.
+Available time is the total outing time. The time filter counts the estimated walk both ways and reserves
+10 minutes for eating on food searches; it does not estimate queue or service time.
 
 ## Weighted score
 
@@ -59,7 +61,7 @@ score = Σ w_i · component_i   over the components used for this request (weigh
 
 ## Reason codes
 
-`nearby` (≤ 400 m), `reachable_in_time`, `preference_match` / `preference_mismatch` / `preference_unknown`,
+`nearby` (≤ 400 m), `reachable_in_time` (estimated outing fits), `preference_match` / `preference_mismatch` / `preference_unknown`,
 `within_budget` / `price_unknown`, `open_now` / `hours_unknown`, `accessibility_met` /
 `accessibility_unverified` / `accessibility_unknown`, `unverified_record`.
 

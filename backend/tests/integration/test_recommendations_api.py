@@ -63,6 +63,18 @@ def test_weighted_preference_and_explanations(client: TestClient, db: Session) -
     assert "Some results have not been verified by a person." in body["warnings"]
 
 
+def test_food_time_allows_for_round_trip_and_eating(client: TestClient, db: Session) -> None:
+    import_records(db, FIXTURES)
+    body = client.post(
+        "/api/v1/recommendations",
+        json={**BASE, "available_time_minutes": 20, "food_preference": ["pizza"]},
+    ).json()
+
+    assert "Synthetic Pizza" not in [r["name"] for r in body["recommendations"]]
+    assert body["excluded"] == {"beyond_available_time": 1}
+    assert any("reserve 10 minutes to eat" in warning for warning in body["warnings"])
+
+
 def test_open_now_with_fixed_time_and_strict(client: TestClient, db: Session) -> None:
     import_records(db, FIXTURES)
     saturday = "2026-11-21T12:00:00"

@@ -58,7 +58,7 @@ Java Junction was excluded as closed (it closes at 16:00). Price and hours were 
 - **The dining halls outrank the pizza places for "pizza".** Their cuisine is unknown (0.5) and they're much closer. This is expected with the default weights. Don't tune yet: Phase 6 compares the methods against human-labelled judgments first.
 - No price data at all, so budget is always "unknown" until records are checked or enriched.
 - Only 3 of 17 records have opening hours.
-- `available_time_minutes` is checked one way. Whether "back in 20 minutes" should mean a round trip is a decision for Phase 4/5.
+- `available_time_minutes` is total outing time: the filter estimates a round-trip walk and reserves 10 minutes for eating on food searches. The walking estimate is straight-line and actual routes take longer.
 - No frontend for recommendations yet. That comes with the chat UI in Phase 4.
 - Phase 2 items still open: check the data by hand, and look at the map markers.
 

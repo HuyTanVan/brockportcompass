@@ -100,12 +100,26 @@ def test_recreation_intent_maps_to_recreation_category() -> None:
     assert category_for("find_recreation") == "recreation"
 
 
-def test_beyond_available_time_uses_straight_line_lower_bound() -> None:
-    # 84 m/min: 840 m needs >= 10 min even in a straight line.
-    results, _, excluded = run([cand("Near", 500), cand("Far", 1700)], req(available_time_minutes=10))
+def test_available_time_accounts_for_round_trip() -> None:
+    # 300 m is under 10 minutes round-trip at 84 m/min; 500 m is over.
+    results, _, excluded = run(
+        [cand("Near", 300, category="service"), cand("Far", 500, category="service")],
+        req(intent="find_service", available_time_minutes=10),
+        "service",
+    )
     assert [r.name for r in results] == ["Near"]
     assert excluded == {"beyond_available_time": 1}
     assert "reachable_in_time" in results[0].reasons
+
+
+def test_food_time_reserves_ten_minutes_to_eat_and_round_trip() -> None:
+    results, _, excluded = run(
+        [cand("Nearby", 420), cand("Mark's", 1260)],
+        req(available_time_minutes=20),
+    )
+    assert [r.name for r in results] == ["Nearby"]
+    assert "reachable_in_time" in results[0].reasons
+    assert excluded == {"beyond_available_time": 1}
 
 
 def test_open_now_excludes_closed_and_keeps_unknown_unless_strict() -> None:

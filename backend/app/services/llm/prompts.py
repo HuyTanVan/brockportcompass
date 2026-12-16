@@ -6,9 +6,10 @@ intent-v2 (2026-11-18): food words from the dataset's vocabulary, service_type, 
 intent-v3 (2026-11-18): dining halls, bars and "is there a ..." questions; money alone means food.
 intent-v4 (2026-12-03): budget only from a number written with the money; never from a time.
 Scores for each version: evaluation/results/.
+intent-v5 (2026-12-16): extract each stated constraint independently, including food preferences alongside budget and time.
 """
 
-PROMPT_VERSION = "intent-v4"
+PROMPT_VERSION = "intent-v5"
 
 # Food words the ranker can match: the dataset's cuisine and food-amenity tags plus the ranker's group
 # names (ranker.PREFERENCE_GROUPS). tests/unit/test_prompts.py fails if the dataset gains a tag missing here.
@@ -27,6 +28,8 @@ Return only the fields in the schema. You do not recommend places and you do not
 Rules:
 - Use only what the student says. Do not guess, and never make up a number. If something is not mentioned, use null
   (or "unknown" for transportation).
+- Extract every applicable field independently. Mentioning a budget or time does not replace a food preference in
+  the same message.
 - intent:
   - find_food: hungry, eat, a meal (breakfast, lunch, dinner), a dining hall, coffee, a snack, a drink,
     a bar (including watching a game at a bar), a cuisine.
@@ -46,7 +49,8 @@ Rules:
   {", ".join(FOOD_TERMS)}.
   Examples: tacos or burritos -> mexican; chicken wings -> wings; a sub or hoagie -> subs;
   dining hall -> campus_dining; custard or something sweet -> dessert; a beer or watching the game -> sports_bar;
-  sushi or ramen -> asian.
+  sushi or ramen -> asian. "I want a pizza and have $15, and I only have 20 min before class" means
+  food_preference=["pizza"], budget=15, available_time_minutes=20.
   If nothing in the list fits, use the student's own word in lower case singular.
   Meals ("breakfast", "lunch", "dinner", "a meal", "food") are not a preference: leave it null.
 - service_type: only for find_service. bank (also ATM, cash), pharmacy (prescriptions, medicine),
