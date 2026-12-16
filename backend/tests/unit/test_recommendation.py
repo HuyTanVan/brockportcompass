@@ -113,10 +113,10 @@ def test_available_time_accounts_for_round_trip() -> None:
     assert "reachable_in_time" in results[0].reasons
 
 
-def test_food_time_reserves_ten_minutes_to_eat_and_round_trip() -> None:
+def test_food_time_accounts_for_round_trip_without_assuming_meal_duration() -> None:
     results, _, excluded = run(
-        [cand("Nearby", 420), cand("Mark's", 1260)],
-        req(available_time_minutes=20),
+        [cand("Nearby", 600), cand("Far", 900)],
+        req(available_time_minutes=15),
     )
     assert [r.name for r in results] == ["Nearby"]
     assert "reachable_in_time" in results[0].reasons

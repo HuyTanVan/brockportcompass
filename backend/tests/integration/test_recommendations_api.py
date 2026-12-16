@@ -124,16 +124,17 @@ def test_current_menu_items_inform_food_preference_and_budget(client: TestClient
     assert next_day_cafe["price_status"] == "unknown"
 
 
-def test_food_time_allows_for_round_trip_and_eating(client: TestClient, db: Session) -> None:
+def test_food_time_allows_for_round_trip_only(client: TestClient, db: Session) -> None:
     import_records(db, FIXTURES)
     body = client.post(
         "/api/v1/recommendations",
-        json={**BASE, "available_time_minutes": 20, "food_preference": ["pizza"]},
+        json={**BASE, "available_time_minutes": 10, "food_preference": ["pizza"]},
     ).json()
 
     assert "Synthetic Pizza" not in [r["name"] for r in body["recommendations"]]
     assert body["excluded"] == {"beyond_available_time": 1}
-    assert any("reserve 10 minutes to eat" in warning for warning in body["warnings"])
+    assert any("round-trip straight-line walking estimate" in warning for warning in body["warnings"])
+    assert all("eat" not in warning for warning in body["warnings"])
 
 
 def test_open_now_with_fixed_time_and_strict(client: TestClient, db: Session) -> None:

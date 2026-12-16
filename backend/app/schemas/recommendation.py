@@ -41,7 +41,7 @@ class RecommendationRequest(BaseModel):
         None,
         ge=1,
         le=600,
-        description="Total outing time. Filters allow for a round-trip walk and reserve 10 minutes for food.",
+        description="Total outing time. Filters allow for a round-trip walk.",
     )
     food_preference: list[str] = Field(default_factory=list, max_length=10)
     service_type: ServiceType | None = Field(None, description="Only for find_service: the kind of service wanted.")

@@ -29,7 +29,7 @@ with `strict: true` they are excluded. Counts per reason are returned in `exclud
 | Constraint | Excluded when | Unknown when |
 | --- | --- | --- |
 | Category | category differs | — |
-| `available_time_minutes` | estimated round-trip straight-line walk (84 m/min), plus 10 minutes to eat for `find_food`, exceeds available time | — (straight-line distance is a lower bound, so a candidate that passes may still take too long on actual routes) |
+| `available_time_minutes` | estimated round-trip straight-line walk (84 m/min) exceeds available time | — (straight-line distance is a lower bound, so a candidate that passes may still take too long on actual routes) |
 | `open_now: true` | parsed hours say closed | hours missing or unparseable |
 | `budget` | all current menu offerings have known prices above budget; otherwise the recorded typical meal spend or price-level minimum exceeds budget | some menu prices are missing and none are within budget; no usable menu or location price; or budget falls inside the price-level band |
 | `accessibility_requirements: ["wheelchair"]` | OSM `wheelchair=no` | tag missing, or `yes` on an unverified record |
@@ -39,8 +39,8 @@ with `strict: true` they are excluded. Counts per reason are returned in `exclud
 
 Opening hours are evaluated in campus local time (`CAMPUS_TIMEZONE`, default `America/New_York`). The parser
 supports a subset of the OSM syntax (see `opening_hours.py`); anything else counts as unknown.
-Available time is the total outing time. The time filter counts the estimated walk both ways and reserves
-10 minutes for eating on food searches; it does not estimate queue or service time.
+Available time is the total outing time. The time filter counts only the estimated walk both ways; it does
+not estimate eating, queue, or service time.
 
 ## Weighted score
 

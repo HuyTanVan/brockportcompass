@@ -81,7 +81,7 @@ curl -X POST localhost:8000/api/v1/chat -H 'content-type: application/json' \
 
 - [x] **Tested against the real OpenAI API** (2026-11-13), see "Real API check" below.
 - [ ] "Show me somewhere cheaper" without an amount does nothing useful, because there's no price data. The prompt leaves the budget empty rather than guessing.
-- [x] `available_time_minutes` is total outing time; recommendations account for a round-trip walk and reserve 10 minutes for eating on food searches (see Phase 3).
+- [x] `available_time_minutes` is total outing time; recommendations account for a round-trip walk only, not eating or service time (see Phase 3).
 - [ ] Searching from a named place (`location_reference`) is extracted but not used yet.
 - [ ] Sessions live in memory: lost on restart, and not shared if more than one backend process runs.
 - [x] Chat UI, see the addendum below.
