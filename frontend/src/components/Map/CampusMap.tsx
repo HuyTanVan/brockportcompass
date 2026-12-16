@@ -1,14 +1,22 @@
 import maplibregl from "maplibre-gl";
 import "maplibre-gl/dist/maplibre-gl.css";
 import { useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 
-import { getLocation } from "../../services/api";
+import { getLocation, listMenuLocations } from "../../services/api";
 import type { Destination } from "../../types/destination";
 import type { WalkingRoute } from "../../types/route";
 import type { Coordinates, UserPosition } from "../../types/location";
+import type { RouteState } from "../../hooks/useRoute";
+import RoutePanel from "../NavigationControls/RoutePanel";
 import { circlePolygon } from "./geo";
 import { CAMPUS_CENTER, CAMPUS_ZOOM, MAP_BOUNDS, MAP_STYLE_URL, MAX_ZOOM, MIN_ZOOM, USER_ZOOM } from "./mapConfig";
-import { buildPlacePopup, type PopupPlace } from "./placePopup";
+import {
+  buildPlacePopup,
+  updatePlacePopup,
+  updatePlacePopupMenu,
+  type PopupPlace,
+} from "./placePopup";
 import { routeFeatureCollection } from "./routeGeoJson";
 
 /**
@@ -31,10 +39,17 @@ interface CampusMapProps {
   onPickLocation: (coords: Coordinates) => void;
   /** Increment to recenter the map on the user's position (or campus if none). */
   recenterToken: number;
+  /** Increment after editing menus so popup actions refresh their availability. */
+  menuListRefreshToken: number;
   destinations: MapPoint[];
   destinationLoadError: string | null;
   selectedId: string | null;
   onSelectDestination: (id: string) => void;
+  onOpenMenu: (locationId: string) => void;
+  origin: Coordinates | null;
+  routeState: RouteState;
+  onFindRoute: (destinationId: string) => void;
+  onClearRoute: () => void;
   route: WalkingRoute | null;
   /** Called when the popup is closed or the empty map is clicked. */
   onClearSelection: () => void;
@@ -74,15 +89,22 @@ export default function CampusMap({
   pickingLocation,
   onPickLocation,
   recenterToken,
+  menuListRefreshToken,
   destinations,
   destinationLoadError,
   selectedId,
   onSelectDestination,
+  onOpenMenu,
+  origin,
+  routeState,
+  onFindRoute,
+  onClearRoute,
   route,
   onClearSelection,
 }: CampusMapProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const popupRef = useRef<maplibregl.Popup | null>(null);
+  const popupContentRef = useRef<HTMLElement | null>(null);
   const detailsCacheRef = useRef(new Map<string, Destination>());
   const onSelectRef = useRef(onSelectDestination);
   onSelectRef.current = onSelectDestination;
@@ -94,9 +116,27 @@ export default function CampusMap({
   const onPickRef = useRef(onPickLocation);
   const pickingRef = useRef(pickingLocation);
   const [loadError, setLoadError] = useState<string | null>(null);
+  const [menuLocationIds, setMenuLocationIds] = useState<Set<string> | null>(null);
+  const [menuLocationsError, setMenuLocationsError] = useState<string | null>(null);
+  const [routePopupContainer, setRoutePopupContainer] = useState<HTMLElement | null>(null);
 
   onPickRef.current = onPickLocation;
   pickingRef.current = pickingLocation;
+
+  useEffect(() => {
+    const controller = new AbortController();
+    listMenuLocations(controller.signal)
+      .then((locations) => {
+        setMenuLocationsError(null);
+        setMenuLocationIds(new Set(locations.map((location) => location.id)));
+      })
+      .catch((error: unknown) => {
+        if (!controller.signal.aborted) {
+          setMenuLocationsError(error instanceof Error ? error.message : String(error));
+        }
+      });
+    return () => controller.abort();
+  }, [menuListRefreshToken]);
 
   // Create the map once.
   useEffect(() => {
@@ -274,6 +314,8 @@ export default function CampusMap({
     const previous = popupRef.current;
     popupRef.current = null; // cleared first so its "close" event isn't treated as the user closing it
     previous?.remove();
+    popupContentRef.current = null;
+    setRoutePopupContainer(null);
     const selected = destinations.find((d) => d.id === selectedId);
     if (!map || !selected) return;
 
@@ -283,17 +325,28 @@ export default function CampusMap({
     const needsFetch = place.attributes === undefined;
 
     const lngLat: [number, number] = [selected.longitude, selected.latitude];
-    const popup = new maplibregl.Popup({ offset: 12, maxWidth: "300px", closeOnClick: false, focusAfterOpen: false })
+    const popupContent = buildPlacePopup(
+      place,
+      needsFetch ? "loading" : "ready",
+      onOpenMenu,
+      menuLocationIds?.has(selected.id) ?? false,
+    );
+    const routeContainer = popupContent.querySelector<HTMLElement>("[data-route-panel-root]");
+    const popup = new maplibregl.Popup({ offset: 12, maxWidth: "360px", closeOnClick: false, focusAfterOpen: false })
       .setLngLat(lngLat)
-      .setDOMContent(buildPlacePopup(place, needsFetch ? "loading" : "ready"))
+      .setDOMContent(popupContent)
       .addTo(map);
     popup.on("close", () => {
       if (popupRef.current === popup) {
         popupRef.current = null;
+        popupContentRef.current = null;
+        setRoutePopupContainer(null);
         onClearRef.current();
       }
     });
     popupRef.current = popup;
+    popupContentRef.current = popupContent;
+    setRoutePopupContainer(routeContainer);
     map.easeTo({ center: lngLat, zoom: Math.max(map.getZoom(), 16) });
 
     if (!needsFetch) return;
@@ -301,16 +354,24 @@ export default function CampusMap({
     getLocation(selected.id, controller.signal)
       .then((details) => {
         detailsCacheRef.current.set(selected.id, details);
-        if (popupRef.current === popup) popup.setDOMContent(buildPlacePopup({ ...selected, ...details }));
+        if (popupRef.current === popup) updatePlacePopup(popupContent, { ...selected, ...details });
       })
       .catch(() => {
         if (!controller.signal.aborted && popupRef.current === popup) {
-          popup.setDOMContent(buildPlacePopup(selected, "error"));
+          updatePlacePopup(popupContent, selected, "error");
         }
       });
     return () => controller.abort();
     // Only when the selection changes, not on every destination refresh.
   }, [selectedId]);
+
+  useEffect(() => {
+    const selected = destinations.find((destination) => destination.id === selectedId);
+    const content = popupContentRef.current;
+    if (selected && content) {
+      updatePlacePopupMenu(content, selected, onOpenMenu, menuLocationIds?.has(selected.id) ?? false);
+    }
+  }, [menuLocationIds]);
 
   // Recenter on request.
   useEffect(() => {
@@ -324,6 +385,8 @@ export default function CampusMap({
     }
     // Intentionally only depends on recenterToken: react to explicit requests, not position changes.
   }, [recenterToken]);
+
+  const selectedPopupDestination = destinations.find((destination) => destination.id === selectedId);
 
   return (
     <div className="relative h-full w-full">
@@ -342,6 +405,21 @@ export default function CampusMap({
         <div className="absolute inset-x-3 top-3 rounded-md bg-amber-50 p-3 text-sm text-amber-800 shadow">
           Some map locations could not be loaded ({destinationLoadError}). Nearby places may still be shown.
         </div>
+      )}
+      {menuLocationsError && (
+        <div role="alert" className="absolute inset-x-3 top-16 rounded-md bg-amber-50 p-3 text-sm text-amber-800 shadow">
+          Menu availability could not be checked ({menuLocationsError}). Menu buttons are hidden.
+        </div>
+      )}
+      {routePopupContainer && selectedPopupDestination && createPortal(
+        <RoutePanel
+          destination={{ id: selectedPopupDestination.id, name: selectedPopupDestination.name }}
+          origin={origin}
+          state={routeState}
+          onFindRoute={() => onFindRoute(selectedPopupDestination.id)}
+          onClearRoute={onClearRoute}
+        />,
+        routePopupContainer,
       )}
     </div>
   );

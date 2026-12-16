@@ -143,7 +143,48 @@ guessed or merged.
 Nutrition, allergen, and dietary values are not inferred from those suffixes.
 
 The calendar reads menu locations from `GET /api/v1/menus/locations` and
-date-bounded menus from `GET /api/v1/menus/{location_id}?start_date=YYYY-MM-DD&end_date=YYYY-MM-DD`.
+date-bounded menus from
+`GET /api/v1/menus/{location_id}?start_date=YYYY-MM-DD&end_date=YYYY-MM-DD`.
+Locations returned by this read endpoint have available menu data. The map
+shows a **Menu** action in a location's popup only when that location appears
+in this list.
+
+### Editing menus in the app
+
+The **Menu calendar** dialog has an **Edit menus** mode. It can select any
+active location, not only locations that already have a menu, and add or edit
+meals for a selected service date. Each meal has a name and optional start/end
+times. Offerings assign catalog items to a station and can include a price.
+Editors can remove an offering, meal, or the entire menu for that date.
+
+The food-item catalog can be searched while adding an offering. Catalog
+entries are reusable across dates and locations. Editors can create or update
+an item's name, category, description, calories, serving size/unit, protein,
+carbohydrates, fat, fiber, sugar, sodium, vegetarian/vegan/gluten-free flags,
+ingredients with optional quantities/units, and allergens with their status.
+Menu prices are associated with the offering and service date.
+
+Menu editing is currently public and does not require authentication. Any
+user who can reach the application can create or change menu data. Do not
+deploy this editor as a trusted or restricted workflow until an access-control
+policy is added.
+
+The menu API used by the editor is:
+
+| Method | Endpoint | Purpose |
+| --- | --- | --- |
+| `GET` | `/api/v1/menus/editor/locations` | List all active locations available for editing |
+| `GET` | `/api/v1/menus/items` | List active food catalog items and their editable details |
+| `POST` | `/api/v1/menus/items` | Create a food catalog item |
+| `PUT` | `/api/v1/menus/items/{item_id}` | Replace a catalog item's editable details |
+| `PUT` | `/api/v1/menus/{location_id}/{service_date}` | Replace all meals and offerings for that location and date |
+
+The date-level `PUT` is a full replacement: submit the complete set of meals
+and offerings that should remain. An empty `meals` list removes the entire
+menu for that date. Catalog item edits affect every offering that reuses that
+item. The date-bounded calendar response includes meal times and, for each
+offering, its item ID, offering ID, station, display order, and applicable
+price.
 
 The public Overpass server is often at capacity (HTTP 502/504). The script retries with
 exponential backoff; use `--endpoint` to point at another Overpass instance.
