@@ -4,6 +4,7 @@ Unknown is not the same as true: when data needed for a requested constraint is 
 candidate is kept and labelled "unknown" — or excluded when the request is strict.
 """
 
+import uuid
 from dataclasses import dataclass
 from datetime import datetime
 
@@ -17,6 +18,7 @@ from app.schemas.recommendation import (
     TimeStatus,
 )
 from app.services.recommendation import opening_hours
+from app.services.recommendation.menu_signals import MenuOfferingSignal
 
 INTENT_CATEGORY: dict[str, str | None] = {
     "find_food": "food",
@@ -82,9 +84,20 @@ def walking_minutes(distance_meters: float) -> float:
     return distance_meters / WALKING_METERS_PER_MINUTE
 
 
-def price_status(candidate: NearbyLocationOut, budget: float | None) -> PriceStatus:
+def price_status(
+    candidate: NearbyLocationOut,
+    budget: float | None,
+    menu_offerings: tuple[MenuOfferingSignal, ...] = (),
+) -> PriceStatus:
     if budget is None:
         return "not_requested"
+    menu_prices = [offering.price for offering in menu_offerings if offering.price is not None]
+    if menu_prices:
+        if any(price <= budget for price in menu_prices):
+            return "within_budget"
+        if len(menu_prices) == len(menu_offerings):
+            return "over_budget"
+        return "unknown"
     # A typical meal price a person recorded is more precise than the price-level band.
     typical = candidate.attributes.get("typical_meal_usd")
     if isinstance(typical, (int, float)):
@@ -143,12 +156,17 @@ class Evaluation:
     accessibility: AccessibilityStatus
     time: TimeStatus
     excluded_by: str | None
+    menu_offerings: tuple[MenuOfferingSignal, ...] = ()
 
 
 def evaluate(
-    candidate: NearbyLocationOut, request: RecommendationRequest, category: str | None, at: datetime
+    candidate: NearbyLocationOut,
+    request: RecommendationRequest,
+    category: str | None,
+    at: datetime,
+    menu_offerings: tuple[MenuOfferingSignal, ...] = (),
 ) -> Evaluation:
-    price = price_status(candidate, request.budget)
+    price = price_status(candidate, request.budget, menu_offerings)
     opening = opening_status(candidate, at)
     access = accessibility_status(candidate, request.accessibility_requirements)
     time = time_status(candidate, request.available_time_minutes, request.intent)
@@ -174,17 +192,22 @@ def evaluate(
     elif access in ("unknown", "unverified") and strict:
         excluded_by = "accessibility_unverified"
 
-    return Evaluation(candidate, price, opening, access, time, excluded_by)
+    return Evaluation(candidate, price, opening, access, time, excluded_by, menu_offerings)
 
 
 def apply_hard_constraints(
-    candidates: list[NearbyLocationOut], request: RecommendationRequest, category: str | None, at: datetime
+    candidates: list[NearbyLocationOut],
+    request: RecommendationRequest,
+    category: str | None,
+    at: datetime,
+    menu_offerings_by_location: dict[uuid.UUID, tuple[MenuOfferingSignal, ...]] | None = None,
 ) -> tuple[list[Evaluation], dict[str, int]]:
     """Returns (kept evaluations in input order, count of exclusions per reason)."""
     kept: list[Evaluation] = []
     excluded: dict[str, int] = {}
     for candidate in candidates:
-        result = evaluate(candidate, request, category, at)
+        offerings = (menu_offerings_by_location or {}).get(candidate.id, ())
+        result = evaluate(candidate, request, category, at, offerings)
         if result.excluded_by is None:
             kept.append(result)
         else:

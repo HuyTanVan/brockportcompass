@@ -58,8 +58,8 @@ class RecommendationRequest(BaseModel):
     weights: Weights | None = None
     at_time: datetime | None = Field(
         None,
-        description="Evaluate opening hours at this time instead of now (for testing/evaluation). "
-        "A time without a zone is taken as campus local time.",
+        description="Evaluate opening hours and date-specific menus at this time instead of now "
+        "(for testing/evaluation). A time without a zone is taken as campus local time.",
     )
 
     @field_validator("food_preference")

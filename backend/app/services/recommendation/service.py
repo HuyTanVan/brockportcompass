@@ -9,6 +9,7 @@ from app.core.config import get_settings
 from app.schemas.recommendation import Recommendation, RecommendationRequest, RecommendationResponse
 from app.services.locations import location_service
 from app.services.recommendation import filters, ranker
+from app.services.recommendation.menu_signals import offerings_by_location
 
 # Upper bound on candidates pulled from the database before filtering.
 MAX_CANDIDATES = 100
@@ -58,6 +59,7 @@ def _warnings(request: RecommendationRequest, results: list[Recommendation], con
 
 def recommend(db: Session, request: RecommendationRequest) -> RecommendationResponse:
     category = filters.category_for(request.intent)
+    local_time = _local_time(request.at_time)
     # Study spaces can be in any category (see filters.in_category), so don't narrow the DB query.
     query_category = None if request.intent == "find_study_space" else category
     candidates = location_service.nearby_locations(
@@ -68,8 +70,21 @@ def recommend(db: Session, request: RecommendationRequest) -> RecommendationResp
         category=query_category,
         limit=MAX_CANDIDATES,
     )
-    kept, excluded = filters.apply_hard_constraints(candidates, request, category, _local_time(request.at_time))
+    menu_offerings = {}
+    menu_data_requested = request.intent == "find_food" and (
+        request.budget is not None or bool(request.food_preference)
+    )
+    if menu_data_requested:
+        menu_offerings = offerings_by_location(db, [candidate.id for candidate in candidates], local_time.date())
+    kept, excluded = filters.apply_hard_constraints(
+        candidates, request, category, local_time, menu_offerings
+    )
     results, weights = ranker.rank(kept, request, request.method)
+    warnings = _warnings(request, results, len(candidates))
+    if menu_data_requested and len(menu_offerings) < len(candidates):
+        warnings.append(
+            "Menu data for this date is unavailable for some places; their food and price matches use location attributes."
+        )
     return RecommendationResponse(
         method=request.method,
         intent=request.intent,
@@ -78,5 +93,5 @@ def recommend(db: Session, request: RecommendationRequest) -> RecommendationResp
         candidates_considered=len(candidates),
         excluded=excluded,
         recommendations=results,
-        warnings=_warnings(request, results, len(candidates)),
+        warnings=warnings,
     )

@@ -10,7 +10,8 @@ from pydantic import ValidationError
 from app.schemas.location import NearbyLocationOut
 from app.schemas.recommendation import RecommendationRequest, Weights
 from app.services.recommendation.filters import apply_hard_constraints, evaluate, price_status
-from app.services.recommendation.ranker import rank
+from app.services.recommendation.menu_signals import MenuOfferingSignal
+from app.services.recommendation.ranker import preference_match, rank
 
 MON_NOON = datetime(2026, 11, 16, 12, 0)
 
@@ -145,6 +146,31 @@ def test_open_now_excludes_closed_and_keeps_unknown_unless_strict() -> None:
 )
 def test_price_status(price_level: int | None, budget: float | None, expected: str) -> None:
     assert price_status(cand("X", 100, price_level=price_level), budget) == expected
+
+
+def test_menu_prices_override_static_price_and_partial_prices_stay_unknown() -> None:
+    candidate = cand("Hall", 100, attributes={"typical_meal_usd": 25})
+    priced = (MenuOfferingSignal("Cheese Pizza", None, None, 12.0),)
+    assert price_status(candidate, 15, priced) == "within_budget"
+    assert price_status(candidate, 10, priced) == "over_budget"
+
+    partially_priced = (
+        MenuOfferingSignal("Cheese Pizza", None, None, 20.0),
+        MenuOfferingSignal("Salad", None, None, None),
+    )
+    assert price_status(candidate, 15, partially_priced) == "unknown"
+
+
+def test_current_menu_item_can_match_a_food_preference() -> None:
+    candidate = cand("Dining Hall", 100, attributes={"amenity": "food_court"})
+    evaluation = evaluate(
+        candidate,
+        req(food_preference=["pizza"]),
+        "food",
+        MON_NOON,
+        (MenuOfferingSignal("Cheese Pizza", "Entree", None, 12.0),),
+    )
+    assert preference_match(evaluation, ["pizza"]) == (1.0, "preference_match")
 
 
 def test_budget_excludes_over_and_labels_unknown() -> None:

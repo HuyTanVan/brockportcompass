@@ -3,11 +3,15 @@
 All records are SYNTHETIC test fixtures placed near 0°N 0°E — not real destinations.
 """
 
+from datetime import date, datetime, timezone
 from typing import Any
 
 from fastapi.testclient import TestClient
+from sqlalchemy import select
 from sqlalchemy.orm import Session
 
+from app.models.location import Location
+from app.models.menu import FoodCategory, MealPeriod, MenuItem, MenuOffering, MenuService, OfferingPrice
 from app.services.locations.importer import import_records
 from app.services.recommendation.service import SERVICE_COVERAGE_WARNING
 
@@ -61,6 +65,63 @@ def test_weighted_preference_and_explanations(client: TestClient, db: Session) -
     assert set(top["components"]) == {"distance", "budget", "preference", "quality"}
     assert top["components"]["quality"] is None
     assert "Some results have not been verified by a person." in body["warnings"]
+
+
+def test_current_menu_items_inform_food_preference_and_budget(client: TestClient, db: Session) -> None:
+    import_records(db, FIXTURES)
+    cafe = db.scalar(select(Location).where(Location.source_ref == "test:cafe"))
+    assert cafe is not None
+    category = FoodCategory(name="Entree")
+    db.add(category)
+    db.flush()
+    item = MenuItem(name="Cheese Pizza", food_category_id=category.id)
+    period = MealPeriod(name="Lunch", location_id=cafe.id)
+    db.add_all([item, period])
+    db.flush()
+    service = MenuService(meal_period_id=period.id, service_date=date(2026, 11, 16))
+    db.add(service)
+    db.flush()
+    offering = MenuOffering(menu_service_id=service.id, menu_item_id=item.id)
+    db.add(offering)
+    db.flush()
+    db.add(
+        OfferingPrice(
+            offering_id=offering.id,
+            price=12,
+            effective_date=datetime(2026, 11, 1, tzinfo=timezone.utc),
+        )
+    )
+    db.flush()
+
+    response = client.post(
+        "/api/v1/recommendations",
+        json={
+            **BASE,
+            "food_preference": ["pizza"],
+            "budget": 15,
+            "at_time": "2026-11-16T12:00:00-05:00",
+        },
+    )
+    assert response.status_code == 200, response.text
+    results = {result["name"]: result for result in response.json()["recommendations"]}
+    assert "preference_match" in results["Synthetic Cafe"]["reasons"]
+    assert results["Synthetic Cafe"]["price_status"] == "within_budget"
+    assert any("Menu data for this date is unavailable" in warning for warning in response.json()["warnings"])
+
+    next_day = client.post(
+        "/api/v1/recommendations",
+        json={
+            **BASE,
+            "food_preference": ["pizza"],
+            "budget": 15,
+            "at_time": "2026-11-17T12:00:00-05:00",
+        },
+    )
+    next_day_cafe = next(
+        result for result in next_day.json()["recommendations"] if result["name"] == "Synthetic Cafe"
+    )
+    assert "preference_unknown" in next_day_cafe["reasons"]
+    assert next_day_cafe["price_status"] == "unknown"
 
 
 def test_food_time_allows_for_round_trip_and_eating(client: TestClient, db: Session) -> None:

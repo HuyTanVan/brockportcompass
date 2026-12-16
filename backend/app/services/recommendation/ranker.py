@@ -50,9 +50,21 @@ def preference_match(evaluation: Evaluation, preferences: list[str]) -> tuple[fl
     cuisines = {_normalize(c) for c in attributes.get("cuisine", [])}
     known = cuisines | ({_normalize(attributes["amenity"])} if attributes.get("amenity") else set())
     wanted = set().union(*(_expand(p) for p in preferences))
-    if known & wanted:
+    menu_terms = set()
+    for offering in evaluation.menu_offerings:
+        for value in (offering.name, offering.category, offering.description):
+            if value:
+                normalized = _normalize(value)
+                menu_terms.add(normalized)
+                menu_terms.update(normalized.split("_"))
+    menu_terms.update(term[:-1] for term in tuple(menu_terms) if term.endswith("s") and len(term) > 3)
+    menu_match = any(
+        term in menu_terms or any(label.endswith(term) for label in menu_terms)
+        for term in wanted
+    )
+    if known & wanted or menu_match:
         return 1.0, "preference_match"
-    if not cuisines:
+    if not cuisines and not evaluation.menu_offerings:
         return UNKNOWN_SCORE, "preference_unknown"  # type known but cuisine isn't
     return 0.0, "preference_mismatch"
 
