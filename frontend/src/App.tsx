@@ -108,7 +108,7 @@ export default function App() {
             B
           </span>
           <div>
-            <h1 className="text-lg font-bold leading-tight tracking-tight">BrockportAI</h1>
+            <h1 className="text-lg font-bold leading-tight tracking-tight">Brockport Campus Compass</h1>
             <p className="text-xs text-brand-100">Your Campus. Your AI. Your Way.</p>
           </div>
         </div>

@@ -162,7 +162,7 @@ export default function ChatPanel({ chat, location, selectedId, onSelect }: Chat
     <section aria-labelledby="chat-heading" className="flex min-h-0 flex-col gap-4">
       <div className="flex items-center justify-between">
         <h2 id="chat-heading" className="text-base font-semibold text-brand-900">
-          Ask BrockportAI
+          Ask Brockport Compass
         </h2>
         {messages.length > 0 && (
           <button
