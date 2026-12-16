@@ -36,7 +36,10 @@ def chat(
 ) -> ChatResponse:
     
     if extractor is None:
-        raise HTTPException(status_code=503, detail="Chat is not configured: set LLM_PROVIDER, LLM_MODEL and LLM_API_KEY.")
+        raise HTTPException(
+            status_code=503,
+            detail="Chat is not configured: set LLM_PROVIDER and LLM_MODEL; cloud providers also need LLM_API_KEY.",
+        )
     try:
         return chat_service.handle_message(db, request, extractor, store)
     except LLMUnavailableError as exc:

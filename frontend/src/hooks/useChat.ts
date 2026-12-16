@@ -18,7 +18,7 @@ export interface ChatState {
 /** Turns a failed request into a message a student can act on. */
 export function errorText(err: unknown): string {
   if (err instanceof ApiError) {
-    if (err.status === 503) return "Chat isn't set up on the server yet (no OpenAI key configured).";
+    if (err.status === 503) return "Chat isn't set up on the server yet (configure an LLM provider and model).";
     if (err.status === 502) return "The AI service isn't responding right now. Please try again.";
     if (err.status === 422) return "That message couldn't be sent. Try something shorter.";
     return `Something went wrong (error ${err.status}). Please try again.`;

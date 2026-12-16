@@ -87,7 +87,10 @@ describe("useChat", () => {
     const { result } = renderHook(() => useChat());
     act(() => result.current.send("hungry", HERE));
     await waitFor(() => expect(result.current.pending).toBe(false));
-    expect(result.current.messages[1]).toMatchObject({ role: "error", text: expect.stringContaining("OpenAI key") });
+    expect(result.current.messages[1]).toMatchObject({
+      role: "error",
+      text: expect.stringContaining("LLM provider and model"),
+    });
   });
 
   it("reset clears messages and starts a new session", async () => {

@@ -76,14 +76,36 @@ docker compose exec backend python -m scripts.import_locations   # once: load th
 
 ### Chat (LLM) setup
 
-Put these values in a `.env` file in the root folder or in `backend/.env`. Git ignores both files.
+LLM settings are local to each checkout: use the ignored root `.env` file for Docker,
+or `backend/.env` when running the backend outside Docker. Do not commit API keys.
 
-```dotenv
-OPENAI_API_KEY=<key>
-OPENAI_MODEL=<model name>
+To use local Ollama, install and start [Ollama](https://ollama.com/) on the host and
+download a model:
+
+```bash
+ollama pull qwen3:1.7b
 ```
 
-Restart the backend after you change them. `backend/.env.example` has all the settings.
+For Docker, set these values in your root `.env`:
+
+```dotenv
+LLM_PROVIDER=ollama
+LLM_MODEL=qwen3:1.7b
+```
+
+Compose connects to Ollama at `http://host.docker.internal:11434`; outside Docker,
+Ollama defaults to `http://localhost:11434`.
+
+For OpenAI, use a separate local `.env` with:
+
+```dotenv
+LLM_PROVIDER=openai
+LLM_MODEL=gpt-4o-mini
+LLM_API_KEY=<key>
+```
+
+Restart the backend after changing settings. See `backend/.env.example` for provider
+options.
 
 ### Common commands
 
