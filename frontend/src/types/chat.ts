@@ -1,6 +1,7 @@
 /** Types mirroring backend/app/schemas/chat.py and recommendation.py. */
 
 import type { Coordinates } from "./location";
+import type { RecommendationResponse } from "./recommendation";
 
 export type Intent = "find_food" | "find_study_space" | "find_service" | "find_recreation" | "general";
 export type ServiceType = "bank" | "pharmacy" | "post_office" | "clinic" | "grocery";
@@ -56,6 +57,7 @@ export interface ChatResponse {
   intent: Constraints | null;
   needs_clarification: boolean;
   recommendations: Recommendation[];
+  recommendation_debug: RecommendationResponse | null;
   route: null;
   warnings: string[];
 }
@@ -68,6 +70,8 @@ export type ChatMessage =
       text: string;
       constraints: Constraints | null;
       recommendations: Recommendation[];
+      recommendationDebug: RecommendationResponse | null;
+      searchLocation: Coordinates | null;
       warnings: string[];
     }
   | { id: number; role: "error"; text: string };

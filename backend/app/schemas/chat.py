@@ -4,7 +4,7 @@ from typing import Literal
 
 from pydantic import BaseModel, Field
 
-from app.schemas.recommendation import Intent, Recommendation, ServiceType
+from app.schemas.recommendation import Intent, Recommendation, RecommendationResponse, ServiceType
 
 Transportation = Literal["walking", "driving", "cycling", "unknown"]
 FollowUpAction = Literal["new_request", "refine", "reset"]
@@ -76,5 +76,6 @@ class ChatResponse(BaseModel):
     intent: Constraints | None
     needs_clarification: bool
     recommendations: list[Recommendation]
+    recommendation_debug: RecommendationResponse | None = None
     route: None = None  # Phase 5
     warnings: list[str]

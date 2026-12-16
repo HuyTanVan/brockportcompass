@@ -30,6 +30,7 @@ function reply(sessionId: string, recommendations: unknown[] = [rec]) {
     intent: null,
     needs_clarification: false,
     recommendations,
+    recommendation_debug: null,
     route: null,
     warnings: ["Some results have not been verified by a person."],
   };
@@ -63,6 +64,11 @@ describe("useChat", () => {
     expect(body(0)).toEqual({ message: "hungry", session_id: null, location: HERE });
     expect(result.current.messages.map((m) => m.role)).toEqual(["user", "assistant"]);
     expect(result.current.latestRecommendations).toHaveLength(1);
+    expect(result.current.messages[1]).toMatchObject({
+      role: "assistant",
+      recommendationDebug: null,
+      searchLocation: HERE,
+    });
 
     act(() => result.current.send("only pizza", null));
     await waitFor(() => expect(result.current.pending).toBe(false));

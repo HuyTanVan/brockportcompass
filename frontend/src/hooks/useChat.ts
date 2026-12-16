@@ -59,6 +59,8 @@ export function useChat(): ChatState {
             text: res.message,
             constraints: res.intent,
             recommendations: res.recommendations,
+            recommendationDebug: res.recommendation_debug,
+            searchLocation: location,
             warnings: res.warnings,
           },
         ]);

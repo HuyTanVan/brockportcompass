@@ -136,5 +136,6 @@ def handle_message( db: Session, request: ChatRequest, extractor: IntentExtracto
         intent=constraints,
         needs_clarification=False,
         recommendations=result.recommendations,
+        recommendation_debug=result,
         warnings=warnings + result.warnings,
     )

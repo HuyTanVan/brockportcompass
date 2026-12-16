@@ -2,6 +2,7 @@ import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/re
 import { afterEach, describe, expect, it, vi } from "vitest";
 
 import type { RecommendationResponse } from "../../types/recommendation";
+import type { ChatMessage } from "../../types/chat";
 import DebugFiltersPanel from "./DebugFiltersPanel";
 
 const response: RecommendationResponse = {
@@ -33,6 +34,28 @@ const response: RecommendationResponse = {
   warnings: ["Some service data is incomplete."],
 };
 
+const chatSearch: Extract<ChatMessage, { role: "assistant" }> = {
+  id: 2,
+  role: "assistant",
+  text: "I found a nearby pharmacy.",
+  constraints: {
+    intent: "find_service",
+    budget: 15,
+    available_time_minutes: 20,
+    food_preference: ["pizza"],
+    service_type: "pharmacy",
+    transportation: "unknown",
+    open_now: true,
+    accessibility_requirements: ["wheelchair"],
+    location_reference: null,
+    prefer_closer: true,
+  },
+  recommendations: response.recommendations,
+  recommendationDebug: response,
+  searchLocation: { latitude: 43.2, longitude: -77.9 },
+  warnings: [],
+};
+
 describe("DebugFiltersPanel", () => {
   afterEach(() => {
     cleanup();
@@ -50,6 +73,7 @@ describe("DebugFiltersPanel", () => {
     render(
       <DebugFiltersPanel
         location={{ latitude: 43.2, longitude: -77.9 }}
+        chatSearch={null}
         selectedId={null}
         onSelect={vi.fn()}
         onClose={vi.fn()}
@@ -110,6 +134,7 @@ describe("DebugFiltersPanel", () => {
     render(
       <DebugFiltersPanel
         location={{ latitude: 43.2, longitude: -77.9 }}
+        chatSearch={null}
         selectedId={null}
         onSelect={vi.fn()}
         onClose={vi.fn()}
@@ -124,5 +149,30 @@ describe("DebugFiltersPanel", () => {
     const requestBody = JSON.parse(fetchMock.mock.calls[0][1].body as string);
     expect(requestBody.weights).toEqual({ distance: 0.7, budget: 0.1, preference: 0.15, quality: 0.05 });
     expect(screen.getByText("Invalid request")).toBeTruthy();
+  });
+
+  it("loads the latest chat filters and recommendation diagnostics", () => {
+    render(
+      <DebugFiltersPanel
+        location={null}
+        chatSearch={chatSearch}
+        selectedId={null}
+        onSelect={vi.fn()}
+        onClose={vi.fn()}
+        onResults={vi.fn()}
+      />,
+    );
+
+    expect((screen.getByLabelText("Latitude") as HTMLInputElement).value).toBe("43.2");
+    expect((screen.getByLabelText("Longitude") as HTMLInputElement).value).toBe("-77.9");
+    expect((screen.getByLabelText("What are you looking for?") as HTMLSelectElement).value).toBe("find_service");
+    expect((screen.getByLabelText("Service type") as HTMLSelectElement).value).toBe("pharmacy");
+    expect((screen.getByLabelText(/Maximum budget/) as HTMLInputElement).value).toBe("15");
+    expect((screen.getByLabelText(/Available time/) as HTMLInputElement).value).toBe("20");
+    expect((screen.getByLabelText("Opening status") as HTMLSelectElement).value).toBe("true");
+    expect((screen.getByLabelText("Require wheelchair accessibility") as HTMLInputElement).checked).toBe(true);
+    expect((screen.getByLabelText("Prefer closer (distance-heavy weights)") as HTMLInputElement).checked).toBe(true);
+    expect(screen.getByText(/nearby candidates; showing/)).toBeTruthy();
+    expect(screen.getByText("Synthetic Pharmacy")).toBeTruthy();
   });
 });

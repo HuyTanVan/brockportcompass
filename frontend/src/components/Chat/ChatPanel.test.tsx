@@ -42,6 +42,8 @@ describe("ChatPanel", () => {
           role: "assistant",
           text: "Here are 1 places to eat.",
           constraints: null,
+          recommendationDebug: null,
+          searchLocation: HERE,
           warnings: ["Price information is not available for some results; budget fit is not confirmed."],
           recommendations: [
             {

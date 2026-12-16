@@ -30,6 +30,13 @@ export default function App() {
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const route = useRoute(position);
   const chat = useChat();
+  const latestChatSearch = useMemo(() => {
+    for (let index = chat.messages.length - 1; index >= 0; index--) {
+      const message = chat.messages[index];
+      if (message.role === "assistant") return message;
+    }
+    return null;
+  }, [chat.messages]);
   const [tab, setTab] = useState<"chat" | "nearby">("chat");
   const [menuCalendarOpen, setMenuCalendarOpen] = useState(false);
   const [debugOpen, setDebugOpen] = useState(false);
@@ -222,6 +229,7 @@ export default function App() {
       {debugOpen && (
         <DebugFiltersPanel
           location={position}
+          chatSearch={latestChatSearch}
           selectedId={selectedId}
           onSelect={toggleSelected}
           onClose={() => setDebugOpen(false)}

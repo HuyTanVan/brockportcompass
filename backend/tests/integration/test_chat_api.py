@@ -79,6 +79,8 @@ def test_follow_ups_refine_the_search(client: TestClient, db: Session, llm: Scri
     first = send(client, "Find food under $12", location=HERE)
     assert first["intent"]["budget"] == 12
     assert [r["name"] for r in first["recommendations"]][0] == "Synthetic Burger"
+    assert first["recommendation_debug"]["recommendations"] == first["recommendations"]
+    assert first["recommendation_debug"]["candidates_considered"] >= len(first["recommendations"])
     assert any("Price information" in w for w in first["warnings"])
 
     second = send(client, "Only Asian food", location=HERE)
@@ -109,6 +111,7 @@ def test_no_location_asks_for_it_but_keeps_context(client: TestClient, db: Sessi
     body = send(client, "food under 12")
     assert body["recommendations"] == [] and "location" in body["message"]
     assert body["intent"]["budget"] == 12
+    assert body["recommendation_debug"] is None
 
 
 def test_clarification_question_is_returned(client: TestClient, db: Session, llm: ScriptedExtractor) -> None:

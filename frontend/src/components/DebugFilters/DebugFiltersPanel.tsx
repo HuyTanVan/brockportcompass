@@ -1,7 +1,7 @@
 import { Fragment, useState, type FormEvent } from "react";
 
 import { ApiError, getRecommendations } from "../../services/api";
-import type { Intent, Recommendation } from "../../types/chat";
+import type { ChatMessage, Intent, Recommendation } from "../../types/chat";
 import type { Coordinates } from "../../types/location";
 import type {
   RecommendationMethod,
@@ -72,6 +72,7 @@ const inputClass = selectClass;
 
 interface DebugFiltersPanelProps {
   location: Coordinates | null;
+  chatSearch: Extract<ChatMessage, { role: "assistant" }> | null;
   selectedId: string | null;
   onSelect: (id: string) => void;
   onClose: () => void;
@@ -123,30 +124,43 @@ function Factors({ recommendation, weights }: { recommendation: Recommendation; 
 
 export default function DebugFiltersPanel({
   location,
+  chatSearch,
   selectedId,
   onSelect,
   onClose,
   onResults,
 }: DebugFiltersPanelProps) {
-  const [latitude, setLatitude] = useState(location ? String(location.latitude) : "");
-  const [longitude, setLongitude] = useState(location ? String(location.longitude) : "");
-  const [intent, setIntent] = useState<Intent>("find_food");
-  const [budget, setBudget] = useState("");
-  const [availableTime, setAvailableTime] = useState("");
-  const [foodPreferences, setFoodPreferences] = useState<string[]>([]);
+  const chatConstraints = chatSearch?.constraints ?? null;
+  const searchLocation = chatSearch?.searchLocation ?? location;
+  const [latitude, setLatitude] = useState(searchLocation ? String(searchLocation.latitude) : "");
+  const [longitude, setLongitude] = useState(searchLocation ? String(searchLocation.longitude) : "");
+  const [intent, setIntent] = useState<Intent>(chatConstraints?.intent ?? "find_food");
+  const [budget, setBudget] = useState(chatConstraints?.budget == null ? "" : String(chatConstraints.budget));
+  const [availableTime, setAvailableTime] = useState(
+    chatConstraints?.available_time_minutes == null ? "" : String(chatConstraints.available_time_minutes),
+  );
+  const [foodPreferences, setFoodPreferences] = useState<string[]>(chatConstraints?.food_preference ?? []);
   const [foodOption, setFoodOption] = useState("");
   const [customFood, setCustomFood] = useState("");
-  const [serviceType, setServiceType] = useState<RecommendationRequest["service_type"]>("bank");
-  const [openNow, setOpenNow] = useState<"any" | "true">("any");
-  const [wheelchair, setWheelchair] = useState(false);
+  const [serviceType, setServiceType] = useState<RecommendationRequest["service_type"]>(
+    chatConstraints ? chatConstraints.service_type : "bank",
+  );
+  const [openNow, setOpenNow] = useState<"any" | "true">(chatConstraints?.open_now ? "true" : "any");
+  const [wheelchair, setWheelchair] = useState(
+    chatConstraints?.accessibility_requirements.includes("wheelchair") ?? false,
+  );
   const [strict, setStrict] = useState(false);
   const [radius, setRadius] = useState(2000);
   const [limit, setLimit] = useState(5);
   const [method, setMethod] = useState<RecommendationMethod>("weighted");
-  const [preferCloser, setPreferCloser] = useState(false);
-  const [weights, setWeights] = useState<RecommendationWeights>(DEFAULT_WEIGHTS);
+  const [preferCloser, setPreferCloser] = useState(chatConstraints?.prefer_closer ?? false);
+  const [weights, setWeights] = useState<RecommendationWeights>(
+    chatConstraints?.prefer_closer ? CLOSER_WEIGHTS : DEFAULT_WEIGHTS,
+  );
   const [atTime, setAtTime] = useState("");
-  const [response, setResponse] = useState<RecommendationResponse | null>(null);
+  const [response, setResponse] = useState<RecommendationResponse | null>(
+    chatSearch?.recommendationDebug ?? null,
+  );
   const [error, setError] = useState<unknown>(null);
   const [pending, setPending] = useState(false);
   const weightTotal = Object.values(weights).reduce((total, value) => total + value, 0);
@@ -250,7 +264,9 @@ export default function DebugFiltersPanel({
           <div>
             <h2 id="debug-filters-title" className="text-lg font-bold text-brand-900">Recommendation filter debugger</h2>
             <p className="mt-1 text-sm text-slate-600">
-              Set structured filters directly, then inspect candidate exclusions, scores, and ranking weights.
+              {chatSearch?.recommendationDebug
+                ? "The latest chat search is loaded below with its filters and recommendation results. Edit the filters and run again to compare."
+                : "Set structured filters directly, then inspect candidate exclusions, scores, and ranking weights."}
             </p>
           </div>
           <button
@@ -295,7 +311,13 @@ export default function DebugFiltersPanel({
             {intent === "find_service" && (
               <div>
                 <label htmlFor="debug-service" className="text-xs font-medium text-slate-600">Service type</label>
-                <select id="debug-service" className={selectClass} value={serviceType ?? "bank"} onChange={(e) => setServiceType(e.target.value as RecommendationRequest["service_type"])}>
+                <select
+                  id="debug-service"
+                  className={selectClass}
+                  value={serviceType ?? ""}
+                  onChange={(e) => setServiceType((e.target.value || null) as RecommendationRequest["service_type"])}
+                >
+                  <option value="">Any service</option>
                   <option value="bank">Bank / ATM</option>
                   <option value="pharmacy">Pharmacy</option>
                   <option value="post_office">Post office</option>
@@ -463,6 +485,11 @@ export default function DebugFiltersPanel({
 
           <section aria-label="Recommendation results" className="min-h-64 space-y-3 overflow-y-auto bg-slate-50 p-5">
             <h3 className="text-sm font-semibold text-slate-800">What the filters did</h3>
+            {chatSearch && !chatSearch.recommendationDebug && !error && (
+              <p className="rounded-lg border border-dashed border-slate-300 bg-white p-4 text-sm text-slate-600">
+                The latest chat turn did not run a recommendation search, so there are no chat results to display.
+              </p>
+            )}
             {error !== null && <RequestError error={error} />}
             {!response && !error && (
               <p className="rounded-lg border border-dashed border-slate-300 bg-white p-4 text-sm text-slate-600">
