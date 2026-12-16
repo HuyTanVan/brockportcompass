@@ -50,7 +50,7 @@ Thus, the LLM cannot invent a place, a price, opening hours or a route.
 - View operation hours, price, wheelchair access, services inside, and etc.
 
 ### Dining hall menus
-- Open the menu calendar to see the menus of the Brockway and Harrison dining halls by date.
+- Open the menu calendar to see menus for Brockway and Harrison dining halls, The Square, and TRAX by date.
 - A green dot marks the dates that have menu data.
 
 ## Quick start
@@ -72,7 +72,7 @@ docker compose exec backend python -m scripts.import_locations   # once: load th
 - The database uses port 5433, so it does not clash with a local PostgreSQL. To change it: `DB_HOST_PORT=5432 docker compose up`.
 - The backend and frontend reload when you change the code.
 - The backend runs `alembic upgrade head` when it starts. Add each schema change as an Alembic migration.
-- To see dining hall menus, import the menu CSV files (see [data/README.md](data/README.md)). Then use the **Menu calendar** button.
+- To see menus for Brockway, Harrison, The Square, and TRAX, import the menu CSV files (see [data/README.md](data/README.md)). Then use the **Menu calendar** button.
 
 ### Chat (LLM) setup
 

@@ -22,6 +22,16 @@ def test_parse_multiline_cells_into_meal_station_and_items() -> None:
     ]
 
 
+def test_parse_late_night_menu_column() -> None:
+    source = StringIO('Date,Late Night\n11/29/26,"Daily Feature\n- Cauliflower Bites"\n')
+
+    offerings = parse_menu_csv_stream(source)
+
+    assert [(item.meal_period, item.station, item.item_name) for item in offerings] == [
+        ("Late Night", "Daily Feature", "Cauliflower Bites")
+    ]
+
+
 def test_normalized_item_names_ignore_case_and_extra_whitespace() -> None:
     assert normalize_name("  Grilled   Chicken ") == normalize_name("grilled chicken")
 

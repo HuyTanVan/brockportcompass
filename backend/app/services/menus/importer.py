@@ -21,6 +21,7 @@ _MEAL_PERIODS = {
     "brunch": "Brunch",
     "lunch": "Lunch",
     "dinner": "Dinner",
+    "late night": "Late Night",
 }
 _BULLET = re.compile(r"^[-*•]\s+")
 _DATE_FORMATS = ("%m/%d/%y", "%m/%d/%Y", "%Y-%m-%d")
@@ -100,7 +101,7 @@ def parse_menu_csv_stream(stream: TextIO) -> list[ParsedOffering]:
             break
 
     if header_index is None:
-        raise ValueError("CSV has no header row containing Breakfast, Brunch, Lunch, or Dinner")
+        raise ValueError("CSV has no header row containing a supported meal period")
 
     period_names = [period for _, period in meal_columns]
     if len(period_names) != len(set(period_names)):

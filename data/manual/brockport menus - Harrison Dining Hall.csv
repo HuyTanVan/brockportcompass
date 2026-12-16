@@ -1,4 +1,4 @@
-November,Breakfast,Brunch,Lunch,Dinner
+Date,Breakfast,Brunch,Lunch,Dinner,Late Night
 11/1/26,"Breakfast
 - Bacon Slice
 - Hard Boiled Egg
@@ -248,7 +248,7 @@ Salad Bar
 Soup
 - Broccoli Cheddar Soup
 - Greek Chicken Orzo
-- Sweet Potato Quinoa Chili"
+- Sweet Potato Quinoa Chili",
 11/2/26,"Breakfast
 - Bacon Bits
 - Breakfast Empanadas
@@ -471,7 +471,7 @@ Salad Bar
 - Cheddar Cheese
 - Sliced Chicken
 - Sliced Olives
-- Spinach"
+- Spinach",
 11/3/26,"Breakfast
 - Belgian Waffle w/ Berries
 - Hard Boiled Egg
@@ -693,7 +693,7 @@ Salad Bar
 - Sliced Olives
 - Spinach
 Dessert
-- Assorted Desserts DH"
+- Assorted Desserts DH",
 11/4/26,"Breakfast
 - Chicken Sausage Patty
 - Hard Boiled Egg
@@ -972,7 +972,7 @@ Salad Bar
 Soup
 - Broccoli Cheddar Soup
 - Lobster Bisque Soup
-- Garden Vegetable Tomato Soup"
+- Garden Vegetable Tomato Soup",
 11/5/26,"Breakfast
 - Turkey Bacon
 - Baked Oatmeal
@@ -1194,7 +1194,7 @@ Salad Bar
 Soup
 - Hungarian Mushroom
 - Italian Wedding Soup
-- Tomato Soup"
+- Tomato Soup",
 11/6/26,"Breakfast
 - Apple Fuji Roasted
 - Chicken Sausage Patty
@@ -1411,7 +1411,7 @@ Salad Bar
 Soup
 - Chipotle Sweet Potato
 - Lentil Soup
-- Tikka Masala Chicken Soup"
+- Tikka Masala Chicken Soup",
 11/7/26,"Breakfast
 - Bacon Slice
 - Hard Boiled Egg
@@ -1628,7 +1628,7 @@ Salad Bar
 - Salad Mix
 - Shiitake Mushrooms
 - Sliced Chicken
-- Water Chestnuts"
+- Water Chestnuts",
 11/8/26,"Breakfast
 - Breakfast Tornado
 - Chicken 'n Waffles
@@ -1876,7 +1876,7 @@ Salad Bar
 - Salad Mix
 - Shiitake Mushrooms
 - Sliced Chicken
-- Water Chestnuts"
+- Water Chestnuts",
 11/9/26,"Breakfast
 - Hard Boiled Egg
 - Scrambled Eggs
@@ -2098,7 +2098,7 @@ Salad Bar
 Soup
 - Broccoli Cheddar Soup
 - Greek Chicken Orzo
-- Roasted Vegetable Soup"
+- Roasted Vegetable Soup",
 11/10/26,"Breakfast
 - Bacon Bits
 - Bacon Slice
@@ -2328,7 +2328,7 @@ Salad Bar
 Soup
 - Three Bean Chili
 - Jerk Chicken Soup
-- Sweet Potato Quinoa Chili"
+- Sweet Potato Quinoa Chili",
 11/11/26,"Breakfast
 - Hard Boiled Egg
 - Scrambled Eggs
@@ -2614,7 +2614,7 @@ Salad Bar
 Soup
 - Mexican Meatball Soup
 - Cream Of Mushroom Soup
-- Garden Vegetable Tomato Soup"
+- Garden Vegetable Tomato Soup",
 11/12/26,"Breakfast
 - Buttermilk Biscuit
 - Cheese Blintzes
@@ -2848,7 +2848,7 @@ Salad Bar
 Soup
 - Hungarian Mushroom
 - Beef Chili
-- Tomato Soup"
+- Tomato Soup",
 11/13/26,"Breakfast
 - Turkey Bacon
 - Breakfast Empanadas
@@ -3075,7 +3075,7 @@ Salad Bar
 Soup
 - Chipotle Sweet Potato
 - Loaded Potato
-- Roasted Red Pepper Gouda Soup"
+- Roasted Red Pepper Gouda Soup",
 11/14/26,"Breakfast
 - Hard Boiled Egg
 - Scrambled Eggs
@@ -3316,7 +3316,7 @@ Salad Bar
 Soup
 - Three Bean Chili
 - Chicken Dumpling
-- White Bean Escarole"
+- White Bean Escarole",
 11/15/26,"Breakfast
 - Bacon Slice
 - Chicken Sausage Patty
@@ -3558,7 +3558,7 @@ Salad Bar
 Soup
 - Broccoli Cheddar Soup
 - Carrot Ginger Soup
-- Chicken Noodle Soup"
+- Chicken Noodle Soup",
 11/16/26,"Breakfast
 - Blueberry French Toast Casserole
 - Hard Boiled Egg
@@ -3768,7 +3768,7 @@ Salad Bar
 - Salad Mix
 - Macaroni Salad
 - Sliced Chicken
-- Sliced Olives"
+- Sliced Olives",
 11/17/26,"Breakfast
 - Bacon Bits
 - Bacon Slice
@@ -4018,7 +4018,7 @@ Salad Bar
 - Salad Mix
 - Macaroni Salad
 - Sliced Chicken
-- Sliced Olives"
+- Sliced Olives",
 11/18/26,"Breakfast
 - Bacon Bits
 - Cheese Blintzes
@@ -4325,7 +4325,7 @@ Salad Bar
 - Romaine Chopped
 - Salad Mix
 - Black Bean & Corn Salsa
-- Sliced Chicken"
+- Sliced Chicken",
 11/19/26,"Breakfast
 - Turkey Bacon
 - Chorizo Breakfast Sausage Patties
@@ -4572,7 +4572,7 @@ Salad Bar
 Soup
 - Hungarian Mushroom
 - New England Clam Chowder
-- Tomato"
+- Tomato",
 11/20/26,"Breakfast
 - Apple French Toast Casserole
 - Canadian Bacon
@@ -4812,7 +4812,7 @@ Salad Bar
 Soup
 - Chipotle Sweet Potato
 - Lentil
-- Loaded Potato"
+- Loaded Potato",
 11/21/26,"Breakfast
 - Hard Boiled Egg
 - Scrambled Eggs
@@ -5044,13 +5044,5741 @@ Salad Bar
 Soup
 - Chicken Dumpling
 - Tomato
-- White Bean Escarole"
-11/22/26,,,,
-11/23/26,,,,
-11/24/26,,,,
-11/25/26,,,,
-11/26/26,,,,
-11/27/26,,,,
-11/28/26,,,,
-11/29/26,,,,
-11/30/26,,,,
+- White Bean Escarole",
+11/22/26,,,,,
+11/23/26,,,,,
+11/24/26,,,,,
+11/25/26,,,,,
+11/26/26,,,,,
+11/27/26,,,,,
+11/28/26,,,,,
+11/29/26,"Breakfast
+- Bacon Slice
+- Hard Boiled Egg
+- Scrambled Eggs
+- Scrambled Egg Whites
+- Corned Beef Hash
+- Home Fries
+- Tofu Scramble
+- Waffle
+Dessert
+- Assorted Desserts
+- Beignets
+Made without Gluten/Sante
+- Belgian Waffle
+Pizza
+- Bacon Breakfast Pizza
+Salad Bar
+- 1000 Island Dressing
+- Marinated Artichoke
+- Balsamic Vinaigrette
+- Blue Cheese Dressing
+- Broccoli
+- Caesar Dressing
+- Shredded Carrot
+- Imitation Crab Meat
+- Cucumber
+- Feta Cheese
+- French Dressing
+- Grape Tomato
+- Green Pepper
+- Hard Boiled Eggs
+- Honey Mustard
+- Italian Dressing
+- Lemon Wedge
+- Mesclun Mix
+- Poppy Seed Dressing
+- Potato Salad
+- Ranch Dressing
+- Raspberry Vinaigrette
+- Red Onion
+- Red Pepper Hummus
+- Romaine Chopped
+- Marinated Mushrooms
+- Cheddar Cheese
+- Sliced Chicken
+- Sliced Olives
+- Spinach
+Soup
+- Oatmeal
+Yogurt Bar
+- Applesauce
+- Blueberry Yogurt
+- Cantaloupe
+- Diced Mango
+- Greek Yogurt
+- Green Grapes
+- Overnight Oats
+- Pineapple
+- Red Grapes
+- Vegan Yogurt","Action Station
+- Egg Omelet Action Station DH
+- American Cheese
+- American Cheese
+- Bacon Crumbles
+- Bell Peppers
+- Broccoli
+- Monterey Jack Cheese
+- Chicken Sausage
+- Egg Whites
+- Eggs
+- Hot Pepper Rings
+- Salt and Pepper Mix
+- Spanish Onion
+Breakfast
+- Corned Beef Hash
+- Waffle
+- Hard Boiled Egg
+- Scrambled Eggs
+- Scrambled Egg Whites
+- Tofu Scramble
+Daily Feature
+- Sauteed Spinach
+- Roasted Cauliflower
+- Jasmine Sticky Rice
+- Grilled Chicken
+Dessert
+- Beignets
+- Assorted Desserts
+Grill
+- Seasoned Criss Cross Fries
+- Burger
+- Impossible Burger
+- Grilled Chicken
+- Grilled Cheese Sandwich
+- Red Hot
+- Grilled Portobello Mushroom
+Made without Gluten/Sante
+- Belgian Waffle
+- Pasta W/ Garlic Oil and Tomatoes
+- Brown Rice
+- Sesame Beef With Broccoli
+- Sauteed Green Beans
+- Provolone Cheese
+Pizza
+- Bacon Breakfast Pizza
+- Cheese Pizza
+- Pepperoni Pizza
+Soup
+- Three Bean Chili
+- Tomato & Basil Bisque
+- Oatmeal
+Deli
+- Avocado
+- Bacon
+- Banana Pepper
+- BBQ Chicken Salad
+- Beef Philly Steak
+- Buffalo Chicken Salad
+- Cheddar Slice
+- American Cheese
+- Provolone Cheese
+- Swiss Cheese
+- Chipotle Mayo
+- Chipotle Wrap
+- Cucumber
+- Spinach Wrap
+- Leaf Lettuce
+- Green Pepper
+- Honey Ham
+- Hard Salami
+- Honey Mustard
+- Italian Dressing
+- Jalapenos
+- Kaiser Roll
+- Mayonaise
+- Mixed Peppers
+- Mustard
+- Pastrami
+- Pepper Jack Cheese
+- PepperJack
+- Pepperoni
+- Pesto Garlic Wrap
+- Pickles
+- Ranch Dressing
+- Red Onion
+- Red Pepper Hummus
+- Roast Beef
+- Roll Kaiser NY Deli
+- Rye Bread
+- Chicken Salad
+- Egg Salad
+- Tuna Salad
+- Hard Salami
+- Sliced Tomato
+- Spinach
+- Tomato Wrap
+- Swiss Slice
+- Turkey
+- Wheat Bread
+- Wheat Wrap
+- White Bread
+- White Wrap
+Salad Bar
+- 1000 Island Dressing
+- Marinated Artichoke
+- Balsamic Vinaigrette
+- Blue Cheese Dressing
+- Broccoli
+- Caesar Dressing
+- Shredded Carrot
+- Imitation Crab Meat
+- Cucumber
+- Feta Cheese
+- French Dressing
+- Grape Tomato
+- Green Pepper
+- Hard Boiled Eggs
+- Honey Mustard
+- Italian Dressing
+- Lemon Wedge
+- Mesclun Mix
+- Poppy Seed Dressing
+- Potato Salad
+- Ranch Dressing
+- Raspberry Vinaigrette
+- Red Onion
+- Red Pepper Hummus
+- Romaine Chopped
+- Marinated Mushrooms
+- Cheddar Cheese
+- Sliced Chicken
+- Sliced Olives
+- Spinach
+Yogurt Bar
+- Applesauce
+- Blueberry Yogurt
+- Cantaloupe
+- Diced Mango
+- Greek Yogurt
+- Green Grapes
+- Overnight Oats
+- Pineapple
+- Red Grapes
+- Vegan Yogurt",,"Action Station
+- Alfredo Sauce
+- Garlic Knots
+- Halal Meatball
+- Pasta Of the Day
+- Spaghetti Sauce
+- Stuffed Pasta
+- Vegan Meatless Ball
+Bread Station
+- Basket Bread
+- Hawaiian Dinner Rolls
+- Herb Butter
+- Honey Butter
+Daily Feature
+- Black Bean Burger Crunch Wrap
+- Hot Honey Crispy Chicken
+- Jack Daniel's Chicken
+- Fresh Green Beans
+- Au Gratin Potato
+- Roasted Butternut Squash
+- Vegan Nuggets
+- White Rice
+Dessert
+- Assorted Desserts
+Grill
+- Cheeseburger Quesadilla
+- Cheese Quesadilla
+Ice Cream Sundae Bar
+- Caramel Sauce
+- Chocolate Syrup
+- Chopped M&M
+- Chopped Peanuts
+- Chopped Reese Cup
+- Chopped Snickers
+- Crumbled Oreo
+Made without Gluten/Sante
+- Baked Chicken Tender
+- Baked Tofu
+- Broccoli
+- Shredded Carrot
+- Gluten Free Chicken Tenders
+- Fajita Peppers and Onions
+- General Tso Sauce
+- Ravioli w/Sauce
+- Ginger
+- Minced Garlic
+- Olive Oil
+- Sauteed Mushrooms
+- Snap Peas
+- Southwest Seasoned Corn
+Salad Bar
+- 1000 Island Dressing
+- Marinated Artichoke
+- Balsamic Vinaigrette
+- Blue Cheese Dressing
+- Broccoli
+- Caesar Dressing
+- Shredded Carrot
+- Imitation Crab Meat
+- Cucumber
+- Feta Cheese
+- French Dressing
+- Grape Tomato
+- Green Pepper
+- Hard Boiled Eggs
+- Honey Mustard
+- Italian Dressing
+- Lemon Wedge
+- Mesclun Mix
+- Poppy Seed Dressing
+- Potato Salad
+- Ranch Dressing
+- Raspberry Vinaigrette
+- Red Onion
+- Red Pepper Hummus
+- Romaine Chopped
+- Marinated Mushrooms
+- Cheddar Cheese
+- Sliced Chicken
+- Sliced Olives
+- Spinach
+Soup
+- Broccoli Cheddar Soup
+- Greek Chicken Orzo
+- Sweet Potato Quinoa Chili",
+11/30/26,"Breakfast
+- Turkey Bacon
+- Buttermilk Biscuit
+- Hard Boiled Egg
+- Scrambled Eggs
+- Scrambled Egg Whites
+- Potato O'Brien
+- Hash Brown
+- Chicken Sausage
+- Sausage Gravy and Biscuits
+- Tofu Scramble
+- Vegan Breakfast Patty
+Dessert
+- Assorted Desserts
+Salad Bar
+- 1000 Island Dressing
+- Marinated Artichoke
+- Balsamic Vinaigrette
+- Blue Cheese Dressing
+- Broccoli
+- Caesar Dressing
+- Shredded Carrot
+- Imitation Crab Meat
+- Cucumber
+- Feta Cheese
+- French Dressing
+- Grape Tomato
+- Green Pepper
+- Hard Boiled Eggs
+- Honey Mustard
+- Italian Dressing
+- Lemon Wedge
+- Mesclun Mix
+- Poppy Seed Dressing
+- Potato Salad
+- Ranch Dressing
+- Raspberry Vinaigrette
+- Red Onion
+- Red Pepper Hummus
+- Romaine Chopped
+- Marinated Mushrooms
+- Cheddar Cheese
+- Sliced Chicken
+- Sliced Olives
+- Spinach
+Soup
+- Oatmeal
+Yogurt Bar
+- Applesauce
+- Blueberry Yogurt
+- Cantaloupe
+- Diced Mango
+- Greek Yogurt
+- Green Grapes
+- Overnight Oats
+- Pineapple
+- Red Grapes
+- Vegan Yogurt",,"Daily Feature
+- Fried Rice
+- Macaroni & Beer Cheese
+- Broccoli
+- New York State Corn
+- Jamaican Beef Patty
+- Tater Tot Bar
+- Carol's Firecracker Salmon
+
+Grill
+- Impossible Burger
+- Grilled Chicken
+- Red Hot
+- Grilled Portobello Mushroom
+- Twister French Fry
+- Burger
+- Provolone Cheese
+- Grilled Cheese Sandwich
+- American Cheese
+- Pepper Jack Cheese
+
+Made without Gluten/Sante
+- Gluten Free Chicken Tenders
+- Quinoa w/Fresh Herbs
+- Green Bean Parm
+- Baked Chicken Tender
+- Baked Tofu
+- Chipotle Mayo
+- Fajita Peppers and Onions
+- Ranch Dressing
+- Gluten Free Tortilla
+- Vegan Shredded Cheese
+
+Pizza
+- Cheese Pizza
+- Spinach Alfredo Pizza
+- Pepperoni Pizza
+
+Soup
+- Tomato
+- Carrot Ginger Soup
+- Jerk Chicken Soup
+
+Action Station
+- Taco Beef
+- Monterey Jack Cheese
+- Chicken Carnitas
+- Flour Tortilla
+- Guacamole
+- Pico De Gallo
+- Refried Beans
+- Shredded Lettuce
+- Sour Cream
+- White Rice
+
+Deli
+- Avocado
+- Bacon
+- Banana Pepper
+- Beef Philly Steak
+- Cheddar Slice
+- American Cheese
+- Provolone Cheese
+- Chipotle Mayo
+- Chipotle Wrap
+- Cucumber
+- Spinach Wrap
+- Leaf Lettuce
+- Green Pepper
+- Honey Ham
+- Honey Mustard
+- Italian Dressing
+- Jalapenos
+- Kaiser Roll
+- Mayonaise
+- Mixed Peppers
+- Mustard
+- Pastrami
+- PepperJack
+- Pepperoni
+- Pesto Garlic Wrap
+- Pickles
+- Ranch Dressing
+- Red Onion
+- Red Pepper Hummus
+- Roast Beef
+- Rye Bread
+- Chicken Salad
+- Egg Salad
+- Tuna Salad
+- Hard Salami
+- Sliced Tomato
+- Spinach
+- Tomato Wrap
+- Swiss Slice
+- Turkey
+- Wheat Bread
+- Wheat Wrap
+- White Bread
+- White Wrap
+
+Dessert
+- Assorted Desserts
+
+Salad Bar
+- 1000 Island Dressing
+- Marinated Artichoke
+- Balsamic Vinaigrette
+- Blue Cheese Dressing
+- Broccoli
+- Caesar Dressing
+- Shredded Carrot
+- Imitation Crab Meat
+- Cucumber
+- Feta Cheese
+- French Dressing
+- Grape Tomato
+- Green Pepper
+- Hard Boiled Eggs
+- Honey Mustard
+- Italian Dressing
+- Lemon Wedge
+- Mesclun Mix
+- Monterey Jack Cheese
+- Poppy Seed Dressing
+- Potato Salad
+- Ranch Dressing
+- Raspberry Vinaigrette
+- Red Onion
+- Red Pepper Hummus
+- Romaine Chopped
+- Marinated Mushrooms
+- Cheddar Cheese
+- Sliced Chicken
+- Sliced Olives
+- Spinach","Bread Station
+- Herb Butter
+- Honey Butter
+- Dinner Rolls
+Daily Feature
+- General Tso's Chicken
+- Fortune Cookie
+- Roasted Cauliflower
+- General Tso's Sauce
+- Stir Fried Veggies
+- General Tso Tofu & Vegetables
+- Grilled Chicken
+- Jasmine Sticky Rice
+Grill
+- French Fries
+- Burger
+- Impossible Burger
+- Grilled Chicken
+- Grilled Cheese Sandwich
+- Red Hot
+- Grilled Portobello Mushroom
+Made without Gluten/Sante
+- Garlic Green Beans
+- Garlic Parmesan Quinoa
+- Parmesan Encrusted Haddock
+- Baked Chicken Tender
+- Baked Tofu
+- Broccoli
+- Gluten Free Pasta
+- Minced Garlic
+- Olive Oil
+- Provolone Cheese
+- Sauteed Mushrooms
+- Spaghetti Sauce
+Soup
+- Minestrone Soup
+- Roasted Vegetable Soup
+- Chicken Corn Chowder
+Action Station
+- Alfredo Sauce
+- American Cheese
+- Garlic Knots
+- Halal Meatball
+- Pasta Of the Day
+- Spaghetti Sauce
+- Vegan Meatless Ball
+Deli
+- Pepper Jack Cheese
+Dessert
+- Assorted Desserts
+Salad Bar
+- 1000 Island Dressing
+- Marinated Artichoke
+- Balsamic Vinaigrette
+- Blue Cheese Dressing
+- Broccoli
+- Caesar Dressing
+- Shredded Carrot
+- Imitation Crab Meat
+- Cucumber
+- Feta Cheese
+- French Dressing
+- Grape Tomato
+- Green Pepper
+- Hard Boiled Eggs
+- Honey Mustard
+- Italian Dressing
+- Lemon Wedge
+- Mesclun Mix
+- Poppy Seed Dressing
+- Potato Salad
+- Ranch Dressing
+- Raspberry Vinaigrette
+- Red Onion
+- Red Pepper Hummus
+- Romaine Chopped
+- Marinated Mushrooms
+- Cheddar Cheese
+- Sliced Chicken
+- Sliced Olives
+- Spinach",
+12/1/26,"Breakfast
+- Hard Boiled Egg
+- Scrambled Eggs
+- Scrambled Egg Whites
+- Fried Egg Patty
+- Breakfast Ham
+- Corned Beef Hash
+- Hashbrown
+- Home Fries
+- Tofu Scramble
+- Waffles w/ Fruit Topping
+Dessert
+- Assorted Desserts
+Salad Bar
+- 1000 Island Dressing
+- Marinated Artichoke
+- Balsamic Vinaigrette
+- Blue Cheese Dressing
+- Broccoli
+- Caesar Dressing
+- Shredded Carrot
+- Imitation Crab Meat
+- Cucumber
+- Feta Cheese
+- French Dressing
+- Grape Tomato
+- Green Pepper
+- Hard Boiled Eggs
+- Honey Mustard
+- Italian Dressing
+- Lemon Wedge
+- Mesclun Mix
+- Poppy Seed Dressing
+- Potato Salad
+- Ranch Dressing
+- Raspberry Vinaigrette
+- Red Onion
+- Red Pepper Hummus
+- Romaine Chopped
+- Marinated Mushrooms
+- Cheddar Cheese
+- Sliced Chicken
+- Sliced Olives
+- Spinach
+Soup
+- Cheese Grits
+- Oatmeal
+Yogurt Bar
+- Applesauce
+- Blueberry Yogurt
+- Cantaloupe
+- Diced Mango
+- Greek Yogurt
+- Green Grapes
+- Overnight Oats
+- Pineapple
+- Red Grapes
+- Vegan Yogurt",,"Daily Feature
+- Caribbean Vegetable Coconut Curry
+- London Broil
+- Salt Potatoes
+- Fried Shrimp
+- Street Corn
+- Whole Baby Carrots
+- Grilled Chicken
+
+Grill
+- Battered Fries
+- BarVeQue Philly
+- Chicken Philly Steak
+
+Made without Gluten/Sante
+- Baked Chicken Parmesan
+- Pasta w/ Red Sauce
+- Jasmine Sticky Rice
+- American Cheese
+- Halal Burger
+- Gluten Free Roll
+- Provolone Cheese
+- Roasted Zucchini Planks
+
+Pizza
+- Tomato Basil Pinza Pizza
+- Cheese Pinza Pizza
+- Pepperoni Pinza Pizza
+
+Soup
+- Minestrone Soup
+- Carrot Ginger Soup
+- Mexican Meatball Soup
+
+Action Station
+- Taco Beef
+- Monterey Jack Cheese
+- Chicken Carnitas
+- Flour Tortilla
+- Guacamole
+- Pico De Gallo
+- Refried Beans
+- Shredded Lettuce
+- Sour Cream
+- White Rice
+
+Deli
+- Avocado
+- Bacon
+- Banana Pepper
+- Beef Philly Steak
+- Cheddar Slice
+- American Cheese
+- Provolone Cheese
+- Chipotle Mayo
+- Chipotle Wrap
+- Cucumber
+- Spinach Wrap
+- Leaf Lettuce
+- Green Pepper
+- Honey Ham
+- Honey Mustard
+- Italian Dressing
+- Jalapenos
+- Kaiser Roll
+- Mayonaise
+- Mixed Peppers
+- Mustard
+- Pastrami
+- PepperJack
+- Pepperoni
+- Pesto Garlic Wrap
+- Pickles
+- Ranch Dressing
+- Red Onion
+- Red Pepper Hummus
+- Roast Beef
+- Rye Bread
+- Chicken Salad
+- Egg Salad
+- Tuna Salad
+- Hard Salami
+- Sliced Tomato
+- Spinach
+- Tomato Wrap
+- Swiss Slice
+- Turkey
+- Wheat Bread
+- Wheat Wrap
+- White Bread
+- White Wrap
+
+Dessert
+- Assorted Desserts
+
+Salad Bar
+- 1000 Island Dressing
+- Marinated Artichoke
+- Balsamic Vinaigrette
+- Blue Cheese Dressing
+- Broccoli
+- Caesar Dressing
+- Shredded Carrot
+- Imitation Crab Meat
+- Cucumber
+- Feta Cheese
+- French Dressing
+- Grape Tomato
+- Green Pepper
+- Hard Boiled Eggs
+- Honey Mustard
+- Italian Dressing
+- Lemon Wedge
+- Mesclun Mix
+- Poppy Seed Dressing
+- Potato Salad
+- Ranch Dressing
+- Raspberry Vinaigrette
+- Red Onion
+- Red Pepper Hummus
+- Romaine Chopped
+- Marinated Mushrooms
+- Cheddar Cheese
+- Sliced Chicken
+- Sliced Olives
+- Spinach","Bread Station
+- Bavarian Pretzel Sticks
+- Dinner Rolls
+- Cheddar Cheese Sauce
+Daily Feature
+- Buffalo Pierogies
+- Fresh Green Beans
+- Arancini
+- Roasted Butternut Squash
+- Chicken Riggies
+Grill
+- Impossible Burger
+- Grilled Chicken
+- Foot Long Hot Dog
+- Grilled Portobello Mushroom
+- Steak Cut Fries
+- Burger
+- Grilled Cheese Sandwich
+- Red Hot
+- Provolone Cheese
+- American Cheese
+- Pepper Jack Cheese
+Made without Gluten/Sante
+- Cauliflower Curry
+- Pasta w/ Beyond Marinara
+- Mango Glazed Pork Loin
+- White Rice
+- Baked Chicken Tender
+- Baked Tofu
+- Broccoli
+- Shredded Carrot
+- Fajita Peppers and Onions
+- General Tso Sauce
+- Ginger
+- Minced Garlic
+- Olive Oil
+- Sauteed Mushrooms
+- Snap Peas
+Soup
+- Thai Chicken Soup
+- Three Bean Chili
+- Roasted Red Pepper Gouda Soup
+Action Station
+- Alfredo Sauce
+- Garlic Knots
+- Halal Meatball
+- Pasta Of the Day
+- Spaghetti Sauce
+- Vegan Meatless Ball
+Dessert
+- Assorted Desserts
+Ice Cream Sundae Bar
+- Acai Sorbet
+- Caramel Sauce
+- Chia Seeds
+- Chopped M&M
+- Chopped Peanuts
+- Chopped Reese Cup
+- Shredded Coconut
+- Crumbled Oreo
+- Dragon Fruit Sorbet
+- Honey
+- Whipped Cream
+Salad Bar
+- 1000 Island Dressing
+- Marinated Artichoke
+- Balsamic Vinaigrette
+- Blue Cheese Dressing
+- Broccoli
+- Caesar Dressing
+- Shredded Carrot
+- Imitation Crab Meat
+- Cucumber
+- Feta Cheese
+- French Dressing
+- Grape Tomato
+- Green Pepper
+- Hard Boiled Eggs
+- Honey Mustard
+- Italian Dressing
+- Lemon Wedge
+- Mesclun Mix
+- Poppy Seed Dressing
+- Potato Salad
+- Ranch Dressing
+- Raspberry Vinaigrette
+- Red Onion
+- Red Pepper Hummus
+- Romaine Chopped
+- Marinated Mushrooms
+- Cheddar Cheese
+- Sliced Chicken
+- Sliced Olives
+- Spinach",
+12/2/26,"Breakfast
+- Chicken Sausage Patty
+- Hard Boiled Egg
+- Scrambled Eggs
+- Scrambled Egg Whites
+- Hashbrown
+- Just Egg Scramble
+- Pancake Bites
+- Pork Breakfast Sausage
+- Home Fries
+- Tofu Scramble
+- Vegan Breakfast Patty
+Dessert
+- Assorted Desserts
+Salad Bar
+- 1000 Island Dressing
+- Baby Corn
+- Balsamic Vinaigrette
+- Blue Cheese Dressing
+- Broccoli
+- Caesar Dressing
+- Shredded Carrot
+- Monterey Jack Cheese
+- Cheese Cubes
+- Cucumber
+- French Dressing
+- Grape Tomato
+- Hard Boiled Eggs
+- Honey Mustard
+- Italian Dressing
+- Lemon Wedge
+- Mandarine Oranges
+- Poppy Seed Dressing
+- Potato Salad
+- Ranch Dressing
+- Raspberry Vinaigrette
+- Red Onion
+- Roasted Soy & Sesame Tofu
+- Romaine Chopped
+- Salad Mix
+- Shiitake Mushrooms
+- Sliced Chicken
+- Water Chestnuts
+Soup
+- Oatmeal
+Yogurt Bar
+- Applesauce
+- Blueberry Yogurt
+- Cantaloupe
+- Diced Mango
+- Greek Yogurt
+- Green Grapes
+- Overnight Oats
+- Pineapple
+- Red Grapes
+- Vegan Yogurt",,"Daily Feature
+- Cheeseburger Mac
+- Piri Piri Chicken
+- Basmati Rice
+- Roasted Butternut Squash
+- Tempeh and Mushroom Fajita
+- Roasted Broccoli
+
+Grill
+- Impossible Burger
+- Grilled Chicken
+- Red Hot
+- Grilled Portobello Mushroom
+- Sidewinder Fries
+- Burger
+- Grilled Cheese Sandwich
+- Provolone Cheese
+- American Cheese
+- Pepper Jack Cheese
+
+Made without Gluten/Sante
+- Brown Rice
+- Spinach Cream Pork Chop
+- Mashed Potatoes
+- Roasted Asparagus
+- Baked Chicken Tender
+- Baked Tofu
+- Chipotle Mayo
+- Fajita Peppers and Onions
+- Ranch Dressing
+- Gluten Free Tortilla
+- Vegan Shredded Cheese
+- Monterey Jack Cheese
+
+Pizza
+- Cheese Pizza
+- Fajita Chicken Pizza
+- Pepperoni Pizza
+
+Soup
+- Beef Chili
+- Apple Butternut Squash Soup
+- Lentil
+
+Action Station
+- Baked Tofu
+- Bang Bang
+- Crab Meat
+- Cucumber
+- Jasmine Rice
+- Mango
+- Marinated Shrimp
+- Scallions
+- Sesame Oil
+- Sesame Seeds
+- Shredded Carrots
+- Soy Sauce
+- White Rice
+- Yum Yum
+- Salmon
+
+Deli
+- Avocado
+- Bacon
+- Banana Pepper
+- Beef Philly Steak
+- Cheddar Slice
+- American Cheese
+- Provolone Cheese
+- Chipotle Mayo
+- Chipotle Wrap
+- Cucumber
+- Spinach Wrap
+- Leaf Lettuce
+- Green Pepper
+- Honey Ham
+- Honey Mustard
+- Italian Dressing
+- Jalapenos
+- Kaiser Roll
+- Mayonaise
+- Mixed Peppers
+- Mustard
+- Pastrami
+- PepperJack
+- Pepperoni
+- Pesto Garlic Wrap
+- Pickles
+- Ranch Dressing
+- Red Onion
+- Red Pepper Hummus
+- Roast Beef
+- Rye Bread
+- Chicken Salad
+- Egg Salad
+- Tuna Salad
+- Hard Salami
+- Sliced Tomato
+- Spinach
+- Tomato Wrap
+- Swiss Slice
+- Turkey
+- Wheat Bread
+- Wheat Wrap
+- White Bread
+- White Wrap
+
+Dessert
+- Assorted Desserts
+
+Salad Bar
+- 1000 Island Dressing
+- Baby Corn
+- Balsamic Vinaigrette
+- Blue Cheese Dressing
+- Broccoli
+- Caesar Dressing
+- Shredded Carrot
+- Monterey Jack Cheese
+- Cheese Cubes
+- Cucumber
+- Edamame DH Action
+- French Dressing
+- Grape Tomato
+- Hard Boiled Eggs
+- Honey Mustard
+- Italian Dressing
+- Lemon Wedge
+- Mandarine Oranges
+- Poppy Seed Dressing
+- Potato Salad
+- Ranch Dressing
+- Raspberry Vinaigrette
+- Red Onion
+- Roasted Soy & Sesame Tofu
+- Romaine Chopped
+- Salad Mix
+- Shiitake Mushrooms
+- Sliced Chicken
+- Water Chestnuts","Action Station
+- Alfredo Sauce
+- Alfredo Sauce
+- American Cheese
+- Broccoli
+- Fresh Basil
+- Parmesan Cheese
+- Garlic
+- Garlic Knots
+- Halal Meatball
+- Mixed Bell Peppers
+- Mushrooms
+- Pasta Of the Day
+- Pesto Cream Sauce
+- Salt and Pepper Mix
+- Spaghetti Sauce
+- Spinach
+- Stuffed Pasta
+- Vegan Meatless Ball
+Bread Station
+- Garlic Bread
+- Dinner Rolls
+Daily Feature
+- Louis Armstrong's Red Beans & Rice
+- Roasted Zucchini Planks
+- BBQ Chicken Thigh
+- Grilled Asparagus
+- Black Garlic Mashed
+- Stuffed Gnocchi Alfredo
+Dessert
+- Assorted Desserts
+Grill
+- Thai Veggie Spring Roll
+- Hibachi Fried Rice
+- Hibachi Shrimp
+- Hibachi Tofu
+- Hibachi Vegetables
+- Baked Chicken Tender
+- Colins Hibachi Marinade DH GF
+- Sweet Potato Fries
+- Vegetarian Egg Roll
+Made without Gluten/Sante
+- Carne Asada
+- Confetti Brown Rice
+- Roasted Vegetable Scampi Pasta
+- Baked Chicken Tender
+- Baked Tofu
+- Broccoli
+- Gluten Free Pasta
+- Minced Garlic
+- Olive Oil
+- Provolone Cheese
+- Sauteed Mushrooms
+- Spaghetti Sauce
+Deli
+- Avocado
+- Bacon
+- Beef Philly Steak
+- Cheddar Slice
+- American Cheese
+- Provolone Cheese
+- Swiss Cheese
+- Chipotle Mayo
+- Chipotle Wrap
+- Cucumber
+- Fajita Peppers
+- Spinach Wrap
+- Leaf Lettuce
+- Green Pepper
+- Guacamole
+- Honey Ham
+- Hard Salami
+- Honey Mustard
+- Italian Dressing
+- Kaiser Roll
+- Mayonaise
+- Mustard
+- Pastrami
+- Pepper Jack Cheese
+- PepperJack
+- Pepperoni
+- Pesto Garlic Wrap
+- Plain Hummus
+- Ranch Dressing
+- Red Onion
+- Red Pepper Hummus
+- Roast Beef
+- Roll Kaiser NY Deli
+- Rye Bread
+- Chicken Salad
+- Egg Salad
+- Tuna Salad
+- Hard Salami
+- Shredded Lettuce
+- Sliced Tomato
+- Spinach
+- Tomato Wrap
+- Swiss Slice
+- Turkey
+- Wheat Bread
+- Wheat Wrap
+- White Bread
+- White Wrap
+Salad Bar
+- 1000 Island Dressing
+- Baby Corn
+- Balsamic Vinaigrette
+- Blue Cheese Dressing
+- Broccoli
+- Caesar Dressing
+- Shredded Carrot
+- Monterey Jack Cheese
+- Cheese Cubes
+- Cucumber
+- French Dressing
+- Grape Tomato
+- Hard Boiled Eggs
+- Honey Mustard
+- Italian Dressing
+- Lemon Wedge
+- Mandarine Oranges
+- Poppy Seed Dressing
+- Potato Salad
+- Ranch Dressing
+- Raspberry Vinaigrette
+- Red Onion
+- Roasted Soy & Sesame Tofu
+- Romaine Chopped
+- Salad Mix
+- Shiitake Mushrooms
+- Sliced Chicken
+- Water Chestnuts
+Soup
+- Broccoli Cheddar Soup
+- Lobster Bisque Soup
+- Garden Vegetable Tomato Soup",
+12/3/26,"Breakfast
+- Turkey Bacon
+- Baked Oatmeal
+- Cheese Blintzes
+- Canadian Bacon
+- Croissant
+- Hard Boiled Egg
+- Scrambled Eggs
+- Scrambled Egg Whites
+- Fried Egg Patty
+- Hashbrown
+- Home Fries
+- Tofu Scramble
+Dessert
+- Assorted Desserts
+Salad Bar
+- 1000 Island Dressing
+- Baby Corn
+- Balsamic Vinaigrette
+- Blue Cheese Dressing
+- Broccoli
+- Caesar Dressing
+- Shredded Carrot
+- Monterey Jack Cheese
+- Cheese Cubes
+- Cucumber
+- French Dressing
+- Grape Tomato
+- Hard Boiled Eggs
+- Honey Mustard
+- Italian Dressing
+- Lemon Wedge
+- Mandarine Oranges
+- Poppy Seed Dressing
+- Potato Salad
+- Ranch Dressing
+- Raspberry Vinaigrette
+- Red Onion
+- Roasted Soy & Sesame Tofu
+- Romaine Chopped
+- Salad Mix
+- Shiitake Mushrooms
+- Sliced Chicken
+- Water Chestnuts
+Soup
+- Cream of Wheat
+- Oatmeal
+Yogurt Bar
+- Applesauce
+- Blueberry Yogurt
+- Cantaloupe
+- Diced Mango
+- Greek Yogurt
+- Green Grapes
+- Overnight Oats
+- Pineapple
+- Red Grapes
+- Vegan Yogurt",,"Daily Feature
+- Samosa
+- Baked Feta pasta with Tomato & Pesto
+- Grilled Chicken
+- Garlic Green Beans
+- Jasmine Sticky Rice
+- Shoyu Sugar Steak
+- Sugar Snap Peas
+
+Grill
+- Onion Rings
+- Philly Steak
+- Krinkle Cut Fries
+
+Made without Gluten/Sante
+- Yellow Rice
+- Beef Barbocoa Taco
+- Basmati Rice
+- Chicken Carnita Taco
+- Seasoned Pinto Beans
+- American Cheese
+- BarveQue Philly
+- Fajita Peppers and Onions
+- Gluten Free Roll
+- Provolone Cheese
+- Sauteed Mushrooms
+- Philly Beef
+
+Pizza
+- Cheese Pinza Pizza
+- Pepperoni Pinza Pizza
+- Broccoli Alfredo Pinza Pizza
+
+Soup
+- Black Bean Soup
+- Broccoli Cheddar Soup
+- New England Clam Chowder
+
+Dessert
+- Assorted Desserts
+
+Action Station
+- Taco Beef
+- Monterey Jack Cheese
+- Chicken Carnitas
+- Flour Tortilla
+- Guacamole
+- Pico De Gallo
+- Refried Beans
+- Shredded Lettuce
+- Sour Cream
+- White Rice
+
+Deli
+- Avocado
+- Bacon
+- Banana Pepper
+- Beef Philly Steak
+- Cheddar Slice
+- American Cheese
+- Provolone Cheese
+- Chipotle Mayo
+- Chipotle Wrap
+- Cucumber
+- Spinach Wrap
+- Leaf Lettuce
+- Green Pepper
+- Honey Ham
+- Honey Mustard
+- Italian Dressing
+- Jalapenos
+- Kaiser Roll
+- Mayonaise
+- Mixed Peppers
+- Mustard
+- Pastrami
+- PepperJack
+- Pepperoni
+- Pesto Garlic Wrap
+- Pickles
+- Ranch Dressing
+- Red Onion
+- Red Pepper Hummus
+- Roast Beef
+- Rye Bread
+- Chicken Salad
+- Egg Salad
+- Tuna Salad
+- Hard Salami
+- Sliced Tomato
+- Spinach
+- Tomato Wrap
+- Swiss Slice
+- Turkey
+- Wheat Bread
+- Wheat Wrap
+- White Bread
+- White Wrap
+
+Salad Bar
+- 1000 Island Dressing
+- Baby Corn
+- Balsamic Vinaigrette
+- Blue Cheese Dressing
+- Broccoli
+- Caesar Dressing
+- Shredded Carrot
+- Monterey Jack Cheese
+- Cheese Cubes
+- Cucumber
+- French Dressing
+- Grape Tomato
+- Hard Boiled Eggs
+- Honey Mustard
+- Italian Dressing
+- Lemon Wedge
+- Mandarine Oranges
+- Poppy Seed Dressing
+- Potato Salad
+- Ranch Dressing
+- Raspberry Vinaigrette
+- Red Onion
+- Roasted Soy & Sesame Tofu
+- Romaine Chopped
+- Salad Mix
+- Shiitake Mushrooms
+- Sliced Chicken
+- Water Chestnuts","Action Station
+- Alfredo Sauce
+- Garlic Knots
+- Grape Tomato
+- Halal Meatball
+- Pasta Of the Day
+- Spaghetti Sauce
+- Vegan Meatless Ball
+Bread Station
+- Basket Bread
+- Corn Bread
+- Honey Butter
+Daily Feature
+- Bport Bowties
+- Cole Slaw
+- Mallorca Style Roasted Vegetables
+- Spicy Tofu and Basil
+- New York State Corn
+- Oven Roasted Red Potatoes
+- Pulled BBQ Pork Sandwich
+Dessert
+- Assorted Desserts
+Grill
+- Burger
+- Impossible Burger
+- Grilled Chicken
+- Grilled Cheese Sandwich
+- Red Hot
+- Grilled Portobello Mushroom
+- Seashore French Fries
+- American Cheese
+- Pepper Jack Cheese
+- Provolone Cheese
+Ice Cream Sundae Bar
+- Caramel Sauce
+- Chocolate Syrup
+- Chopped M&M
+- Chopped Peanuts
+- Chopped Reese Cup
+- Chopped Snickers
+- Crumbled Oreo
+Made without Gluten/Sante
+- Baked Chicken Tender
+- Baked Tofu
+- Broccoli
+- Halal Burger
+- Shredded Carrot
+- Fajita Peppers and Onions
+- General Tso Sauce
+- Ginger
+- Minced Garlic
+- Olive Oil
+- White Rice
+- Gluten Free Hamburger Bun
+- Sauteed Mushrooms
+- Snap Peas
+- Thai Tofu Vegetable Stir Fry
+- Vietnamese Chicken
+- Vegetable Soup
+Salad Bar
+- 1000 Island Dressing
+- Baby Corn
+- Balsamic Vinaigrette
+- Blue Cheese Dressing
+- Broccoli
+- Caesar Dressing
+- Shredded Carrot
+- Monterey Jack Cheese
+- Cheese Cubes
+- Cucumber
+- French Dressing
+- Grape Tomato
+- Hard Boiled Eggs
+- Honey Mustard
+- Italian Dressing
+- Lemon Wedge
+- Mandarine Oranges
+- Poppy Seed Dressing
+- Potato Salad
+- Ranch Dressing
+- Raspberry Vinaigrette
+- Red Onion
+- Roasted Soy & Sesame Tofu
+- Romaine Chopped
+- Salad Mix
+- Shiitake Mushrooms
+- Sliced Chicken
+- Water Chestnuts
+Soup
+- Hungarian Mushroom
+- Italian Wedding Soup
+- Tomato Soup",
+12/4/26,"Breakfast
+- Apple Fuji Roasted
+- Chicken Sausage Patty
+- Cinnamon Raisin French Toast
+- Hard Boiled Egg
+- Scrambled Eggs
+- Scrambled Egg Whites
+- Hashbrown
+- Pork Breakfast Sausage
+- Home Fries
+- Tofu Scramble
+Dessert
+- Assorted Desserts
+Salad Bar
+- 1000 Island Dressing
+- Baby Corn
+- Balsamic Vinaigrette
+- Blue Cheese Dressing
+- Broccoli
+- Caesar Dressing
+- Shredded Carrot
+- Monterey Jack Cheese
+- Cheese Cubes
+- Cucumber
+- French Dressing
+- Grape Tomato
+- Hard Boiled Eggs
+- Honey Mustard
+- Italian Dressing
+- Lemon Wedge
+- Mandarine Oranges
+- Poppy Seed Dressing
+- Potato Salad
+- Ranch Dressing
+- Raspberry Vinaigrette
+- Red Onion
+- Roasted Soy & Sesame Tofu
+- Romaine Chopped
+- Salad Mix
+- Shiitake Mushrooms
+- Sliced Chicken
+- Water Chestnuts
+Soup
+- Oatmeal
+Yogurt Bar
+- Applesauce
+- Blueberry Yogurt
+- Cantaloupe
+- Diced Mango
+- Greek Yogurt
+- Green Grapes
+- Overnight Oats
+- Pineapple
+- Red Grapes
+- Vegan Yogurt",,"Action Station
+- Taco Beef
+- Monterey Jack Cheese
+- Chicken Carnitas
+- Flour Tortilla
+- Guacamole
+- Pico De Gallo
+- Refried Beans
+- Shredded Lettuce
+- Sour Cream
+- White Rice
+
+Daily Feature
+- Tequila Lime BarVeCue
+- Corn and Black Bean Quesadilla
+- Roasted Asparagus
+- Tequila Lime Chicken
+- Grilled Chicken
+- New York State Corn
+- Yellow Rice
+
+Deli
+- Avocado
+- Bacon
+- Banana Pepper
+- Beef Philly Steak
+- Cheddar Slice
+- American Cheese
+- Provolone Cheese
+- Chipotle Mayo
+- Chipotle Wrap
+- Cucumber
+- Spinach Wrap
+- Leaf Lettuce
+- Green Pepper
+- Honey Ham
+- Honey Mustard
+- Italian Dressing
+- Jalapenos
+- Kaiser Roll
+- Mayonaise
+- Mixed Peppers
+- Mustard
+- Pastrami
+- PepperJack
+- Pepperoni
+- Pesto Garlic Wrap
+- Pickles
+- Ranch Dressing
+- Red Onion
+- Red Pepper Hummus
+- Roast Beef
+- Rye Bread
+- Chicken Salad
+- Egg Salad
+- Tuna Salad
+- Hard Salami
+- Sliced Tomato
+- Spinach
+- Tomato Wrap
+- Swiss Slice
+- Turkey
+- Wheat Bread
+- Wheat Wrap
+- White Bread
+- White Wrap
+
+Dessert
+- Assorted Desserts
+
+Grill
+- Burger
+- Impossible Burger
+- Grilled Chicken
+- Grilled Cheese Sandwich
+- Red Hot
+- Grilled Portobello Mushroom
+- Battered Fries
+- American Cheese
+- Pepper Jack Cheese
+- Provolone Cheese
+
+Made without Gluten/Sante
+- Baked Chicken Tender
+- Baked Tofu
+- Broccoli with Garlic & Oil
+- Carol's Firecracker Salmon
+- Chipotle Mayo
+- Fajita Peppers and Onions
+- Pasta Marinara
+- Ranch Dressing
+- White Rice
+- Gluten Free Tortilla
+- Vegan Shredded Cheese
+- Monterey Jack Cheese
+
+Pizza
+- BBQ Chicken Pizza
+- Cheese Pizza
+- Pepperoni Pizza
+
+Salad Bar
+- 1000 Island Dressing
+- Baby Corn
+- Balsamic Vinaigrette
+- Blue Cheese Dressing
+- Broccoli
+- Caesar Dressing
+- Shredded Carrot
+- Monterey Jack Cheese
+- Cheese Cubes
+- Cucumber
+- French Dressing
+- Grape Tomato
+- Hard Boiled Eggs
+- Honey Mustard
+- Italian Dressing
+- Lemon Wedge
+- Mandarine Oranges
+- Poppy Seed Dressing
+- Potato Salad
+- Ranch Dressing
+- Raspberry Vinaigrette
+- Red Onion
+- Roasted Soy & Sesame Tofu
+- Romaine Chopped
+- Salad Mix
+- Shiitake Mushrooms
+- Sliced Chicken
+- Water Chestnuts
+
+Soup
+- Loaded Potato
+- Roasted Red Pepper Gouda Soup
+- Tomato & Basil Bisque","Action Station
+- Baked Chicken Thighs
+- Cucumber
+- Falafal
+- Feta Cheese
+- Gyro Meat
+- Katamala Olives
+- Pepperonchini
+- Pickled Red Onion
+- Pita Bread
+- Roasted Tomatoes
+- Romaine
+- Tzatziki Sauce
+Bread Station
+- Cheesy Bread
+Daily Feature
+- Caribbean Vegetables
+- Chicken Parmesan
+- Fettucini Alfredo
+- Sauteed Fresh Spinach
+- Grilled Chicken
+- Roasted Butternut Squash
+Dessert
+- Assorted Desserts
+Grill
+- Burger
+- Impossible Burger
+- Grilled Chicken
+- Grilled Cheese Sandwich
+- Red Hot
+- Grilled Portobello Mushroom
+- French Fries
+- American Cheese
+- Pepper Jack Cheese
+- Provolone Cheese
+Made without Gluten/Sante
+- Baked Chicken Tender
+- Baked Tofu
+- Broccoli
+- Baked Haddock
+- Gluten Free Pasta
+- Minced Garlic
+- Olive Oil
+- Pepproni Pizza
+- Sauteed Mushrooms
+- Spaghetti Sauce
+- Stir Fry Green Bean
+- White Rice
+Pizza
+- Cheese Pizza
+- Philly Steak Pizza
+Salad Bar
+- 1000 Island Dressing
+- Baby Corn
+- Balsamic Vinaigrette
+- Blue Cheese Dressing
+- Broccoli
+- Caesar Dressing
+- Shredded Carrot
+- Monterey Jack Cheese
+- Cheese Cubes
+- Cucumber
+- French Dressing
+- Grape Tomato
+- Hard Boiled Eggs
+- Honey Mustard
+- Italian Dressing
+- Lemon Wedge
+- Mandarine Oranges
+- Poppy Seed Dressing
+- Potato Salad
+- Ranch Dressing
+- Raspberry Vinaigrette
+- Red Onion
+- Roasted Soy & Sesame Tofu
+- Romaine Chopped
+- Salad Mix
+- Shiitake Mushrooms
+- Sliced Chicken
+- Water Chestnuts
+Soup
+- Chipotle Sweet Potato
+- Lentil Soup
+- Tikka Masala Chicken Soup",
+12/5/26,"Breakfast
+- Bacon Slice
+- Hard Boiled Egg
+- Scrambled Eggs
+- Scrambled Egg Whites
+- French Toast Sticks
+- Corned Beef Hash
+- Breakfast Pizza
+- Home Fries
+- Tofu Scramble
+Dessert
+- Assorted Desserts
+Made without Gluten/Sante
+- Gluten Free Pancakes
+Salad Bar
+- 1000 Island Dressing
+- Baby Corn
+- Balsamic Vinaigrette
+- Blue Cheese Dressing
+- Broccoli
+- Caesar Dressing
+- Shredded Carrot
+- Monterey Jack Cheese
+- Cheese Cubes
+- Cucumber
+- French Dressing
+- Grape Tomato
+- Hard Boiled Eggs
+- Honey Mustard
+- Italian Dressing
+- Lemon Wedge
+- Mandarine Oranges
+- Poppy Seed Dressing
+- Potato Salad
+- Ranch Dressing
+- Raspberry Vinaigrette
+- Red Onion
+- Roasted Soy & Sesame Tofu
+- Romaine Chopped
+- Salad Mix
+- Shiitake Mushrooms
+- Sliced Chicken
+- Water Chestnuts
+Soup
+- Oatmeal
+Yogurt Bar
+- Applesauce
+- Blueberry Yogurt
+- Cantaloupe
+- Diced Mango
+- Greek Yogurt
+- Green Grapes
+- Overnight Oats
+- Pineapple
+- Red Grapes
+- Vegan Yogurt","Action Station
+- American Cheese
+- Bacon Crumbles
+- Bell Peppers
+- Broccoli
+- Monterey Jack Cheese
+- Chicken Sausage
+- Egg Whites
+- Eggs
+- Hot Pepper Rings
+- Salt and Pepper Mix
+- Spanish Onion
+
+Breakfast
+- Bacon
+- Hard Boiled Egg
+- Scrambled Eggs
+- Scrambled Egg Whites
+- French Toast Sticks
+- Corned Beef Hash
+- Breakfast Pizza
+- Tofu Scramble
+
+Daily Feature
+- Buffalo Macaroni and Cheese
+- Vegetable Lo Mein
+- Roasted Cauliflower
+- Baked Potato
+- Roasted Zucchini Planks
+- Sesame Beef With Broccoli
+
+Deli
+- Avocado
+- Bacon
+- Banana Pepper
+- BBQ Chicken Salad
+- Beef Philly Steak
+- Buffalo Chicken Salad
+- Cheddar Slice
+- American Cheese
+- Provolone Cheese
+- Swiss Cheese
+- Chipotle Mayo
+- Chipotle Wrap
+- Cucumber
+- Spinach Wrap
+- Leaf Lettuce
+- Green Pepper
+- Honey Ham
+- Hard Salami
+- Honey Mustard
+- Italian Dressing
+- Jalapenos
+- Kaiser Roll
+- Mayonaise
+- Mixed Peppers
+- Mustard
+- Pastrami
+- PepperJack
+- Pepperoni
+- Pesto Garlic Wrap
+- Pickles
+- Ranch Dressing
+- Red Onion
+- Red Pepper Hummus
+- Roast Beef
+- Roll Kaiser NY Deli
+- Rye Bread
+- Chicken Salad
+- Egg Salad
+- Tuna Salad
+- Hard Salami
+- Sliced Tomato
+- Spinach
+- Tomato Wrap
+- Swiss Slice
+- Turkey
+- Wheat Bread
+- Wheat Wrap
+- White Bread
+- White Wrap
+
+Dessert
+- Assorted Desserts
+
+Grill
+- Burger
+- Impossible Burger
+- Grilled Chicken
+- Straight Cut Fries
+- Grilled Cheese Sandwich
+- Grilled Cheese Sandwich
+- Red Hot
+- Grilled Portobello Mushroom
+- American Cheese
+- Pepper Jack Cheese
+- Provolone Cheese
+
+Made without Gluten/Sante
+- Belgian Waffle
+- Potato O'brien
+- Gluten Free Pancakes
+- BBQ Beef Brisket
+
+Pizza
+- Cheese Pizza
+- Pepperoni Pizza
+
+Salad Bar
+- 1000 Island Dressing
+- Baby Corn
+- Balsamic Vinaigrette
+- Blue Cheese Dressing
+- Broccoli
+- Caesar Dressing
+- Shredded Carrot
+- Monterey Jack Cheese
+- Cheese Cubes
+- Cucumber
+- French Dressing
+- Grape Tomato
+- Hard Boiled Eggs
+- Honey Mustard
+- Italian Dressing
+- Lemon Wedge
+- Mandarine Oranges
+- Poppy Seed Dressing
+- Potato Salad
+- Ranch Dressing
+- Raspberry Vinaigrette
+- Red Onion
+- Roasted Soy & Sesame Tofu
+- Romaine Chopped
+- Salad Mix
+- Shiitake Mushrooms
+- Sliced Chicken
+- Water Chestnuts
+
+Soup
+- Oatmeal
+- Chicken Dumpling
+- Tomato & Basil Bisque
+- Garden Vegetable Tomato Soup
+
+Yogurt Bar
+- Applesauce
+- Blueberry Yogurt
+- Cantaloupe
+- Diced Mango
+- Greek Yogurt
+- Green Grapes
+- Overnight Oats
+- Pineapple
+- Red Grapes
+- Vegan Yogurt",,"Bread Station
+- Cheddar Cheese Sauce
+- Soft Pretzel
+Daily Feature
+- Baked Potato Bar
+- Broccoli Florettes
+- Cauliflower Florets
+- Pesto Cream Tortellini
+- Louis Armstrong's Red Beans & Rice
+- Herb-Baked Tofu
+- Pepper Steak Stir Fry
+Grill
+- Bar-V-Que Fajita Quesadilla
+- Chicken Fajita Quesadilla
+- Seasoned Criss Cross Fries
+Made without Gluten/Sante
+- Sweet Chili Chicken
+- Pasta Marinara
+- Salt Potatoes
+- American Cheese
+- Halal Burger
+- Gluten Free Roll
+- Provolone Cheese
+Pizza
+- Cheese Pizza
+- Country Sweet Chicken Pizza
+Soup
+- Chicken Tortilla Soup
+- Tomato
+- White Bean Escarole
+Action Station
+- Alfredo Sauce
+- Garlic Knots
+- Halal Meatball
+- Pasta Of the Day
+- Spaghetti Sauce
+- Vegan Meatless Ball
+Dessert
+- Assorted Desserts
+Salad Bar
+- 1000 Island Dressing
+- Baby Corn
+- Balsamic Vinaigrette
+- Blue Cheese Dressing
+- Broccoli
+- Caesar Dressing
+- Shredded Carrot
+- Monterey Jack Cheese
+- Cheese Cubes
+- Cucumber
+- French Dressing
+- Grape Tomato
+- Hard Boiled Eggs
+- Honey Mustard
+- Italian Dressing
+- Lemon Wedge
+- Mandarine Oranges
+- Poppy Seed Dressing
+- Potato Salad
+- Ranch Dressing
+- Raspberry Vinaigrette
+- Red Onion
+- Roasted Soy & Sesame Tofu
+- Romaine Chopped
+- Salad Mix
+- Shiitake Mushrooms
+- Sliced Chicken
+- Water Chestnuts",
+12/6/26,"Breakfast
+- Breakfast Tornado
+- Chicken 'n Waffles
+- Hard Boiled Egg
+- Scrambled Eggs
+- Scrambled Egg Whites
+- Breakfast Ham
+- Breakfast Pizza
+- Home Fries
+- Chicken Sausage
+- Tofu Scramble
+Dessert
+- Assorted Desserts
+Made without Gluten/Sante
+- Belgian Waffle
+Salad Bar
+- 1000 Island Dressing
+- Baby Corn
+- Balsamic Vinaigrette
+- Blue Cheese Dressing
+- Broccoli
+- Caesar Dressing
+- Shredded Carrot
+- Monterey Jack Cheese
+- Cheese Cubes
+- Cucumber
+- French Dressing
+- Grape Tomato
+- Hard Boiled Eggs
+- Honey Mustard
+- Italian Dressing
+- Lemon Wedge
+- Mandarine Oranges
+- Poppy Seed Dressing
+- Potato Salad
+- Ranch Dressing
+- Raspberry Vinaigrette
+- Red Onion
+- Roasted Soy & Sesame Tofu
+- Romaine Chopped
+- Salad Mix
+- Shiitake Mushrooms
+- Sliced Chicken
+- Water Chestnuts
+Soup
+- Oatmeal
+Yogurt Bar
+- Applesauce
+- Blueberry Yogurt
+- Cantaloupe
+- Diced Mango
+- Greek Yogurt
+- Green Grapes
+- Overnight Oats
+- Pineapple
+- Red Grapes
+- Vegan Yogurt","Breakfast
+- Chicken 'n Waffles
+- Breakfast Ham
+- Breakfast Pizza
+- Chicken Sausage
+- Breakfast Tornado
+- Hard Boiled Egg
+- Scrambled Eggs
+- Scrambled Egg Whites
+- Tofu Scramble
+
+Daily Feature
+- Vegetarian Goulash
+- Balsamic Roasted Brussels
+- Crispy Orange Chicken
+- Honey Glazed Baby Carrots
+- Beef Empanada
+- Chicken Empanada
+- Veggie Stuffed Portobello
+- Jasmine Sticky Rice
+
+Grill
+- Chicken Breast Grilled DH
+- Grilled PB and J
+- Buffalo Cauliflower Quesadilla
+- Buffalo Chicken Quesadilla
+- Sweet Potato Fry
+- Burger
+- Impossible Burger
+- Grilled Chicken
+- Grilled Cheese Sandwich
+- Red Hot
+- Grilled Portobello Mushroom
+- Provolone Cheese
+- American Cheese
+- Pepper Jack Cheese
+
+Made without Gluten/Sante
+- Belgian Waffle
+- Sorghum Jollof
+- Italian Sausage w/Pep & Onions
+- Pizza w/Broccoli
+- Roasted Potato Medley
+
+Pizza
+- Cheese Pizza
+- Pepperoni Pizza
+
+Soup
+- Oatmeal
+- Three Bean Chili
+- Hungarian Mushroom
+- Chicken Noodle Soup
+
+Action Station
+- American Cheese
+- Bacon Crumbles
+- Bell Peppers
+- Broccoli
+- Monterey Jack Cheese
+- Chicken Sausage
+- Egg Whites
+- Eggs
+- Hot Pepper Rings
+- Salt and Pepper Mix
+- Spanish Onion
+
+Deli
+- Avocado
+- Bacon
+- Banana Pepper
+- BBQ Chicken Salad
+- Beef Philly Steak
+- Buffalo Chicken Salad
+- Cheddar Slice
+- American Cheese
+- Provolone Cheese
+- Swiss Cheese
+- Chipotle Mayo
+- Chipotle Wrap
+- Cucumber
+- Spinach Wrap
+- Leaf Lettuce
+- Green Pepper
+- Honey Ham
+- Hard Salami
+- Honey Mustard
+- Italian Dressing
+- Jalapenos
+- Kaiser Roll
+- Mayonaise
+- Mixed Peppers
+- Mustard
+- Pastrami
+- PepperJack
+- Pepperoni
+- Pesto Garlic Wrap
+- Pickles
+- Ranch Dressing
+- Red Onion
+- Red Pepper Hummus
+- Roast Beef
+- Roll Kaiser NY Deli
+- Rye Bread
+- Chicken Salad
+- Egg Salad
+- Tuna Salad
+- Hard Salami
+- Sliced Tomato
+- Spinach
+- Tomato Wrap
+- Swiss Slice
+- Turkey
+- Wheat Bread
+- Wheat Wrap
+- White Bread
+- White Wrap
+
+Dessert
+- Assorted Desserts
+
+Salad Bar
+- 1000 Island Dressing
+- Baby Corn
+- Balsamic Vinaigrette
+- Blue Cheese Dressing
+- Broccoli
+- Caesar Dressing
+- Shredded Carrot
+- Monterey Jack Cheese
+- Cheese Cubes
+- Cucumber
+- French Dressing
+- Grape Tomato
+- Hard Boiled Eggs
+- Honey Mustard
+- Italian Dressing
+- Lemon Wedge
+- Mandarine Oranges
+- Poppy Seed Dressing
+- Potato Salad
+- Ranch Dressing
+- Raspberry Vinaigrette
+- Red Onion
+- Roasted Soy & Sesame Tofu
+- Romaine Chopped
+- Salad Mix
+- Shiitake Mushrooms
+- Sliced Chicken
+- Water Chestnuts
+
+Yogurt Bar
+- Applesauce
+- Blueberry Yogurt
+- Cantaloupe
+- Diced Mango
+- Greek Yogurt
+- Green Grapes
+- Overnight Oats
+- Pineapple
+- Red Grapes
+- Vegan Yogurt",,"Bread Station
+- Basket Bread
+- Herb Butter
+- Honey Butter
+Daily Feature
+- Fettuccini Alfredo w/ Veggies
+- Quesabirria Ravioli
+- Jack Daniel's Chicken
+- Potato Scalloped
+- Grilled Asparagus
+- New York State Corn
+Grill
+- Impossible Burger
+- Grilled Chicken
+- Straight Cut Fries
+- Red Hot
+- Grilled Portobello Mushroom
+- Burger
+- Grilled Cheese Sandwich
+- Provolone Cheese
+- American Cheese
+- Pepper Jack Cheese
+Made without Gluten/Sante
+- Carved Ham
+- Pasta w/ Spinach & Tomatoes
+- Sorghum Jollof
+- Snow Peas
+- Baked Chicken Tender
+- Baked Tofu
+- Broccoli
+- Shredded Carrot
+- Fajita Peppers and Onions
+- General Tso Sauce
+- Ginger
+- Minced Garlic
+- Olive Oil
+- Sauteed Mushrooms
+- Snap Peas
+Soup
+- Sweet Potato Quinoa Chili
+- Roasted Red Pepper Gouda Soup
+- Soup Pasta Fagioli (DH)
+Action Station
+- Alfredo Sauce
+- Garlic Knots
+- Halal Meatball
+- Pasta Of the Day
+- Spaghetti Sauce
+- Vegan Meatless Ball
+Dessert
+- Assorted Desserts
+Salad Bar
+- 1000 Island Dressing
+- Baby Corn
+- Balsamic Vinaigrette
+- Blue Cheese Dressing
+- Broccoli
+- Caesar Dressing
+- Shredded Carrot
+- Monterey Jack Cheese
+- Cheese Cubes
+- Cucumber
+- French Dressing
+- Grape Tomato
+- Hard Boiled Eggs
+- Honey Mustard
+- Italian Dressing
+- Lemon Wedge
+- Mandarine Oranges
+- Poppy Seed Dressing
+- Potato Salad
+- Ranch Dressing
+- Raspberry Vinaigrette
+- Red Onion
+- Roasted Soy & Sesame Tofu
+- Romaine Chopped
+- Salad Mix
+- Shiitake Mushrooms
+- Sliced Chicken
+- Water Chestnuts",
+12/7/26,"Breakfast
+- Hard Boiled Egg
+- Scrambled Eggs
+- Scrambled Egg Whites
+- French Toast Sticks
+- Guacamole
+- Hashbrown
+- Home Fries
+- Pork Breakfast Sausage
+- Tofu Scramble
+- Vegan Breakfast Patty
+- Wheat Berry Toast
+Dessert
+- Assorted Desserts
+Salad Bar
+- 1000 Island Dressing
+- Baby Corn
+- Bacon Crumbles DH GF
+- Balsamic Vinaigrette
+- Blue Cheese Dressing
+- Broccoli
+- Caesar Dressing
+- Shredded Carrot
+- Monterey Jack Cheese
+- Cheese Cubes
+- Cucumber
+- French Dressing
+- Grape Tomato
+- Hard Boiled Eggs
+- Honey Mustard
+- Italian Dressing
+- Lemon Wedge
+- Mandarine Oranges
+- Poppy Seed Dressing
+- Potato Salad
+- Ranch Dressing
+- Raspberry Vinaigrette
+- Red Onion
+- Roasted Soy & Sesame Tofu
+- Romaine Chopped
+- Salad Mix
+- Shiitake Mushrooms
+- Sliced Chicken
+- Water Chestnuts
+Soup
+- Oatmeal
+Yogurt Bar
+- Applesauce
+- Blueberry Yogurt
+- Cantaloupe
+- Diced Mango
+- Greek Yogurt
+- Green Grapes
+- Overnight Oats
+- Pineapple
+- Red Grapes
+- Vegan Yogurt",,"Action Station
+- Taco Beef
+- Monterey Jack Cheese
+- Chicken Carnitas
+- Flour Tortilla
+- Guacamole
+- Pico De Gallo
+- Refried Beans
+- Shredded Lettuce
+- Sour Cream
+- White Rice
+
+Daily Feature
+- Aloo Gobi
+- BBQ Beef Brisket
+- Collard Greens
+- Crabcake Sandwich
+- Carrots with Dill
+- Garlic Mashed Potatoes
+- Snow Peas
+
+Deli
+- Avocado
+- Bacon
+- Banana Pepper
+- Beef Philly Steak
+- Cheddar Slice
+- American Cheese
+- Provolone Cheese
+- Chipotle Mayo
+- Chipotle Wrap
+- Cucumber
+- Spinach Wrap
+- Leaf Lettuce
+- Green Pepper
+- Honey Ham
+- Honey Mustard
+- Italian Dressing
+- Jalapenos
+- Kaiser Roll
+- Mayonaise
+- Mixed Peppers
+- Mustard
+- Pastrami
+- PepperJack
+- Pepperoni
+- Pesto Garlic Wrap
+- Pickles
+- Ranch Dressing
+- Red Onion
+- Red Pepper Hummus
+- Roast Beef
+- Rye Bread
+- Chicken Salad
+- Egg Salad
+- Tuna Salad
+- Hard Salami
+- Sliced Tomato
+- Spinach
+- Tomato Wrap
+- Swiss Slice
+- Turkey
+- Wheat Bread
+- Wheat Wrap
+- White Bread
+- White Wrap
+
+Dessert
+- Assorted Desserts
+
+Grill
+- Burger
+- Impossible Burger
+- Grilled Chicken
+- Grilled Cheese Sandwich
+- Red Hot
+- Grilled Portobello Mushroom
+- Twister French Fry
+- American Cheese
+- Pepper Jack Cheese
+- Provolone Cheese
+
+Made without Gluten/Sante
+- Baked Chicken Tender
+- Baked Tofu
+- Cheesy Rice Casserole
+- Gluten Free Chicken Tenders
+- Chipotle Mayo
+- Fajita Peppers and Onions
+- Ranch Dressing
+- Gluten Free Tortilla
+- Vegan Shredded Cheese
+- Basmati Rice
+- Roasted Whole Carrots
+- Monterey Jack Cheese
+
+Pizza
+- Cheese Pizza
+- Pepperoni Pizza
+- Sausage & Banana Pepper Pizza
+
+Salad Bar
+- 1000 Island Dressing
+- Baby Corn
+- Balsamic Vinaigrette
+- Blue Cheese Dressing
+- Broccoli
+- Caesar Dressing
+- Shredded Carrot
+- Monterey Jack Cheese
+- Cheese Cubes
+- Cucumber
+- French Dressing
+- Grape Tomato
+- Hard Boiled Eggs
+- Honey Mustard
+- Italian Dressing
+- Lemon Wedge
+- Mandarine Oranges
+- Poppy Seed Dressing
+- Potato Salad
+- Ranch Dressing
+- Raspberry Vinaigrette
+- Red Onion
+- Roasted Soy & Sesame Tofu
+- Romaine Chopped
+- Salad Mix
+- Shiitake Mushrooms
+- Sliced Chicken
+- Water Chestnuts
+
+Soup
+- Beef Angus Stew
+- Tomato
+- Tomato & Basil Bisque","Action Station
+- Alfredo Sauce
+- Garlic Knots
+- Halal Meatball
+- Pasta Of the Day
+- Spaghetti Sauce
+- Vegan Meatless Ball
+Bread Station
+- Basket Bread
+- Bavarian Pretzel Sticks
+- Cheddar Cheese Sauce
+Daily Feature
+- Boneless Chicken Wings
+- Au Gratin Potato
+- Steamed Cauliflower
+- Grilled Chicken
+- Garlic Green Beans
+- Grilled Zucchini Parmesan
+Dessert
+- Assorted Desserts
+Grill
+- Baked Chicken Tender
+- Vegetarian Spring Roll
+- Hibachi Beef
+- Hibachi Fried Rice
+- Hibachi Tofu
+- Hibachi Vegetables
+- French Fries
+Made without Gluten/Sante
+- Baked Chicken Parmesan
+- Baked Chicken Tender
+- Baked Tofu
+- Broccoli
+- Garlic Parm Quinoa
+- Gluten Free Pasta
+- Minced Garlic
+- Olive Oil
+- Pasta Primavera
+- Sauteed Mushrooms
+- Spaghetti Sauce
+- Stir Fry Green Bean
+Salad Bar
+- 1000 Island Dressing
+- Baby Corn
+- Balsamic Vinaigrette
+- Blue Cheese Dressing
+- Broccoli
+- Caesar Dressing
+- Shredded Carrot
+- Monterey Jack Cheese
+- Cheese Cubes
+- Cucumber
+- French Dressing
+- Grape Tomato
+- Hard Boiled Eggs
+- Honey Mustard
+- Italian Dressing
+- Lemon Wedge
+- Mandarine Oranges
+- Poppy Seed Dressing
+- Potato Salad
+- Ranch Dressing
+- Raspberry Vinaigrette
+- Red Onion
+- Roasted Soy & Sesame Tofu
+- Romaine Chopped
+- Salad Mix
+- Shiitake Mushrooms
+- Sliced Chicken
+- Water Chestnuts
+Soup
+- Broccoli Cheddar Soup
+- Greek Chicken Orzo
+- Roasted Vegetable Soup",
+12/8/26,"Breakfast
+- Bacon Bits
+- Bacon Slice
+- Baked Oatmeal
+- Peppers and Onions
+- Chicken Sausage Patty
+- Hard Boiled Egg
+- Scrambled Eggs
+- Scrambled Egg Whites
+- Hashbrown
+- Home Fries
+- Tofu Scramble
+- Flour Tortilla
+Dessert
+- Assorted Desserts
+Salad Bar
+- 1000 Island Dressing
+- Baby Corn
+- Balsamic Vinaigrette
+- Blue Cheese Dressing
+- Broccoli
+- Caesar Dressing
+- Shredded Carrot
+- Monterey Jack Cheese
+- Cheese Cubes
+- Cucumber
+- French Dressing
+- Grape Tomato
+- Hard Boiled Eggs
+- Honey Mustard
+- Italian Dressing
+- Lemon Wedge
+- Mandarine Oranges
+- Poppy Seed Dressing
+- Potato Salad
+- Ranch Dressing
+- Raspberry Vinaigrette
+- Red Onion
+- Roasted Soy & Sesame Tofu
+- Romaine Chopped
+- Salad Mix
+- Shiitake Mushrooms
+- Sliced Chicken
+- Water Chestnuts
+Soup
+- Cheese Grits
+- Oatmeal
+Yogurt Bar
+- Applesauce
+- Blueberry Yogurt
+- Cantaloupe
+- Diced Mango
+- Greek Yogurt
+- Green Grapes
+- Overnight Oats
+- Pineapple
+- Red Grapes
+- Vegan Yogurt",,"Action Station
+- Taco Beef
+- Monterey Jack Cheese
+- Chicken Carnitas
+- Flour Tortilla
+- Guacamole
+- Pico De Gallo
+- Refried Beans
+- Shredded Lettuce
+- Sour Cream
+- White Rice
+
+Daily Feature
+- Chicken 'N Biscuits
+- Lonestar Poblano Mac & Cheese
+- Jasmine Sticky Rice
+- Tempeh and Mushroom Fajita
+- Grilled Chicken
+- Braised Cabbage and Fennel
+- Grilled Asparagus
+- Miso Sesame Salmon
+
+Deli
+- Avocado
+- Bacon
+- Banana Pepper
+- Beef Philly Steak
+- Cheddar Slice
+- American Cheese
+- Provolone Cheese
+- Chipotle Mayo
+- Chipotle Wrap
+- Cucumber
+- Spinach Wrap
+- Leaf Lettuce
+- Green Pepper
+- Honey Ham
+- Honey Mustard
+- Italian Dressing
+- Jalapenos
+- Kaiser Roll
+- Mayonaise
+- Mixed Peppers
+- Mustard
+- Pastrami
+- PepperJack
+- Pepperoni
+- Pesto Garlic Wrap
+- Pickles
+- Ranch Dressing
+- Red Onion
+- Red Pepper Hummus
+- Roast Beef
+- Rye Bread
+- Chicken Salad
+- Egg Salad
+- Tuna Salad
+- Hard Salami
+- Sliced Tomato
+- Spinach
+- Tomato Wrap
+- Swiss Slice
+- Turkey
+- Wheat Bread
+- Wheat Wrap
+- White Bread
+- White Wrap
+
+Dessert
+- Assorted Desserts
+
+Grill
+- BarVeQue Philly
+- Chicken Philly Steak
+- French Fries
+
+Made without Gluten/Sante
+- American Cheese
+- Halal Burger
+- Gluten Free Roll
+- Green Chickpea Falafel
+- Provolone Cheese
+- White Rice
+- Roasted Artichoke Hearts
+- Szechuan Chicken Stir Fry
+
+Pizza
+- Pepperoni & Jalapeno Pinza Pizza
+- Cheese Pinza Pizza
+- Pepperoni Pinza Pizza
+
+Salad Bar
+- 1000 Island Dressing
+- Baby Corn
+- Balsamic Vinaigrette
+- Blue Cheese Dressing
+- Broccoli
+- Caesar Dressing
+- Shredded Carrot
+- Monterey Jack Cheese
+- Cheese Cubes
+- Cucumber
+- French Dressing
+- Grape Tomato
+- Hard Boiled Eggs
+- Honey Mustard
+- Italian Dressing
+- Lemon Wedge
+- Mandarine Oranges
+- Poppy Seed Dressing
+- Potato Salad
+- Ranch Dressing
+- Raspberry Vinaigrette
+- Red Onion
+- Roasted Soy & Sesame Tofu
+- Romaine Chopped
+- Salad Mix
+- Shiitake Mushrooms
+- Sliced Chicken
+- Water Chestnuts
+
+Soup
+- Carrot Ginger Soup
+- Chipotle Sweet Potato
+- French Onion Soup","Action Station
+- Bacon Crumbles
+- Baked Tofu
+- BBQ Pulled Pork
+- Blue Cheese Crumbles
+- Broccoli
+- Breaded Chicken
+- Parmesan Cheese
+- Jalapenos
+- Mac and Cheese
+- Scallions
+- Wing Hot Sauce
+Bread Station
+- Dinner Rolls
+- Garlic Bread
+Daily Feature
+- Tequila Lime BarVeCue
+- Black Bean Burger Crunch Wrap
+- Maple Glazed Baby Carrots
+- Cilantro Lime Rice
+- Tequila Lime Chicken
+- Steamed Snap Peas
+Dessert
+- Assorted Desserts
+- Brownie
+- Rocky Road Brownies
+Grill
+- Burger
+- Impossible Burger
+- Grilled Chicken
+- Grilled Cheese Sandwich
+- Red Hot
+- Grilled Portobello Mushroom
+- Steak Cut Fries
+- American Cheese
+- Pepper Jack Cheese
+- Provolone Cheese
+Made without Gluten/Sante
+- Baked Chicken Tender
+- Baked Tofu
+- Broccoli
+- Cajun Baked Cod
+- Shredded Carrot
+- Fajita Peppers and Onions
+- General Tso Sauce
+- Ginger
+- Minced Garlic
+- Olive Oil
+- Sauteed Mushrooms
+- Snap Peas
+- Sriracha Tofu Stir Fry
+- Mashed Potatoes
+Salad Bar
+- 1000 Island Dressing
+- Baby Corn
+- Balsamic Vinaigrette
+- Blue Cheese Dressing
+- Broccoli
+- Caesar Dressing
+- Shredded Carrot
+- Monterey Jack Cheese
+- Cheese Cubes
+- Cucumber
+- French Dressing
+- Grape Tomato
+- Hard Boiled Eggs
+- Honey Mustard
+- Italian Dressing
+- Lemon Wedge
+- Mandarine Oranges
+- Poppy Seed Dressing
+- Potato Salad
+- Ranch Dressing
+- Raspberry Vinaigrette
+- Red Onion
+- Roasted Soy & Sesame Tofu
+- Romaine Chopped
+- Salad Mix
+- Shiitake Mushrooms
+- Sliced Chicken
+- Water Chestnuts
+Soup
+- Three Bean Chili
+- Jerk Chicken Soup
+- Sweet Potato Quinoa Chili",
+12/9/26,"Breakfast
+- Hard Boiled Egg
+- Scrambled Eggs
+- Scrambled Egg Whites
+- Corned Beef Hash
+- Hashbrown
+- Home Fries
+- Pork Sausage Patty
+- Texas French Toast
+- Tofu Scramble
+- Vegan Breakfast Patty
+Dessert
+- Assorted Desserts
+Salad Bar
+- 1000 Island Dressing
+- Bacon Crumble
+- Balsamic Vinaigrette
+- Blue Cheese Dressing
+- Broccoli
+- Caesar Dressing
+- Monterey Jack Cheese
+- Cheese Cubes
+- Cucumber
+- Edamame
+- French Dressing
+- Garbanzo Beans
+- Grape Tomato
+- Green Pepper
+- Hard Boiled Eggs
+- Honey Mustard
+- Italian Dressing
+- Lemon Wedge
+- Poppy Seed Dressing
+- Potato Salad
+- Ranch Dressing
+- Raspberry Vinaigrette
+- Red Onion
+- Red Pepper Hummus
+- Romaine Chopped
+- Salad Mix
+- Macaroni Salad
+- Sliced Chicken
+- Sliced Olives
+Soup
+- Oatmeal
+Yogurt Bar
+- Applesauce
+- Blueberry Yogurt
+- Cantaloupe
+- Diced Mango
+- Greek Yogurt
+- Green Grapes
+- Overnight Oats
+- Pineapple
+- Red Grapes
+- Vegan Yogurt",,"Action Station
+- American Cheese
+- Avocado
+- Baked Tofu
+- Bang Bang
+- Crab Meat
+- Cucumber
+- Jasmine Rice
+- Mango
+- Marinated Shrimp
+- Scallions
+- Sesame Oil
+- Sesame Seeds
+- Shredded Carrots
+- Soy Sauce
+- Yum Yum
+
+Daily Feature
+- Pita Bread
+- Buffalo Fried Brussels
+- Fried Clams
+- Feta Cheese Puffs
+- Greek Chicken Pita
+- Gyro Pita
+- Mozzarella Nugget
+- Basmati Rice
+- Sugar Snap Peas
+
+Deli
+- Avocado
+- Bacon
+- Banana Pepper
+- Beef Philly Steak
+- Cheddar Slice
+- American Cheese
+- Provolone Cheese
+- Chipotle Mayo
+- Chipotle Wrap
+- Cucumber
+- Spinach Wrap
+- Leaf Lettuce
+- Green Pepper
+- Honey Ham
+- Honey Mustard
+- Italian Dressing
+- Jalapenos
+- Kaiser Roll
+- Mayonaise
+- Mixed Peppers
+- Mustard
+- Pastrami
+- Pepper Jack Cheese
+- PepperJack
+- Pepperoni
+- Pesto Garlic Wrap
+- Pickles
+- Ranch Dressing
+- Red Onion
+- Red Pepper Hummus
+- Roast Beef
+- Rye Bread
+- Chicken Salad
+- Egg Salad
+- Tuna Salad
+- Hard Salami
+- Sliced Tomato
+- Spinach
+- Tomato Wrap
+- Swiss Slice
+- Turkey
+- Wheat Bread
+- Wheat Wrap
+- White Bread
+- White Wrap
+
+Dessert
+- Assorted Desserts
+
+Grill
+- Burger
+- Impossible Burger
+- Grilled Chicken
+- Grilled Cheese Sandwich
+- Red Hot
+- Grilled Portobello Mushroom
+- Sidewinder Fries
+
+Made without Gluten/Sante
+- Baked Chicken Tender
+- Baked Tofu
+- Chipotle Mayo
+- Fajita Peppers and Onions
+- Millet
+- New York State Corn
+- Pizza with Asparagus
+- Provolone Cheese
+- Ranch Dressing
+- Brown Rice
+- Tandoori Chicken Thighs
+- Gluten Free Tortilla
+- Vegan Shredded Cheese
+
+Pizza
+- Cheese Pizza
+- Pepperoni Pizza
+- Pizza Supreme
+
+Salad Bar
+- 1000 Island Dressing
+- Bacon Crumble
+- Balsamic Vinaigrette
+- Blue Cheese Dressing
+- Broccoli
+- Caesar Dressing
+- Monterey Jack Cheese
+- Cheese Cubes
+- Cucumber
+- Edamame DH Action
+- Edamame
+- French Dressing
+- Garbanzo Beans
+- Grape Tomato
+- Green Pepper
+- Hard Boiled Eggs
+- Honey Mustard
+- Italian Dressing
+- Lemon Wedge
+- Monterey Jack Cheese
+- Poppy Seed Dressing
+- Potato Salad
+- Ranch Dressing
+- Raspberry Vinaigrette
+- Red Onion
+- Red Pepper Hummus
+- Romaine Chopped
+- Salad Mix
+- Macaroni Salad
+- Sliced Chicken
+- Sliced Olives
+
+Soup
+- Buffalo Chicken Soup
+- Lentil Soup
+- Minestrone Soup","Action Station
+- Alfredo Sauce
+- Alfredo Sauce
+- American Cheese
+- Broccoli
+- Fresh Basil
+- Parmesan Cheese
+- Garlic
+- Garlic Knots
+- Halal Meatball
+- Mixed Bell Peppers
+- Mushrooms
+- Pasta Of the Day
+- Pesto Cream Sauce
+- Salt and Pepper Mix
+- Spaghetti Sauce
+- Spinach
+- Stuffed Pasta
+- Vegan Meatless Ball
+Bread Station
+- Basket Bread
+- Corn Bread
+- Dinner Roll
+- Herb Butter
+- Honey Butter
+Daily Feature
+- Cheesy Cauliflower Bake
+- Pesto Cream Tortellini
+- Broccoli
+- BBQ Creole Shrimp
+- Beef Gravy
+- Green Bean Casserole
+- Jollof Rice
+- Latkes Potato
+- Vegetable Medley
+- Carved Beef with Red Wine Sauce
+- Carved Ham
+- Garlic Mashed Potatoes
+Dessert
+- Assorted Desserts
+Grill
+- Thai Veggie Spring Roll
+- Baked Chicken Tender
+- Vegetarian Spring Roll
+- Burger
+- Impossible Burger
+- Grilled Chicken
+- Colins Hibachi Marinade DH GF
+- Thin French Fry
+- Grilled Cheese Sandwich
+- Hibachi Chicken
+- Hibachi Fried Rice
+- Hibachi Fried Rice
+- Hibachi Shrimp
+- Hibachi Shrimp
+- Hibachi Tofu
+- Hibachi Vegetables
+- Hibachi Vegetables
+- Red Hot
+- Grilled Portobello Mushroom
+- Vegetarian Egg Roll
+Made without Gluten/Sante
+- Baked Chicken Tender
+- Baked Tofu
+- Broccoli
+- Deconstructed Shrimp Spring Roll
+- Honey Roasted Sweet Potato
+- Gluten Free Pasta
+- Minced Garlic
+- Olive Oil
+- Provolone Cheese
+- Confetti Brown Rice
+- Sauteed Mushrooms
+- Spaghetti Sauce
+- Broccoli and Cheese Sauce
+Salad Bar
+- 1000 Island Dressing
+- Bacon Crumble
+- Balsamic Vinaigrette
+- Blue Cheese Dressing
+- Broccoli
+- Caesar Dressing
+- Monterey Jack Cheese
+- Cheese Cubes
+- Cucumber
+- Edamame
+- French Dressing
+- Garbanzo Beans
+- Grape Tomato
+- Green Pepper
+- Hard Boiled Eggs
+- Honey Mustard
+- Italian Dressing
+- Lemon Wedge
+- Poppy Seed Dressing
+- Potato Salad
+- Ranch Dressing
+- Raspberry Vinaigrette
+- Red Onion
+- Red Pepper Hummus
+- Romaine Chopped
+- Salad Mix
+- Macaroni Salad
+- Sliced Chicken
+- Sliced Olives",
+12/10/26,"Breakfast
+- Buttermilk Biscuit
+- Cheese Blintzes
+- Hard Boiled Egg
+- Scrambled Eggs
+- Scrambled Egg Whites
+- Breakfast Ham
+- Hashbrown
+- Home Fries
+- Chicken Sausage
+- Sausage Gravy and Biscuits
+- Tofu Scramble
+Dessert
+- Assorted Desserts
+Salad Bar
+- 1000 Island Dressing
+- Bacon Crumble
+- Balsamic Vinaigrette
+- Blue Cheese Dressing
+- Broccoli
+- Caesar Dressing
+- Monterey Jack Cheese
+- Cheese Cubes
+- Cucumber
+- Edamame
+- French Dressing
+- Garbanzo Beans
+- Grape Tomato
+- Green Pepper
+- Hard Boiled Eggs
+- Honey Mustard
+- Italian Dressing
+- Lemon Wedge
+- Poppy Seed Dressing
+- Potato Salad
+- Ranch Dressing
+- Raspberry Vinaigrette
+- Red Onion
+- Red Pepper Hummus
+- Romaine Chopped
+- Salad Mix
+- Macaroni Salad
+- Sliced Chicken
+- Sliced Olives
+Soup
+- Cream of Wheat
+- Oatmeal
+Yogurt Bar
+- Applesauce
+- Blueberry Yogurt
+- Cantaloupe
+- Diced Mango
+- Greek Yogurt
+- Green Grapes
+- Overnight Oats
+- Pineapple
+- Red Grapes
+- Vegan Yogurt",,"Daily Feature
+- Bok Choy with Shiitaki Mushrooms
+- Coconut Rice
+- Peach Bourbon Glazed Trout
+- Smoked Chicken Wings
+- Garlic Green Beans
+- Grilled Zucchini Parmesan
+- Grilled Chicken
+- Onion Rings
+- Krinkle Cut Fries
+- BarVeQue Philly
+- Fajita Peppers & Onions
+- Grilled Mushrooms
+- Philly Steak
+- Philly Roll
+- Beef Philly Steak
+- Garlic Parm Roasted Potatoes
+- Jasmine Sticky Rice
+- Orange Glazed Pork Shank
+- American Cheese
+- BarveQue Philly
+- Fajita Peppers and Onions
+- Gluten Free Roll
+- Provolone Cheese
+- Sauteed Mushrooms
+- Red Beans & Rice
+- Philly Beef
+- Cheese Pinza Pizza
+- Pepperoni Pinza Pizza
+- Broccoli Alfredo Pinza Pizza
+- Black Bean Soup
+- New England Clam Chowder
+- Tomato Soup
+- Taco Beef
+- Monterey Jack Cheese
+- Chicken Carnitas
+- Flour Tortilla
+- Guacamole
+- Pico De Gallo
+- Refried Beans
+- Shredded Lettuce
+- Sour Cream
+- White Rice
+- Avocado
+- Bacon
+- Banana Pepper
+- Beef Philly Steak
+- Cheddar Slice
+- American Cheese
+- Provolone Cheese
+- Chipotle Mayo
+- Chipotle Wrap
+- Cucumber
+- Spinach Wrap
+- Leaf Lettuce
+- Green Pepper
+- Honey Ham
+- Honey Mustard
+- Italian Dressing
+- Jalapenos
+- Kaiser Roll
+- Mayonaise
+- Mixed Peppers
+- Mustard
+- Pastrami
+- PepperJack
+- Pepperoni
+- Pesto Garlic Wrap
+- Pickles
+- Ranch Dressing
+- Red Onion
+- Red Pepper Hummus
+- Roast Beef
+- Rye Bread
+- Chicken Salad
+- Egg Salad
+- Tuna Salad
+- Hard Salami
+- Sliced Tomato
+- Spinach
+- Tomato Wrap
+- Swiss Slice
+- Turkey
+- Wheat Bread
+- Wheat Wrap
+- White Bread
+- White Wrap
+- Assorted Desserts
+- 1000 Island Dressing
+- Bacon Crumble
+- Balsamic Vinaigrette
+- Blue Cheese Dressing
+- Broccoli
+- Caesar Dressing
+- Monterey Jack Cheese
+- Cheese Cubes
+- Cucumber
+- Edamame
+- French Dressing
+- Garbanzo Beans
+- Grape Tomato
+- Green Pepper
+- Hard Boiled Eggs
+- Honey Mustard
+- Italian Dressing
+- Lemon Wedge
+- Poppy Seed Dressing
+- Potato Salad
+- Ranch Dressing
+- Raspberry Vinaigrette
+- Red Onion
+- Red Pepper Hummus
+- Romaine Chopped
+- Salad Mix
+- Macaroni Salad
+- Sliced Chicken
+- Sliced Olives","Action Station
+- Alfredo Sauce
+- Garlic Knots
+- Halal Meatball
+- Pasta Of the Day
+- Spaghetti Sauce
+- Vegan Meatless Ball
+Bread Station
+- Dinner Roll
+- Corn Bread
+- Honey Butter
+Daily Feature
+- Candied Plantain
+- Pierogies w/ Spinach & Tomatoes
+- Pork Spare Ribs
+- Roasted Vegetable Medley
+- New York State Corn
+- White Rice
+Dessert
+- Assorted Desserts
+Grill
+- Burger
+- Impossible Burger
+- Grilled Chicken
+- Grilled Cheese Sandwich
+- Red Hot
+- Grilled Portobello Mushroom
+- Seashore French Fries
+- Yuca Fries
+- American Cheese
+- Pepper Jack Cheese
+- Provolone Cheese
+Ice Cream Sundae Bar
+- Caramel Sauce
+- Chocolate Syrup
+- Chopped M&M
+- Chopped Peanuts
+- Chopped Reese Cup
+- Chopped Snickers
+- Crumbled Oreo
+Made without Gluten/Sante
+- Baked Chicken Tender
+- Baked Tofu
+- Broccoli
+- Shredded Carrot
+- Fajita Peppers and Onions
+- General Tso Sauce
+- Ginger
+- Minced Garlic
+- Olive Oil
+- Pulled BBQ Pork Sandwich
+- Savory Vegetable Risotto
+- Sauteed Mushrooms
+- Snap Peas
+- Oven Roasted Asparagus
+- Jasmine Sticky Rice
+Salad Bar
+- 1000 Island Dressing
+- Bacon Crumble
+- Balsamic Vinaigrette
+- Blue Cheese Dressing
+- Broccoli
+- Caesar Dressing
+- Monterey Jack Cheese
+- Cheese Cubes
+- Cucumber
+- Edamame
+- French Dressing
+- Garbanzo Beans
+- Grape Tomato
+- Green Pepper
+- Hard Boiled Eggs
+- Honey Mustard
+- Italian Dressing
+- Lemon Wedge
+- Poppy Seed Dressing
+- Potato Salad
+- Ranch Dressing
+- Raspberry Vinaigrette
+- Red Onion
+- Red Pepper Hummus
+- Romaine Chopped
+- Salad Mix
+- Macaroni Salad
+- Sliced Chicken
+- Sliced Olives
+Soup
+- Hungarian Mushroom
+- Beef Chili
+- Tomato Soup",
+12/11/26,"Breakfast
+- Turkey Bacon
+- Breakfast Empanadas
+- Broccoli, Bacon, & Onion Omelet Bake
+- Chorizo Breakfast Sausage Patties
+- Hard Boiled Egg
+- Scrambled Eggs
+- Scrambled Egg Whites
+- Hashbrown
+- Home Fries
+- Tofu Scramble
+Dessert
+- Assorted Desserts
+Salad Bar
+- 1000 Island Dressing
+- Bacon Crumble
+- Balsamic Vinaigrette
+- Blue Cheese Dressing
+- Broccoli
+- Caesar Dressing
+- Monterey Jack Cheese
+- Cheese Cubes
+- Cucumber
+- Edamame
+- French Dressing
+- Garbanzo Beans
+- Grape Tomato
+- Green Pepper
+- Hard Boiled Eggs
+- Honey Mustard
+- Italian Dressing
+- Lemon Wedge
+- Poppy Seed Dressing
+- Potato Salad
+- Ranch Dressing
+- Raspberry Vinaigrette
+- Red Onion
+- Red Pepper Hummus
+- Romaine Chopped
+- Salad Mix
+- Macaroni Salad
+- Sliced Chicken
+- Sliced Olives
+Soup
+- Oatmeal
+Yogurt Bar
+- Applesauce
+- Blueberry Yogurt
+- Cantaloupe
+- Diced Mango
+- Greek Yogurt
+- Green Grapes
+- Overnight Oats
+- Pineapple
+- Red Grapes
+- Vegan Yogurt",,"Action Station
+- American Cheese
+- Taco Beef
+- Monterey Jack Cheese
+- Chicken Carnitas
+- Flour Tortilla
+- Guacamole
+- Pico De Gallo
+- Refried Beans
+- Shredded Lettuce
+- Sour Cream
+- White Rice
+- Lentil Ragu
+- Tartar Sauce
+- Roasted Broccoli
+- Coleslaw
+- Fettucini Alfredo
+- Western NY Fish Fry
+- Peas & Shredded Carrots
+- Avocado
+- Bacon
+- Banana Pepper
+- Beef Philly Steak
+- Cheddar Slice
+- American Cheese
+- Provolone Cheese
+- Chipotle Mayo
+- Chipotle Wrap
+- Cucumber
+- Spinach Wrap
+- Leaf Lettuce
+- Green Pepper
+- Honey Ham
+- Honey Mustard
+- Italian Dressing
+- Jalapenos
+- Kaiser Roll
+- Mayonaise
+- Mixed Peppers
+- Mustard
+- Pastrami
+- Pepper Jack Cheese
+- PepperJack
+- Pepperoni
+- Pesto Garlic Wrap
+- Pickles
+- Ranch Dressing
+- Red Onion
+- Red Pepper Hummus
+- Roast Beef
+- Rye Bread
+- Chicken Salad
+- Egg Salad
+- Tuna Salad
+- Hard Salami
+- Sliced Tomato
+- Spinach
+- Tomato Wrap
+- Swiss Slice
+- Turkey
+- Wheat Bread
+- Wheat Wrap
+- White Bread
+- White Wrap
+- Assorted Desserts
+- Burger
+- Impossible Burger
+- Grilled Chicken
+- Grilled Cheese Sandwich
+- Red Hot
+- Grilled Portobello Mushroom
+- Steak Cut Fries
+- Baked Chicken Tender
+- Baked Tofu
+- Cauliflower Curry
+- Chipotle Mayo
+- Fajita Peppers and Onions
+- Miso Mustard Haddock
+- Sweet Mashed Potato
+- Provolone Cheese
+- Quinoa Pearls
+- Ranch Dressing
+- Brown Rice
+- Gluten Free Tortilla
+- Vegan Shredded Cheese
+- Cheese Pizza
+- Pepperoni Pizza
+- 1000 Island Dressing
+- Bacon Crumble
+- Balsamic Vinaigrette
+- Blue Cheese Dressing
+- Broccoli
+- Caesar Dressing
+- Monterey Jack Cheese
+- Cheese Cubes
+- Cucumber
+- Edamame
+- French Dressing
+- Garbanzo Beans
+- Grape Tomato
+- Green Pepper
+- Hard Boiled Eggs
+- Honey Mustard
+- Italian Dressing
+- Lemon Wedge
+- Monterey Jack Cheese
+- Poppy Seed Dressing
+- Potato Salad
+- Ranch Dressing
+- Raspberry Vinaigrette
+- Red Onion
+- Red Pepper Hummus
+- Romaine Chopped
+- Salad Mix
+- Macaroni Salad
+- Sliced Chicken
+- Sliced Olives
+- Shrimp Sausage Gumbo
+- Tomato Basil Soup
+- White Bean Escarole","Action Station
+- Baked Chicken Thighs
+- Cucumber
+- Falafal
+- Feta Cheese
+- Gyro Meat
+- Katamala Olives
+- Pepperonchini
+- Pickled Red Onion
+- Pita Bread
+- Roasted Tomatoes
+- Romaine
+- Tzatziki Sauce
+Bread Station
+- Garlic Bread Sticks
+Daily Feature
+- Arancini
+- Chicken Cordon Bleu
+- Grilled Chicken
+- Carol's Firecracker Salmon
+- Grilled Asparagus
+- Roasted Zucchini Planks
+- Salt Potatoes
+Dessert
+- Assorted Desserts
+Grill
+- Hibachi Chicken
+- Hibachi Fried Rice
+- Hibachi Tofu
+- Hibachi Vegetables
+- French Fries
+- Vegetarian Egg Roll
+Made without Gluten/Sante
+- Air Fried Fries
+- Baked Chicken Tender
+- Baked Tofu
+- Broccoli
+- Buckwheat
+- Gluten Free Pasta
+- Grilled Zucchini Parmesan
+- Italian Sausage w/Pep & Onions
+- Minced Garlic
+- Olive Oil
+- Sauteed Mushrooms
+- Spaghetti Sauce
+Pizza
+- Cheese Pizza
+- Pepperoni Pizza
+Salad Bar
+- 1000 Island Dressing
+- Bacon Crumble
+- Balsamic Vinaigrette
+- Blue Cheese Dressing
+- Broccoli
+- Caesar Dressing
+- Monterey Jack Cheese
+- Cheese Cubes
+- Cucumber
+- Edamame
+- French Dressing
+- Garbanzo Beans
+- Grape Tomato
+- Green Pepper
+- Hard Boiled Eggs
+- Honey Mustard
+- Italian Dressing
+- Lemon Wedge
+- Poppy Seed Dressing
+- Potato Salad
+- Ranch Dressing
+- Raspberry Vinaigrette
+- Red Onion
+- Red Pepper Hummus
+- Romaine Chopped
+- Salad Mix
+- Macaroni Salad
+- Sliced Chicken
+- Sliced Olives
+Soup
+- Chipotle Sweet Potato
+- Loaded Potato
+- Roasted Red Pepper Gouda Soup","Breakfast
+- Bacon
+- Breakfast Empanadas
+- Chicken Sausage Patty
+- Hard Boiled Egg
+- Scrambled Eggs
+- Potato O'Brien
+- Sausage Gravy and Biscuits
+- Tofu Scramble
+- Hashbrown
+Dessert
+- Assorted Desserts
+Harrison Specials
+- Nutella
+- Green Sprinkles
+- Yellow Sprinkles
+- Chopped Reese's Peanut Butter Cups
+- Chopped Twix
+- Hot Fudge
+- M&M
+- Whipped Cream
+- Waffle Bites"
+12/12/26,"Breakfast
+- Hard Boiled Egg
+- Scrambled Eggs
+- Scrambled Egg Whites
+- Monte Cristo
+- Breakfast Pizza
+- Home Fries
+- Breakfast Sausage Link
+- Turkey Sausage
+- Tofu Scramble
+Dessert
+- Assorted Desserts
+Made without Gluten/Sante
+- Gluten Free Pancakes
+Salad Bar
+- 1000 Island Dressing
+- Bacon Crumble
+- Balsamic Vinaigrette
+- Blue Cheese Dressing
+- Broccoli
+- Caesar Dressing
+- Monterey Jack Cheese
+- Cheese Cubes
+- Cucumber
+- Edamame
+- French Dressing
+- Garbanzo Beans
+- Grape Tomato
+- Green Pepper
+- Hard Boiled Eggs
+- Honey Mustard
+- Italian Dressing
+- Lemon Wedge
+- Poppy Seed Dressing
+- Potato Salad
+- Ranch Dressing
+- Raspberry Vinaigrette
+- Red Onion
+- Red Pepper Hummus
+- Romaine Chopped
+- Salad Mix
+- Macaroni Salad
+- Sliced Chicken
+- Sliced Olives
+Soup
+- Oatmeal
+Yogurt Bar
+- Applesauce
+- Blueberry Yogurt
+- Cantaloupe
+- Diced Mango
+- Greek Yogurt
+- Green Grapes
+- Overnight Oats
+- Pineapple
+- Red Grapes
+- Vegan Yogurt","Action Station
+- American Cheese
+- American Cheese
+- Bacon Crumbles
+- Bell Peppers
+- Broccoli
+- Monterey Jack Cheese
+- Chicken Sausage
+- Egg Whites
+- Eggs
+- Hot Pepper Rings
+- Salt and Pepper Mix
+- Spanish Onion
+
+Breakfast
+- Hard Boiled Egg
+- Scrambled Eggs
+- Scrambled Egg Whites
+- Monte Cristo
+- Home Fries
+- Pork Breakfast Sausage
+- Turkey Breakfast Sausage Links
+- Tofu Scramble
+
+Daily Feature
+- Chicken Wing Ding
+- Spaghetti with Spinach Sauce
+- Arizona Potatoes
+- Roasted Cauliflower
+- Broccoli
+- Stuffed Rigatoni with Sauce
+
+Deli
+- Avocado
+- Bacon
+- Banana Pepper
+- BBQ Chicken Salad
+- Beef Philly Steak
+- Buffalo Chicken Salad
+- Cheddar Slice
+- American Cheese
+- Provolone Cheese
+- Swiss Cheese
+- Chipotle Mayo
+- Chipotle Wrap
+- Cucumber
+- Spinach Wrap
+- Leaf Lettuce
+- Green Pepper
+- Honey Ham
+- Hard Salami
+- Honey Mustard
+- Italian Dressing
+- Jalapenos
+- Kaiser Roll
+- Mayonaise
+- Mixed Peppers
+- Mustard
+- Pastrami
+- Pepper Jack Cheese
+- PepperJack
+- Pepperoni
+- Pesto Garlic Wrap
+- Pickles
+- Ranch Dressing
+- Red Onion
+- Red Pepper Hummus
+- Roast Beef
+- Roll Kaiser NY Deli
+- Rye Bread
+- Chicken Salad
+- Egg Salad
+- Tuna Salad
+- Hard Salami
+- Sliced Tomato
+- Spinach
+- Tomato Wrap
+- Swiss Slice
+- Turkey
+- Wheat Bread
+- Wheat Wrap
+- White Bread
+- White Wrap
+
+Dessert
+- Assorted Desserts
+
+Grill
+- Burger
+- Impossible Burger
+- Grilled Chicken
+- Grilled Cheese Sandwich
+- Red Hot
+- Grilled Portobello Mushroom
+- Twister French Fry
+
+Made without Gluten/Sante
+- Gluten Free Pancakes
+- Pasta with Four Cheese Cream Sauce
+- Baked Potato
+- Provolone Cheese
+- Roast Pork Loin
+- Stuffing
+
+Pizza
+- Breakfast Sausage & Gravy Pizza
+- Cheese Pizza
+- Pepperoni Pizza
+
+Salad Bar
+- 1000 Island Dressing
+- Bacon Crumble
+- Balsamic Vinaigrette
+- Blue Cheese Dressing
+- Broccoli
+- Caesar Dressing
+- Monterey Jack Cheese
+- Cheese Cubes
+- Cucumber
+- Edamame
+- French Dressing
+- Garbanzo Beans
+- Grape Tomato
+- Green Pepper
+- Hard Boiled Eggs
+- Honey Mustard
+- Italian Dressing
+- Lemon Wedge
+- Poppy Seed Dressing
+- Potato Salad
+- Ranch Dressing
+- Raspberry Vinaigrette
+- Red Onion
+- Red Pepper Hummus
+- Romaine Chopped
+- Salad Mix
+- Macaroni Salad
+- Sliced Chicken
+- Sliced Olives
+
+Soup
+- Chipotle Sweet Potato
+- Oatmeal
+- Beef Chili
+- Garden Vegetable Tomato Soup
+
+Yogurt Bar
+- Applesauce
+- Blueberry Yogurt
+- Cantaloupe
+- Diced Mango
+- Greek Yogurt
+- Green Grapes
+- Overnight Oats
+- Pineapple
+- Red Grapes
+- Vegan Yogurt",,"Action Station
+- Alfredo Sauce
+- American Cheese
+- Garlic Knots
+- Halal Meatball
+- Pasta Of the Day
+- Spaghetti Sauce
+- Vegan Meatless Ball
+Bread Station
+- Hawaiian Dinner Rolls
+- Herb Butter
+- Honey Butter
+Daily Feature
+- Black Bean Burger Crunch Wrap
+- Homestyle Chicken and Potato Bowl
+- Maple Sage Roasted Vegetables
+- Mashed Potatoes
+- Roasted Whole Carrots
+- Traditional Stuffing
+- Three Sisters Bean Stew
+Deli
+- Pepper Jack Cheese
+Dessert
+- Assorted Desserts
+Grill
+- Burger
+- Impossible Burger
+- Grilled Chicken
+- Grilled Cheese Sandwich
+- Red Hot
+- Grilled Portobello Mushroom
+- Seasoned Criss Cross Fries
+Made without Gluten/Sante
+- American Cheese
+- Halal Burger
+- Baked Haddock
+- Gluten Free Roll
+- Scalloped Potato
+- Provolone Cheese
+- White Rice
+- Stir Fry Vegetables
+Pizza
+- Cheese Pizza
+- Pepperoni Pizza
+Salad Bar
+- 1000 Island Dressing
+- Bacon Crumble
+- Balsamic Vinaigrette
+- Blue Cheese Dressing
+- Broccoli
+- Caesar Dressing
+- Monterey Jack Cheese
+- Cheese Cubes
+- Cucumber
+- Edamame
+- French Dressing
+- Garbanzo Beans
+- Grape Tomato
+- Green Pepper
+- Hard Boiled Eggs
+- Honey Mustard
+- Italian Dressing
+- Lemon Wedge
+- Poppy Seed Dressing
+- Potato Salad
+- Ranch Dressing
+- Raspberry Vinaigrette
+- Red Onion
+- Red Pepper Hummus
+- Romaine Chopped
+- Salad Mix
+- Macaroni Salad
+- Sliced Chicken
+- Sliced Olives
+Soup
+- Three Bean Chili
+- Chicken Dumpling
+- White Bean Escarole",
+12/13/26,"Breakfast
+- Bacon Slice
+- Belgian Waffle
+- Chicken Sausage Patty
+- Hard Boiled Egg
+- Scrambled Eggs
+- Scrambled Egg Whites
+- French Toast Sticks
+- Breakfast Pizza
+- Home Fried Potatoes
+- Tofu Scramble
+Dessert
+- Assorted Desserts
+Made without Gluten/Sante
+- Belgian Waffle
+Salad Bar
+- 1000 Island Dressing
+- Bacon Crumble
+- Balsamic Vinaigrette
+- Blue Cheese Dressing
+- Broccoli
+- Caesar Dressing
+- Monterey Jack Cheese
+- Cheese Cubes
+- Cucumber
+- Edamame
+- French Dressing
+- Garbanzo Beans
+- Grape Tomato
+- Green Pepper
+- Hard Boiled Eggs
+- Honey Mustard
+- Italian Dressing
+- Lemon Wedge
+- Poppy Seed Dressing
+- Potato Salad
+- Ranch Dressing
+- Raspberry Vinaigrette
+- Red Onion
+- Red Pepper Hummus
+- Romaine Chopped
+- Salad Mix
+- Macaroni Salad
+- Sliced Chicken
+- Sliced Olives
+Soup
+- Oatmeal
+Yogurt Bar
+- Applesauce
+- Blueberry Yogurt
+- Cantaloupe
+- Diced Mango
+- Greek Yogurt
+- Green Grapes
+- Overnight Oats
+- Pineapple
+- Red Grapes
+- Vegan Yogurt","Action Station
+- American Cheese
+- American Cheese
+- Bacon Crumbles
+- Bell Peppers
+- Broccoli
+- Monterey Jack Cheese
+- Chicken Sausage
+- Egg Whites
+- Eggs
+- Hot Pepper Rings
+- Salt and Pepper Mix
+- Spanish Onion
+
+Breakfast
+- Bacon Slice
+- Chicken Sausage Patty
+- Hard Boiled Egg
+- Scrambled Eggs
+- Scrambled Egg Whites
+- French Toast Sticks
+- Home Fries
+- Tofu Scramble
+
+Daily Feature
+- Naan Bread
+- Butter Chicken
+- Edamame Dumplings w/Fresh Vegetables
+- Basmati Rice
+- Roasted Butternut Squash
+
+Deli
+- Avocado
+- Bacon
+- Banana Pepper
+- BBQ Chicken Salad
+- Beef Philly Steak
+- Buffalo Chicken Salad
+- Cheddar Slice
+- American Cheese
+- Provolone Cheese
+- Swiss Cheese
+- Chipotle Mayo
+- Chipotle Wrap
+- Cucumber
+- Spinach Wrap
+- Leaf Lettuce
+- Green Pepper
+- Honey Ham
+- Hard Salami
+- Honey Mustard
+- Italian Dressing
+- Jalapenos
+- Kaiser Roll
+- Mayonaise
+- Mixed Peppers
+- Mustard
+- Pastrami
+- Pepper Jack Cheese
+- PepperJack
+- Pepperoni
+- Pesto Garlic Wrap
+- Pickles
+- Ranch Dressing
+- Red Onion
+- Red Pepper Hummus
+- Roast Beef
+- Roll Kaiser NY Deli
+- Rye Bread
+- Chicken Salad
+- Egg Salad
+- Tuna Salad
+- Hard Salami
+- Sliced Tomato
+- Spinach
+- Tomato Wrap
+- Swiss Slice
+- Turkey
+- Wheat Bread
+- Wheat Wrap
+- White Bread
+- White Wrap
+
+Dessert
+- Assorted Desserts
+
+Grill
+- Burger
+- Impossible Burger
+- Grilled Chicken
+- Grilled Cheese Sandwich
+- Red Hot
+- Grilled Portobello Mushroom
+- Steak Cut Fries
+
+Made without Gluten/Sante
+- Cajun Chicken
+- Chana Masala
+- Belgian Waffle
+- Pizza Florentine
+- Provolone Cheese
+- Roasted Brussel Sprouts
+
+Pizza
+- Bacon Breakfast Pizza
+- Cheese Pizza
+- Pepperoni Pizza
+
+Salad Bar
+- 1000 Island Dressing
+- Bacon Crumble
+- Balsamic Vinaigrette
+- Blue Cheese Dressing
+- Broccoli
+- Caesar Dressing
+- Monterey Jack Cheese
+- Cheese Cubes
+- Cucumber
+- Edamame
+- French Dressing
+- Garbanzo Beans
+- Grape Tomato
+- Green Pepper
+- Hard Boiled Eggs
+- Honey Mustard
+- Italian Dressing
+- Lemon Wedge
+- Poppy Seed Dressing
+- Potato Salad
+- Ranch Dressing
+- Raspberry Vinaigrette
+- Red Onion
+- Red Pepper Hummus
+- Romaine Chopped
+- Salad Mix
+- Macaroni Salad
+- Sliced Chicken
+- Sliced Olives
+
+Soup
+- Three Bean Chili
+- Oatmeal
+- Chicken Chili
+- Tomato & Basil Bisque
+
+Yogurt Bar
+- Applesauce
+- Blueberry Yogurt
+- Cantaloupe
+- Diced Mango
+- Greek Yogurt
+- Green Grapes
+- Overnight Oats
+- Pineapple
+- Red Grapes
+- Vegan Yogurt",,"Action Station
+- Alfredo Sauce
+- American Cheese
+- Garlic Knots
+- Halal Meatball
+- Pasta Of the Day
+- Ziti
+- Spaghetti Sauce
+- Vegan Meatless Ball
+Daily Feature
+- Baked Rigatoni
+- Hot Honey Crispy Chicken
+- Pork Vindaloo
+- Rice Pilaf
+- Sauteed Fresh Spinach
+- Spanakopita in Puff Pastry
+Deli
+- Pepper Jack Cheese
+Dessert
+- Assorted Desserts
+Grill
+- Burger
+- Impossible Burger
+- Grilled Chicken
+- Grilled Cheese Sandwich
+- Grilled Cheese Sandwich
+- Red Hot
+- Grilled Portobello Mushroom
+- Straight Fries
+Ice Cream Sundae Bar
+- Caramel Sauce
+- Chocolate Syrup
+- Chopped M&M
+- Chopped Peanuts
+- Chopped Reese Cup
+- Chopped Snickers
+- Crumbled Oreo
+Made without Gluten/Sante
+- Baked Chicken Tender
+- Baked Tofu
+- Broccoli
+- Broccoli with Garlic & Oil
+- Shredded Carrot
+- Fajita Peppers and Onions
+- General Tso Sauce
+- Ginger
+- Sorghum Jollof
+- Minced Garlic
+- New York State Corn
+- Olive Oil
+- Pasta w/ Vodka Sauce
+- Provolone Cheese
+- Sauteed Mushrooms
+- Sesame Beef With Broccoli
+- Snap Peas
+Salad Bar
+- 1000 Island Dressing
+- Bacon Crumble
+- Balsamic Vinaigrette
+- Blue Cheese Dressing
+- Broccoli
+- Caesar Dressing
+- Monterey Jack Cheese
+- Cheese Cubes
+- Cucumber
+- Edamame
+- French Dressing
+- Garbanzo Beans
+- Grape Tomato
+- Green Pepper
+- Hard Boiled Eggs
+- Honey Mustard
+- Italian Dressing
+- Lemon Wedge
+- Poppy Seed Dressing
+- Potato Salad
+- Ranch Dressing
+- Raspberry Vinaigrette
+- Red Onion
+- Red Pepper Hummus
+- Romaine Chopped
+- Salad Mix
+- Macaroni Salad
+- Sliced Chicken
+- Sliced Olives
+Soup
+- Broccoli Cheddar Soup
+- Carrot Ginger Soup
+- Chicken Noodle Soup",
+12/14/26,"Breakfast
+- Blueberry French Toast Casserole
+- Hard Boiled Egg
+- Scrambled Eggs
+- Scrambled Egg Whites
+- Hash Brown
+- Home Fries
+- Pork Sausage Patty
+- Tofu Scramble
+- Vegan Breakfast Patty
+Dessert
+- Assorted Desserts
+Salad Bar
+- 1000 Island Dressing
+- Bacon Crumble
+- Balsamic Vinaigrette
+- Blue Cheese Dressing
+- Broccoli
+- Caesar Dressing
+- Monterey Jack Cheese
+- Cheese Cubes
+- Cucumber
+- Edamame
+- French Dressing
+- Garbanzo Beans
+- Grape Tomato
+- Green Pepper
+- Hard Boiled Eggs
+- Honey Mustard
+- Italian Dressing
+- Lemon Wedge
+- Poppy Seed Dressing
+- Potato Salad
+- Ranch Dressing
+- Raspberry Vinaigrette
+- Red Onion
+- Red Pepper Hummus
+- Romaine Chopped
+- Salad Mix
+- Macaroni Salad
+- Sliced Chicken
+- Sliced Olives
+Soup
+- Oatmeal
+Yogurt Bar
+- Applesauce
+- Blueberry Yogurt
+- Cantaloupe
+- Diced Mango
+- Greek Yogurt
+- Green Grapes
+- Overnight Oats
+- Pineapple
+- Red Grapes
+- Vegan Yogurt",,"Action Station
+- Taco Beef
+- Monterey Jack Cheese
+- Chicken Carnitas
+- Flour Tortilla
+- Guacamole
+- Pico De Gallo
+- Refried Beans
+- Shredded Lettuce
+- Sour Cream
+- White Rice
+- Dinner Rolls
+- Basket Bread
+- Saucy Chicken Wrap
+- Sauteed Spinach
+- Penne Rustica
+- Rice Pilaf
+- Roasted Butternut Squash
+- Spicy Tofu and Basil
+- Vietnamese Caramelized Catfish
+- Avocado
+- Bacon
+- Banana Pepper
+- Beef Philly Steak
+- Cheddar Slice
+- American Cheese
+- Provolone Cheese
+- Chipotle Mayo
+- Chipotle Wrap
+- Cucumber
+- Spinach Wrap
+- Leaf Lettuce
+- Green Pepper
+- Honey Ham
+- Honey Mustard
+- Italian Dressing
+- Jalapenos
+- Kaiser Roll
+- Mayonaise
+- Mixed Peppers
+- Mustard
+- Pastrami
+- PepperJack
+- Pepperoni
+- Pesto Garlic Wrap
+- Pickles
+- Ranch Dressing
+- Red Onion
+- Red Pepper Hummus
+- Roast Beef
+- Rye Bread
+- Chicken Salad
+- Egg Salad
+- Tuna Salad
+- Hard Salami
+- Sliced Tomato
+- Spinach
+- Tomato Wrap
+- Swiss Slice
+- Turkey
+- Wheat Bread
+- Wheat Wrap
+- White Bread
+- White Wrap
+- Assorted Desserts
+- Burger
+- Impossible Burger
+- Grilled Chicken
+- Grilled Cheese Sandwich
+- Grilled Cheese Sandwich
+- Red Hot
+- Grilled Portobello Mushroom
+- Twister French Fry
+- American Cheese
+- Pepper Jack Cheese
+- Provolone Cheese
+- Baked Chicken Tender
+- Baked Tofu
+- Chipotle Mayo
+- Fajita Peppers and Onions
+- Italian Sausage w/Pep & Onions
+- Oven Roasted Red Potatoes
+- Quinoa Pearls
+- Ranch Dressing
+- Sauteed Squash Medley
+- Gluten Free Tortilla
+- Vegan Shredded Cheese
+- Monterey Jack Cheese
+- California Pizza
+- Cheese Pizza
+- Pepperoni Pizza
+- 1000 Island Dressing
+- Bacon Crumble
+- Balsamic Vinaigrette
+- Blue Cheese Dressing
+- Broccoli
+- Caesar Dressing
+- Monterey Jack Cheese
+- Cheese Cubes
+- Cucumber
+- Edamame
+- French Dressing
+- Garbanzo Beans
+- Grape Tomato
+- Green Pepper
+- Hard Boiled Eggs
+- Honey Mustard
+- Italian Dressing
+- Lemon Wedge
+- Poppy Seed Dressing
+- Potato Salad
+- Ranch Dressing
+- Raspberry Vinaigrette
+- Red Onion
+- Red Pepper Hummus
+- Romaine Chopped
+- Salad Mix
+- Macaroni Salad
+- Sliced Chicken
+- Sliced Olives
+- Buffalo Chicken Soup
+- Chipotle Sweet Potato
+- Tomato","Action Station
+- Egg Omelet Action Station DH
+- Alfredo Sauce
+- Garlic Knots
+- Halal Meatball
+- Pasta Of the Day
+- Spaghetti Sauce
+- Vegan Meatless Ball
+Bread Station
+- Herb Butter
+- Honey Butter
+- Dinner Rolls
+- Basket Bread
+Daily Feature
+- Buffalo Fried Brussels
+- Coleslaw
+- Pulled BBQ Pork Sandwich
+- Roasted Carrots
+- Macaroni Salad
+- Sweet Chili Tofu Veggie Stir Fry
+- Oven Roasted Red Potatoes
+Grill
+- Cheeseburger Quesadilla
+- Grilled Chicken
+- Thin French Fry
+Made without Gluten/Sante
+- Beyond Chili
+- Pasta W/ Garlic Oil and Tomatoes
+- Halal Beef Patty Melt
+- Quinoa Pearls
+- Baked Chicken Tender
+- Baked Tofu
+- Broccoli
+- Gluten Free Pasta
+- Minced Garlic
+- Olive Oil
+- Sauteed Mushrooms
+- Spaghetti Sauce
+Soup
+- Roasted Vegetable Soup
+- Mexican Meatball Soup
+- Minestrone Soup
+Dessert
+- Assorted Desserts
+Salad Bar
+- 1000 Island Dressing
+- Bacon Crumble
+- Balsamic Vinaigrette
+- Blue Cheese Dressing
+- Broccoli
+- Caesar Dressing
+- Monterey Jack Cheese
+- Cheese Cubes
+- Cucumber
+- Edamame
+- French Dressing
+- Garbanzo Beans
+- Grape Tomato
+- Green Pepper
+- Hard Boiled Eggs
+- Honey Mustard
+- Italian Dressing
+- Lemon Wedge
+- Poppy Seed Dressing
+- Potato Salad
+- Ranch Dressing
+- Raspberry Vinaigrette
+- Red Onion
+- Red Pepper Hummus
+- Romaine Chopped
+- Salad Mix
+- Macaroni Salad
+- Sliced Chicken
+- Sliced Olives",
+12/15/26,"Breakfast
+- Bacon Bits
+- Bacon Slice
+- Chicken Sausage Patty
+- Hard Boiled Egg
+- Scrambled Eggs
+- Scrambled Egg Whites
+- Potato O'Brien
+- Hash Brown
+- Tofu Scramble
+- Flour Tortilla
+- Waffle
+Dessert
+- Assorted Desserts
+Salad Bar
+- 1000 Island Dressing
+- Bacon Crumble
+- Balsamic Vinaigrette
+- Blue Cheese Dressing
+- Broccoli
+- Caesar Dressing
+- Monterey Jack Cheese
+- Cheese Cubes
+- Cucumber
+- Edamame
+- French Dressing
+- Garbanzo Beans
+- Grape Tomato
+- Green Pepper
+- Hard Boiled Eggs
+- Honey Mustard
+- Italian Dressing
+- Lemon Wedge
+- Poppy Seed Dressing
+- Potato Salad
+- Ranch Dressing
+- Raspberry Vinaigrette
+- Red Onion
+- Red Pepper Hummus
+- Romaine Chopped
+- Salad Mix
+- Macaroni Salad
+- Sliced Chicken
+- Sliced Olives
+Soup
+- Cheese Grits
+- Oatmeal
+Yogurt Bar
+- Applesauce
+- Blueberry Yogurt
+- Cantaloupe
+- Diced Mango
+- Greek Yogurt
+- Green Grapes
+- Overnight Oats
+- Pineapple
+- Red Grapes
+- Vegan Yogurt",,"Action Station
+- Taco Beef
+- Monterey Jack Cheese
+- Chicken Carnitas
+- Flour Tortilla
+- Guacamole
+- Pico De Gallo
+- Refried Beans
+- Shredded Lettuce
+- Sour Cream
+- White Rice
+- Baked Potato Bar
+- Balsamic Roasted Brussels
+- BBQ Beef Brisket
+- White Rice
+- Macaroni & Beer Cheese
+- Vegan Nuggets
+- Grilled Chicken
+- New York State Corn
+- Avocado
+- Bacon
+- Banana Pepper
+- Beef Philly Steak
+- Cheddar Slice
+- American Cheese
+- Provolone Cheese
+- Chipotle Mayo
+- Chipotle Wrap
+- Cucumber
+- Spinach Wrap
+- Leaf Lettuce
+- Green Pepper
+- Honey Ham
+- Honey Mustard
+- Italian Dressing
+- Jalapenos
+- Kaiser Roll
+- Mayonaise
+- Mixed Peppers
+- Mustard
+- Pastrami
+- PepperJack
+- Pepperoni
+- Pesto Garlic Wrap
+- Pickles
+- Ranch Dressing
+- Red Onion
+- Red Pepper Hummus
+- Roast Beef
+- Rye Bread
+- Chicken Salad
+- Egg Salad
+- Tuna Salad
+- Hard Salami
+- Sliced Tomato
+- Spinach
+- Tomato Wrap
+- Swiss Slice
+- Turkey
+- Wheat Bread
+- Wheat Wrap
+- White Bread
+- White Wrap
+- Assorted Desserts
+- BarVeQue Philly
+- Chicken Philly Steak
+- Krinkle Cut Fries
+- American Cheese
+- Halal Burger
+- Gluten Free Chicken Tenders
+- Pasta Alfredo
+- Gluten Free Roll
+- Sweet Mashed Potato
+- Provolone Cheese
+- Jalapeno & Cheese Pinza Pizza
+- Cheese Pinza Pizza
+- Pepperoni Pinza Pizza
+- 1000 Island Dressing
+- Bacon Crumble
+- Balsamic Vinaigrette
+- Blue Cheese Dressing
+- Broccoli
+- Caesar Dressing
+- Monterey Jack Cheese
+- Cheese Cubes
+- Cucumber
+- Edamame
+- French Dressing
+- Garbanzo Beans
+- Grape Tomato
+- Green Pepper
+- Hard Boiled Eggs
+- Honey Mustard
+- Italian Dressing
+- Lemon Wedge
+- Poppy Seed Dressing
+- Potato Salad
+- Ranch Dressing
+- Raspberry Vinaigrette
+- Red Onion
+- Red Pepper Hummus
+- Romaine Chopped
+- Salad Mix
+- Macaroni Salad
+- Sliced Chicken
+- Sliced Olives","Bread Station
+- Bavarian Pretzel Sticks
+- Cheddar Cheese Sauce
+Daily Feature
+- General Tso's Chicken
+- Lemon Pepper Baked Cod
+- Feta Cheese Puffs
+- White Rice
+- Sauteed Snap Peas
+- Broccoli
+- Teriyaki Tofu & Vegetables
+Grill
+- Steak Cut Fries
+- Grilled Chicken
+- Burger
+- Impossible Burger
+- Grilled Cheese Sandwich
+- Red Hot
+- Grilled Portobello Mushroom
+- Provolone Cheese
+- American Cheese
+- Pepper Jack Cheese
+Made without Gluten/Sante
+- Cajun Chicken
+- Grilled Zucchini Parmesan
+- Yellow Rice
+- Baked Chicken Tender
+- Baked Tofu
+- Broccoli
+- Shredded Carrot
+- Fajita Peppers and Onions
+- General Tso Sauce
+- Ginger
+- Minced Garlic
+- Olive Oil
+- Sauteed Mushrooms
+- Snap Peas
+- Asparagus Scampi Pasta
+Action Station
+- Alfredo Sauce
+- Garlic Knots
+- Halal Meatball
+- Pasta Of the Day
+- Spaghetti Sauce
+- Vegan Meatless Ball
+Dessert
+- Assorted Desserts
+Ice Cream Sundae Bar
+- Acai Sorbet
+- Caramel Sauce
+- Chia Seeds
+- Chopped M&M
+- Chopped Peanuts
+- Chopped Reese Cup
+- Shredded Coconut
+- Crumbled Oreo
+- Dragon Fruit Sorbet
+- Honey
+- Whipped Cream
+Salad Bar
+- 1000 Island Dressing
+- Bacon Crumble
+- Balsamic Vinaigrette
+- Blue Cheese Dressing
+- Broccoli
+- Caesar Dressing
+- Monterey Jack Cheese
+- Cheese Cubes
+- Cucumber
+- Edamame
+- French Dressing
+- Garbanzo Beans
+- Grape Tomato
+- Green Pepper
+- Hard Boiled Eggs
+- Honey Mustard
+- Italian Dressing
+- Lemon Wedge
+- Poppy Seed Dressing
+- Potato Salad
+- Ranch Dressing
+- Raspberry Vinaigrette
+- Red Onion
+- Red Pepper Hummus
+- Romaine Chopped
+- Salad Mix
+- Macaroni Salad
+- Sliced Chicken
+- Sliced Olives",
+12/16/26,"Breakfast
+- Bacon Bits
+- Cheese Blintzes
+- Hard Boiled Egg
+- Scrambled Eggs
+- Scrambled Egg Whites
+- English Muffin
+- Fried Egg Patty
+- Guacamole
+- Breakfast Ham
+- Corned Beef Hash
+- Hash Brown
+- Home Fries
+- Tofu Scramble
+- Wheat Berry Toast
+Deli
+- Beef Philly Steak
+Dessert
+- Assorted Desserts
+Salad Bar
+- Monterey Jack Cheese
+Soup
+- Oatmeal
+Yogurt Bar
+- Applesauce
+- Blueberry Yogurt
+- Cantaloupe
+- Diced Mango
+- Greek Yogurt
+- Green Grapes
+- Overnight Oats
+- Pineapple
+- Red Grapes
+- Vegan Yogurt",,"Daily Feature
+- Huli Huli Chicken
+- Quesabirria Ravioli
+- Red Curry Coconut Shrimp & Pineapple
+- Broccoli
+- Portobello Pizza
+- Basmati Rice
+- Roasted Zucchini Planks
+- Burger
+- Impossible Burger
+- Red Hot
+- Grilled Portobello Mushroom
+- Grilled Cheese Sandwich
+- Grilled Chicken
+- Straight Cut Fries
+- Cheese Pizza
+- Pepperoni Pizza
+- White Garlic Pizza
+- Pasta Marinara
+- Pepper Steak Stir Fry
+- Roasted Butternut Squash
+- Baked Chicken Tender
+- Baked Tofu
+- Chipotle Mayo
+- Fajita Peppers and Onions
+- Ranch Dressing
+- Gluten Free Tortilla
+- Vegan Shredded Cheese
+- Monterey Jack Cheese","Action Station
+- Pasta Bar Action Station DH
+- Cavatappi
+Bread Station
+- Garlic Bread
+Daily Feature
+- Chicken Parmesan
+- Linguine w/ Tomato Sauce
+- Mozzarella Stick
+- Steamed Asparagus
+- Veggie Stuffed Zucchini
+- Grilled Chicken
+- Garlic Green Beans
+Grill
+- Vegetarian Spring Roll
+- Hibachi Fried Rice
+- Hibachi Shrimp
+- Hibachi Tofu
+- Hibachi Vegetables
+Made without Gluten/Sante
+- Chana Masala
+- Mongolian Beef
+- Brown Rice
+- Stir Fry Sesame Broccoli
+- Baked Chicken Tender
+- Baked Tofu
+- Broccoli
+- Gluten Free Pasta
+- Minced Garlic
+- Olive Oil
+- Sauteed Mushrooms
+- Spaghetti Sauce",
+12/17/26,"Breakfast
+- Turkey Bacon
+- Chorizo Breakfast Sausage Patties
+- Hard Boiled Egg
+- Scrambled Eggs
+- Scrambled Egg Whites
+- Philly Steak Scramble
+- Hash Brown
+- Home Fries
+- Tofu Scramble
+Dessert
+- Assorted Desserts
+Soup
+- Cream of Wheat
+- Oatmeal
+Yogurt Bar
+- Applesauce
+- Blueberry Yogurt
+- Cantaloupe
+- Diced Mango
+- Greek Yogurt
+- Green Grapes
+- Overnight Oats
+- Pineapple
+- Red Grapes
+- Vegan Yogurt",,"Daily Feature
+- Broccoli Alfredo
+- Chicken Cordon Bleu
+- Meatball Sub Buffalo Style
+- Meatball Sub Italian
+- Meatless Meatball Sub
+- Oven Roasted Asparagus
+- Arizona Potatoes
+- Roasted Cauliflower
+- Grilled Chicken
+Grill
+- BarVeQue Philly
+- Fajita Peppers & Onions
+- Grilled Mushrooms
+- Onion Rings
+- Philly Steak
+- Philly Roll
+- Battered Fries
+- Queso Cheese Sauce
+- Beef Philly Steak
+Made without Gluten/Sante
+- Garlic Parmesan Chicken
+- Baked Potato
+- Roasted Brussel Sprouts
+- Jasmine Sticky Rice
+Pizza
+- BBQ Chicken Pinza Pizza
+- Cheese Pinza Pizza
+- Pepperoni Pinza Pizza","Bread Station
+- Corn Bread
+- Herb Butter
+- Honey Butter
+Daily Feature
+- Duck Crawfish Gumbo
+- Candied Plantains
+- Collard Greens
+- Mashed Potatoes
+- Mushroom Masala
+- Pork Spare Ribs
+Grill
+- Burger
+- Impossible Burger
+- Grilled Chicken
+- Red Hot
+- Grilled Portobello Mushroom
+- Seashore French Fries
+Made without Gluten/Sante
+- Cauliflower Curry
+- Pasta w/ Vodka Sauce
+- Vietnamese Chicken
+- Jasmine Sticky Rice",
+12/18/26,"Breakfast
+- Apple French Toast Casserole
+- Canadian Bacon
+- Chicken Sausage Patty
+- Hard Boiled Egg
+- Scrambled Eggs
+- Scrambled Egg Whites
+- Hash Brown
+- Home Fries
+- Tofu Scramble
+Dessert
+- Assorted Desserts
+- Assorted Muffins
+Soup
+- Oatmeal
+Yogurt Bar
+- Applesauce
+- Blueberry Yogurt
+- Cantaloupe
+- Diced Mango
+- Greek Yogurt
+- Green Grapes
+- Overnight Oats
+- Pineapple
+- Red Grapes
+- Vegan Yogurt",,"Action Station
+- American Cheese
+- Taco Beef
+- Monterey Jack Cheese
+- Chicken Carnitas
+- Flour Tortilla
+- Guacamole
+- Pico De Gallo
+- Refried Beans
+- Shredded Lettuce
+- Sour Cream
+- White Rice
+Daily Feature
+- Vegetarian Goulash
+- Broccoli and Cheese Sauce
+- Cobb Salad w/ Buffalo Shrimp
+- Crispy Calamari
+- Vegan Butter Chicpeas
+- Peas & Shredded Carrots
+- White Rice
+- Tuscan Chicken
+Deli
+- Avocado
+- Bacon
+- Banana Pepper
+- Beef Philly Steak
+- Cheddar Slice
+- American Cheese
+- Provolone Cheese
+- Chipotle Mayo
+- Chipotle Wrap
+- Cucumber
+- Spinach Wrap
+- Leaf Lettuce
+- Green Pepper
+- Honey Ham
+- Honey Mustard
+- Italian Dressing
+- Jalapenos
+- Kaiser Roll
+- Mayonaise
+- Mixed Peppers
+- Mustard
+- Pastrami
+- Pepper Jack Cheese
+- PepperJack
+- Pepperoni
+- Pesto Garlic Wrap
+- Pickles
+- Ranch Dressing
+- Red Onion
+- Red Pepper Hummus
+- Roast Beef
+- Rye Bread
+- Chicken Salad
+- Egg Salad
+- Tuna Salad
+- Hard Salami
+- Sliced Tomato
+- Spinach
+- Tomato Wrap
+- Swiss Slice
+- Turkey
+- Wheat Bread
+- Wheat Wrap
+- White Bread
+- White Wrap
+Dessert
+- Assorted Desserts
+- Banana Cream Pie
+- Churros
+Grill
+- Burger
+- Impossible Burger
+- Chicken Bacon Ranch Quesadilla
+- Grilled Chicken
+- Grilled Cheese Sandwich
+- Red Hot
+- Grilled Portobello Mushroom
+- French Fries
+Made without Gluten/Sante
+- Baked Chicken Tender
+- Baked Tofu
+- Buckwheat
+- Chipotle Mayo
+- Fajita Peppers and Onions
+- Lemon Garlic Haddock
+- Pasta w/ Pesto Cream Sauce
+- Provolone Cheese
+- Ranch Dressing
+- Gluten Free Tortilla
+- Snow Peas
+- Vegan Shredded Cheese
+Pizza
+- Cheese Pizza
+- Pepperoni Pizza
+- Tomato Basil Pizza
+Salad Bar
+- 1000 Island Dressing
+- Balsamic Vinaigrette
+- Bleu Cheese Crumble
+- Blue Cheese Dressing
+- Broccoli
+- Broccoli Walnut Salad
+- Caesar Dressing
+- Shredded Carrot
+- Cauliflower
+- Cucumber
+- Feta Cheese
+- French Dressing
+- Garbanzo Beans
+- Grape Tomato
+- Green Pepper
+- Guacamole
+- Hard Boiled Eggs
+- Honey Mustard
+- Italian Dressing
+- Lemon Wedge
+- Monterey Jack Cheese
+- Pico De Gallo
+- Poppy Seed Dressing
+- Ranch Dressing
+- Raspberry Vinaigrette
+- Red Onion
+- Red Pepper Hummus
+- Romaine Chopped
+- Salad Mix
+- Black Bean & Corn Salsa
+- Sliced Chicken
+Soup
+- Roasted Red Pepper Gouda Soup
+- Chicken Chili
+- Tomato Basil Soup","Action Station
+- Alfredo Sauce
+- American Cheese
+- Baked Chicken Thighs
+- Cucumber
+- Falafal
+- Feta Cheese
+- Garlic Knots
+- Gyro Meat
+- Halal Meatball
+- Katamala Olives
+- Pasta Of the Day
+- Pepperonchini
+- Pickled Red Onion
+- Pita Bread
+- Roasted Tomatoes
+- Romaine
+- Spaghetti Sauce
+- Tzatziki Sauce
+- Vegan Meatless Ball
+Bread Station
+- Cheesy Bread
+Daily Feature
+- Jamaican Beef Patty
+- Black Bean Burger Crunch Wrap
+- Spaghetti Al Mandolino
+- Green Beans
+- Au Gratin Potato
+- Sauteed Fresh Spinach
+- Smoked Chicken Wings
+Deli
+- Pepper Jack Cheese
+Dessert
+- Sugar Cookie
+- Assorted Desserts
+Grill
+- Burger
+- Impossible Burger
+- Grilled Chicken
+- Grilled Cheese Sandwich
+- Hibachi Chicken
+- Hibachi Fried Rice
+- Hibachi Tofu
+- Hibachi Vegetables
+- Red Hot
+- Grilled Portobello Mushroom
+- French Fries
+- Vegetarian Egg Roll
+Made without Gluten/Sante
+- Baked Chicken Tender
+- Baked Tofu
+- Broccoli
+- Cajun Baked Cod
+- Gluten Free Pasta
+- Minced Garlic
+- Olive Oil
+- Provolone Cheese
+- Sauteed Mushrooms
+- Spaghetti Sauce
+- Stir Fry Sesame Broccoli
+- Sweet Potato Baked
+Pizza
+- Cheese Pizza
+- Pepperoni Pizza
+Salad Bar
+- 1000 Island Dressing
+- Balsamic Vinaigrette
+- Bleu Cheese Crumble
+- Blue Cheese Dressing
+- Broccoli
+- Broccoli Walnut Salad
+- Caesar Dressing
+- Shredded Carrot
+- Cauliflower
+- Cucumber
+- Feta Cheese
+- French Dressing
+- Garbanzo Beans
+- Grape Tomato
+- Green Pepper
+- Guacamole
+- Hard Boiled Eggs
+- Honey Mustard
+- Italian Dressing
+- Lemon Wedge
+- Pico De Gallo
+- Poppy Seed Dressing
+- Ranch Dressing
+- Raspberry Vinaigrette
+- Red Onion
+- Red Pepper Hummus
+- Romaine Chopped
+- Salad Mix
+- Black Bean & Corn Salsa
+- Sliced Chicken
+Soup
+- Chipotle Sweet Potato
+- Lentil
+- Loaded Potato",
+12/19/26,"Breakfast
+- Hard Boiled Egg
+- Scrambled Eggs
+- Scrambled Egg Whites
+- Halal Beef Breakfast Sausage
+- Corned Beef Hash
+- Home Fries
+- Tofu Scramble
+- Vegan Breakfast Patty
+- Waffles w/ Fruit Topping
+Dessert
+- Assorted Desserts
+- Coffee Cake
+Made without Gluten/Sante
+- Gluten Free Pancakes
+Pizza
+- Bacon Breakfast Pizza
+Soup
+- Oatmeal
+Yogurt Bar
+- Applesauce
+- Blueberry Yogurt
+- Cantaloupe
+- Diced Mango
+- Greek Yogurt
+- Green Grapes
+- Overnight Oats
+- Pineapple
+- Red Grapes
+- Vegan Yogurt","Action Station
+- American Cheese
+- American Cheese
+- Bacon Crumbles
+- Bell Peppers
+- Broccoli
+- Monterey Jack Cheese
+- Chicken Sausage
+- Egg Whites
+- Eggs
+- Hot Pepper Rings
+- Salt and Pepper Mix
+- Spanish Onion
+
+Breakfast
+- Hard Boiled Egg
+- Scrambled Eggs
+- Scrambled Egg Whites
+- Halal Beef Breakfast Sausage
+- Tofu Scramble
+
+Daily Feature
+- Marry Me Chicken
+- Ravioli Cheese w/ Marinara
+- Whole Baby Carrots
+- Vegan Smash Taco
+- Zoey's Potato Casserole
+
+Deli
+- Avocado
+- Bacon
+- Banana Pepper
+- BBQ Chicken Salad
+- Beef Philly Steak
+- Buffalo Chicken Salad
+- Cheddar Slice
+- American Cheese
+- Provolone Cheese
+- Swiss Cheese
+- Chipotle Mayo
+- Chipotle Wrap
+- Cucumber
+- Spinach Wrap
+- Leaf Lettuce
+- Green Pepper
+- Honey Ham
+- Hard Salami
+- Honey Mustard
+- Italian Dressing
+- Jalapenos
+- Kaiser Roll
+- Mayonaise
+- Mixed Peppers
+- Mustard
+- Pastrami
+- Pepper Jack Cheese
+- PepperJack
+- Pepperoni
+- Pesto Garlic Wrap
+- Pickles
+- Ranch Dressing
+- Red Onion
+- Red Pepper Hummus
+- Roast Beef
+- Roll Kaiser NY Deli
+- Rye Bread
+- Chicken Salad
+- Egg Salad
+- Tuna Salad
+- Hard Salami
+- Sliced Tomato
+- Spinach
+- Tomato Wrap
+- Swiss Slice
+- Turkey
+- Wheat Bread
+- Wheat Wrap
+- White Bread
+- White Wrap
+
+Dessert
+- Assorted Desserts
+- Marble Madness Coffee Cake
+- Glazed Donut
+
+Grill
+- Burger
+- Impossible Burger
+- Grilled Chicken
+- Grilled Cheese Sandwich
+- Grilled Cheese Sandwich
+- Red Hot
+- Grilled Portobello Mushroom
+- Steak Cut Fries
+
+Made without Gluten/Sante
+- Mac n Cheese
+- New York State Corn
+- Gluten Free Pancakes
+- Provolone Cheese
+- Pulled BBQ Pork Sandwich
+- Roasted Zucchini Planks
+
+Salad Bar
+- 1000 Island Dressing
+- Balsamic Vinaigrette
+- Bleu Cheese Crumble
+- Blue Cheese Dressing
+- Broccoli
+- Broccoli Walnut Salad
+- Caesar Dressing
+- Shredded Carrot
+- Cauliflower
+- Cucumber
+- Feta Cheese
+- French Dressing
+- Garbanzo Beans
+- Grape Tomato
+- Green Pepper
+- Guacamole
+- Hard Boiled Eggs
+- Honey Mustard
+- Italian Dressing
+- Lemon Wedge
+- Pico De Gallo
+- Poppy Seed Dressing
+- Ranch Dressing
+- Raspberry Vinaigrette
+- Red Onion
+- Red Pepper Hummus
+- Romaine Chopped
+- Salad Mix
+- Black Bean & Corn Salsa
+- Sliced Chicken
+
+Soup
+- Oatmeal
+- Greek Chicken Orzo
+- Tomato & Basil Bisque
+- Garden Vegetable Tomato Soup
+
+Yogurt Bar
+- Applesauce
+- Blueberry Yogurt
+- Cantaloupe
+- Diced Mango
+- Greek Yogurt
+- Green Grapes
+- Overnight Oats
+- Pineapple
+- Red Grapes
+- Vegan Yogurt",,"Action Station
+- Alfredo Sauce
+- American Cheese
+- Garlic Knots
+- Halal Meatball
+- Pasta Of the Day
+- Spaghetti Sauce
+- Vegan Meatless Ball
+Bread Station
+- Garlic Knots
+Daily Feature
+- Roasted Broccoli
+- Cheesy Cauliflower Bake
+- Chicken Speedies
+- Fable Carnitas
+- Green Beans
+- Pizza Logs
+- Jasmine Sticky Rice
+- Spanakopita in Puff Pastry
+Deli
+- Pepper Jack Cheese
+Dessert
+- Assorted Desserts
+- Fried Dough
+- Italian Cream Cake
+Grill
+- Burger
+- Impossible Burger
+- Grilled Chicken
+- Grilled Cheese Sandwich
+- Grilled Cheese Sandwich
+- Red Hot
+- Red Hot
+- Grilled Portobello Mushroom
+- Seasoned Criss Cross Fries
+Made without Gluten/Sante
+- American Cheese
+- Baked Chicken Parmesan
+- Halal Burger
+- Gluten Free Roll
+- Pasta Marinara
+- Pineapple Beef Stir Fry
+- Provolone Cheese
+Pizza
+- Cheese Pizza
+- Veggie Pizza
+Salad Bar
+- 1000 Island Dressing
+- Balsamic Vinaigrette
+- Bleu Cheese Crumble
+- Blue Cheese Dressing
+- Broccoli
+- Broccoli Walnut Salad
+- Caesar Dressing
+- Shredded Carrot
+- Cauliflower
+- Cucumber
+- Feta Cheese
+- French Dressing
+- Garbanzo Beans
+- Grape Tomato
+- Green Pepper
+- Guacamole
+- Hard Boiled Eggs
+- Honey Mustard
+- Italian Dressing
+- Lemon Wedge
+- Pico De Gallo
+- Poppy Seed Dressing
+- Ranch Dressing
+- Raspberry Vinaigrette
+- Red Onion
+- Red Pepper Hummus
+- Romaine Chopped
+- Salad Mix
+- Black Bean & Corn Salsa
+- Sliced Chicken
+Soup
+- Chicken Dumpling
+- Tomato
+- White Bean Escarole",
+12/20/26,"Breakfast
+- Turkey Bacon
+- Breakfast Empanadas
+- Hard Boiled Egg
+- Scrambled Eggs
+- Scrambled Egg Whites
+- Breakfast Ham
+- Home Fries
+- Tofu Scramble
+Dessert
+- Assorted Desserts
+- Beignets
+Made without Gluten/Sante
+- Belgian Waffle
+Pizza
+- Breakfast Sausage & Gravy Pizza
+Soup
+- Oatmeal
+Yogurt Bar
+- Applesauce
+- Blueberry Yogurt
+- Cantaloupe
+- Diced Mango
+- Greek Yogurt
+- Green Grapes
+- Overnight Oats
+- Pineapple
+- Red Grapes
+- Vegan Yogurt","Action Station
+- American Cheese
+- American Cheese
+- Bacon Crumbles
+- Bell Peppers
+- Broccoli
+- Monterey Jack Cheese
+- Chicken Sausage
+- Egg Whites
+- Eggs
+- Hot Pepper Rings
+- Salt and Pepper Mix
+- Spanish Onion
+
+Breakfast
+- Hard Boiled Egg
+- Scrambled Eggs
+- Scrambled Egg Whites
+- Tofu Scramble
+
+Daily Feature
+- Mississippi Pot Roast
+- Mujaddara w/Caramelized Onions
+- Jasmine Sticky Rice
+- Roasted Cauliflower
+
+Deli
+- Avocado
+- Bacon
+- Banana Pepper
+- BBQ Chicken Salad
+- Beef Philly Steak
+- Buffalo Chicken Salad
+- Cheddar Slice
+- American Cheese
+- Provolone Cheese
+- Swiss Cheese
+- Chipotle Mayo
+- Chipotle Wrap
+- Cucumber
+- Spinach Wrap
+- Leaf Lettuce
+- Green Pepper
+- Honey Ham
+- Hard Salami
+- Honey Mustard
+- Italian Dressing
+- Jalapenos
+- Kaiser Roll
+- Mayonaise
+- Mixed Peppers
+- Mustard
+- Pastrami
+- Pepper Jack Cheese
+- PepperJack
+- Pepperoni
+- Pesto Garlic Wrap
+- Pickles
+- Ranch Dressing
+- Red Onion
+- Red Pepper Hummus
+- Roast Beef
+- Roll Kaiser NY Deli
+- Rye Bread
+- Chicken Salad
+- Egg Salad
+- Tuna Salad
+- Hard Salami
+- Sliced Tomato
+- Spinach
+- Tomato Wrap
+- Swiss Slice
+- Turkey
+- Wheat Bread
+- Wheat Wrap
+- White Bread
+- White Wrap
+
+Dessert
+- Assorted Desserts
+- Beignets
+
+Grill
+- Burger
+- Impossible Burger
+- Grilled Chicken
+- Grilled Cheese Sandwich
+- Grilled PB and J
+- Red Hot
+- Grilled Portobello Mushroom
+- Buffalo Cauliflower Quesadilla
+- Buffalo Chicken Quesadilla
+- Sweet Potato Fry
+
+Made without Gluten/Sante
+- Carrots with Dill
+- Belgian Waffle
+- Sorghum Jollof
+- Pizza w/Fresh Mozz
+- Baked Potato
+- Provolone Cheese
+- Sesame Beef With Broccoli
+- Snow Peas
+
+Pizza
+- BBQ Chicken Pizza
+- Cheese Pizza
+
+Salad Bar
+- 1000 Island Dressing
+- Balsamic Vinaigrette
+- Bleu Cheese Crumble
+- Blue Cheese Dressing
+- Broccoli
+- Broccoli Walnut Salad
+- Caesar Dressing
+- Shredded Carrot
+- Cauliflower
+- Cucumber
+- Feta Cheese
+- French Dressing
+- Garbanzo Beans
+- Grape Tomato
+- Green Pepper
+- Guacamole
+- Hard Boiled Eggs
+- Honey Mustard
+- Italian Dressing
+- Lemon Wedge
+- Pico De Gallo
+- Poppy Seed Dressing
+- Ranch Dressing
+- Raspberry Vinaigrette
+- Red Onion
+- Red Pepper Hummus
+- Romaine Chopped
+- Salad Mix
+- Black Bean & Corn Salsa
+- Sliced Chicken
+
+Soup
+- Three Bean Chili
+- Oatmeal
+- Hungarian Mushroom
+- Jerk Chicken Soup
+
+Yogurt Bar
+- Applesauce
+- Blueberry Yogurt
+- Cantaloupe
+- Diced Mango
+- Greek Yogurt
+- Green Grapes
+- Overnight Oats
+- Pineapple
+- Red Grapes
+- Vegan Yogurt",,"Action Station
+- Alfredo Sauce
+- American Cheese
+- Garlic Knots
+- Halal Meatball
+- Pasta Of the Day
+- Spaghetti Sauce
+- Vegan Meatless Ball
+Bread Station
+- Dinner Roll
+- Herb Butter
+- Honey Butter
+Daily Feature
+- Balsamic Roasted Brussels
+- Cranberry Pilaf
+- Korean Beef
+- Lonestar Poblano Mac & Cheese
+- Vietnamese Caramelized Catfish
+Deli
+- Pepper Jack Cheese
+Dessert
+- Assorted Desserts
+- Brownie
+Grill
+- Burger
+- Impossible Burger
+- Grilled Chicken
+- Grilled Cheese Sandwich
+- Grilled Cheese
+- Red Hot
+- Grilled Portobello Mushroom
+- French Fried Potatoes
+Ice Cream Sundae Bar
+- Caramel Sauce
+- Chocolate Syrup
+- Chopped M&M
+- Chopped Peanuts
+- Chopped Reese Cup
+- Chopped Snickers
+- Crumbled Oreo
+Made without Gluten/Sante
+- Baked Chicken Tender
+- Baked Tofu
+- Broccoli
+- Shredded Carrot
+- Fajita Peppers and Onions
+- General Tso Sauce
+- Pasta w/ Spinach & Tomatoes
+- Ginger
+- Grilled Zucchini Parmesan
+- Sorghum Jollof
+- Minced Garlic
+- New York State Corn
+- Olive Oil
+- Garlic Smashed Potatoes
+- Provolone Cheese
+- Sauteed Mushrooms
+- Sesame Tempeh & Brocolli
+- Snap Peas
+Salad Bar
+- 1000 Island Dressing
+- Balsamic Vinaigrette
+- Bleu Cheese Crumble
+- Blue Cheese Dressing
+- Broccoli
+- Broccoli Walnut Salad
+- Caesar Dressing
+- Shredded Carrot
+- Cauliflower
+- Cucumber
+- Feta Cheese
+- French Dressing
+- Garbanzo Beans
+- Grape Tomato
+- Green Pepper
+- Guacamole
+- Hard Boiled Eggs
+- Honey Mustard
+- Italian Dressing
+- Lemon Wedge
+- Pico De Gallo
+- Poppy Seed Dressing
+- Ranch Dressing
+- Raspberry Vinaigrette
+- Red Onion
+- Red Pepper Hummus
+- Romaine Chopped
+- Salad Mix
+- Black Bean & Corn Salsa
+- Sliced Chicken
+Soup
+- Roasted Red Pepper Gouda Soup
+- Chicken Noodle Soup
+- Sweet Potato Quinoa Chili",
+12/21/26,,,,,
+12/22/26,,,,,
+12/23/26,,,,,
+12/24/26,,,,,
+12/25/26,,,,,
+12/26/26,,,,,
+12/27/26,,,,,
+12/28/26,,,,,
+12/29/26,,,,,
+12/30/26,,,,,
+12/31/26,,,,,
+1/1/27,,,,,

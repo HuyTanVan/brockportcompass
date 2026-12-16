@@ -39,6 +39,8 @@ third-party listings and are flagged in each record's `notes`.
 | `manual/campus_verification_filled.csv` | Hand-collected hours, prices, accessibility, study spaces, services |
 | `manual/brockport menus - Brockport Dining Hall.csv` | Brockway Hall menu spreadsheet export |
 | `manual/brockport menus - Harrison Dining Hall.csv` | Harrison Dining Hall menu spreadsheet export |
+| `manual/brockport menus - The Square at the Union.csv` | The Square menu spreadsheet export |
+| `manual/brockport menus - TRAX.csv` | TRAX menu spreadsheet export |
 | `processed/locations_verified.json` | OSM records merged with the manual CSV (output of `scripts.apply_manual`); imported by default |
 | `graph/campus_pedestrian.json` | Processed local graph loaded by the A* route API |
 
@@ -118,21 +120,22 @@ docker compose exec backend python -m scripts.import_locations --prune  # upsert
 
 ## Dining menu imports
 
-Export each dining-hall spreadsheet tab as its own CSV. The CSV should have a
-row containing the meal columns (`Breakfast`, `Brunch`, `Lunch`, `Dinner`),
+Export each location's spreadsheet tab as its own CSV. The CSV should have a
+row containing supported meal columns (`Breakfast`, `Brunch`, `Lunch`,
+`Dinner`, `Late Night`),
 with the date in the first column of each data row. Menu cells can contain
 station headings followed by hyphen-prefixed items, as in the spreadsheet.
 The importer stores the heading as the offering's station.
 
 Run the import from the repository root. Each CSV must be mapped to the exact
 name or UUID of its existing `locations` record. The current example exports
-can be imported with:
+for Brockway, Harrison, The Square, and TRAX can be imported with:
 
 ```bash
-docker compose exec backend python -m scripts.import_menus --file "Harrison Dining Hall=/data/manual/brockport menus - Harrison Dining Hall.csv" --file "Brockway Hall (Brockway Dining Hall)=/data/manual/brockport menus - Brockport Dining Hall.csv"
+docker compose exec backend python -m scripts.import_menus --file "Harrison Dining Hall=/data/manual/brockport menus - Harrison Dining Hall.csv" --file "Brockway Hall (Brockway Dining Hall)=/data/manual/brockport menus - Brockport Dining Hall.csv" --file "The Square=/data/manual/brockport menus - The Square at the Union.csv" --file "TRAX=/data/manual/brockport menus - TRAX.csv"
 ```
 
-The importer reuses menu catalog items across dates and dining halls when
+The importer reuses menu catalog items across dates and locations when
 their names differ only by capitalization or whitespace. It keeps station
 offerings and spreadsheet order separate, so the same item can appear at
 different stations during one service. Imports are additive and safe to rerun:
