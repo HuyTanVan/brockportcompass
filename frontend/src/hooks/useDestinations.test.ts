@@ -34,6 +34,12 @@ describe("useDestinations", () => {
     expect(fetchMock.mock.calls[0][0]).toContain("/locations?limit=");
   });
 
+  it("does not fetch when disabled", async () => {
+    renderHook(() => useDestinations(null, false));
+    await new Promise((r) => setTimeout(r, 20));
+    expect(fetchMock).not.toHaveBeenCalled();
+  });
+
   it("queries nearby when an origin is given, ignoring small movements", async () => {
     const start: Coordinates = { latitude: 43.2, longitude: -77.95 };
     const { result, rerender } = renderHook(({ origin }) => useDestinations(origin), {

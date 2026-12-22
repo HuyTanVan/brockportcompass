@@ -1,6 +1,7 @@
 """Load campus graph data and plan walking routes over it."""
 
 import json
+from collections import deque
 from dataclasses import dataclass
 from functools import lru_cache
 from pathlib import Path
@@ -111,24 +112,69 @@ def load_graph(path: Path) -> PedestrianGraph:
     )
 
 
-def _snap_to_node(
+def _snap_candidates(
     graph: PedestrianGraph, latitude: float, longitude: float, endpoint: str
-) -> tuple[Node, float]:
-    node, snap_distance = min(
+) -> list[tuple[Node, float]]:
+    candidates = sorted(
         (
-            (
-                node,
-                distance_meters(latitude, longitude, node.latitude, node.longitude),
-            )
+            (node, distance_meters(latitude, longitude, node.latitude, node.longitude))
             for node in graph.nodes.values()
         ),
         key=lambda item: (item[1], item[0].id),
     )
-    if snap_distance > MAX_SNAP_DISTANCE_METERS:
+    candidates = [
+        candidate
+        for candidate in candidates
+        if candidate[1] <= MAX_SNAP_DISTANCE_METERS
+    ]
+    if not candidates:
         raise EndpointOutsideGraphError(
             f"{endpoint} is more than {MAX_SNAP_DISTANCE_METERS:g} meters from the campus pedestrian network"
         )
-    return node, snap_distance
+    return candidates
+
+
+def _closest_reachable_pair(
+    graph: PedestrianGraph,
+    origin_candidates: list[tuple[Node, float]],
+    destination_candidates: list[tuple[Node, float]],
+) -> tuple[Node, float, Node, float] | None:
+    destination_distances = {node.id: distance for node, distance in destination_candidates}
+    minimum_destination_distance = min(destination_distances.values())
+    best: tuple[float, str, str, Node, float, Node, float] | None = None
+
+    for origin_node, origin_distance in origin_candidates:
+        if best is not None and origin_distance + minimum_destination_distance > best[0]:
+            break
+
+        remaining_destinations = set(destination_distances)
+        visited = {origin_node.id}
+        frontier = deque([origin_node.id])
+        while frontier and remaining_destinations:
+            current_id = frontier.popleft()
+            if current_id in remaining_destinations:
+                remaining_destinations.remove(current_id)
+                destination_distance = destination_distances[current_id]
+                candidate = (
+                    origin_distance + destination_distance,
+                    origin_node.id,
+                    current_id,
+                    origin_node,
+                    origin_distance,
+                    graph.nodes[current_id],
+                    destination_distance,
+                )
+                if best is None or candidate[:3] < best[:3]:
+                    best = candidate
+
+            for neighbor_id in graph.adjacency[current_id]:
+                if neighbor_id not in visited:
+                    visited.add(neighbor_id)
+                    frontier.append(neighbor_id)
+
+    if best is None:
+        return None
+    return best[3], best[4], best[5], best[6]
 
 
 def calculate_route(
@@ -137,14 +183,27 @@ def calculate_route(
     origin: tuple[float, float],
     destination: tuple[float, float],
 ) -> RoutePlan | None:
-    """Route between coordinates, snapping both endpoints to nearby graph nodes."""
-    origin_node, origin_snap_distance = _snap_to_node(graph, *origin, "Origin")
-    destination_node, destination_snap_distance = _snap_to_node(
-        graph, *destination, "Destination"
-    )
+    """Route between coordinates, falling back to reachable nearby graph nodes if needed."""
+    origin_candidates = _snap_candidates(graph, *origin, "Origin")
+    destination_candidates = _snap_candidates(graph, *destination, "Destination")
+    origin_node, origin_snap_distance = origin_candidates[0]
+    destination_node, destination_snap_distance = destination_candidates[0]
     path = astar_shortest_path(graph, origin_node.id, destination_node.id)
     if path is None:
-        return None
+        reachable_pair = _closest_reachable_pair(
+            graph, origin_candidates, destination_candidates
+        )
+        if reachable_pair is None:
+            return None
+        (
+            origin_node,
+            origin_snap_distance,
+            destination_node,
+            destination_snap_distance,
+        ) = reachable_pair
+        path = astar_shortest_path(graph, origin_node.id, destination_node.id)
+        if path is None:
+            return None
 
     coordinates = tuple(
         (graph.nodes[node_id].longitude, graph.nodes[node_id].latitude)

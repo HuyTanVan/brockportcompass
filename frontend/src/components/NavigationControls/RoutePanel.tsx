@@ -35,9 +35,12 @@ export default function RoutePanel({
         <div className="min-w-0">
           <h2 className="text-sm font-semibold text-brand-900">Route to {destination.name}</h2>
           {route && (
-            <p className="mt-1 text-sm text-slate-700" role="status" aria-live="polite">
-              A* walking route · {formatDistance(route.distance_meters)}
-            </p>
+            <>
+              <p className="mt-1 text-sm text-slate-700" role="status" aria-live="polite">
+                A* walking route · {formatDistance(route.distance_meters)}
+              </p>
+              <p className="mt-1 text-xs text-slate-500">Automatically updates as your location changes.</p>
+            </>
           )}
         </div>
         <button

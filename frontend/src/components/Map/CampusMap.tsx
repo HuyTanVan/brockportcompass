@@ -32,6 +32,7 @@ interface CampusMapProps {
   /** Increment to recenter the map on the user's position (or campus if none). */
   recenterToken: number;
   destinations: MapPoint[];
+  destinationLoadError: string | null;
   selectedId: string | null;
   onSelectDestination: (id: string) => void;
   route: WalkingRoute | null;
@@ -74,6 +75,7 @@ export default function CampusMap({
   onPickLocation,
   recenterToken,
   destinations,
+  destinationLoadError,
   selectedId,
   onSelectDestination,
   route,
@@ -334,6 +336,11 @@ export default function CampusMap({
       {loadError && (
         <div className="absolute inset-x-3 top-3 rounded-md bg-red-50 p-3 text-sm text-red-700 shadow">
           The map could not be loaded ({loadError}). Location features still work.
+        </div>
+      )}
+      {destinationLoadError && (
+        <div className="absolute inset-x-3 top-3 rounded-md bg-amber-50 p-3 text-sm text-amber-800 shadow">
+          Some map locations could not be loaded ({destinationLoadError}). Nearby places may still be shown.
         </div>
       )}
     </div>

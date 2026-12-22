@@ -17,7 +17,7 @@ export type DestinationsState =
 /**
  * Loads destinations near `origin` (sorted by distance), or all destinations when there's no origin.
  */
-export function useDestinations(origin: Coordinates | null): DestinationsState {
+export function useDestinations(origin: Coordinates | null, enabled = true): DestinationsState {
   const [state, setState] = useState<DestinationsState>({ status: "loading", items: [] });
   const lastOriginRef = useRef<Coordinates | null>(origin);
   const [queryOrigin, setQueryOrigin] = useState<Coordinates | null>(origin);
@@ -39,6 +39,7 @@ export function useDestinations(origin: Coordinates | null): DestinationsState {
   }, [origin]);
 
   useEffect(() => {
+    if (!enabled) return;
     const controller = new AbortController();
     setState((s) => ({ status: "loading", items: s.items }));
     const load = queryOrigin
@@ -59,7 +60,7 @@ export function useDestinations(origin: Coordinates | null): DestinationsState {
         }));
       });
     return () => controller.abort();
-  }, [queryOrigin]);
+  }, [enabled, queryOrigin]);
 
   return state;
 }
