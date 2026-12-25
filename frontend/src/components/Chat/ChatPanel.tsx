@@ -3,13 +3,22 @@ import { useEffect, useRef, useState, type FormEvent, type KeyboardEvent } from 
 import { MAX_MESSAGE_LENGTH, type ChatState } from "../../hooks/useChat";
 import type { ChatMessage, Constraints } from "../../types/chat";
 import type { Coordinates } from "../../types/location";
+import { SparkleIcon } from "../icons";
 import RecommendationCard from "../RecommendationCard/RecommendationCard";
 
-const EXAMPLES = [
-  "I'm hungry and have $12",
-  "Somewhere for pizza that's open now",
-  "Where can I study?",
+const EXAMPLES: { emoji: string; text: string }[] = [
+  { emoji: "🍔", text: "I'm hungry and have $12" },
+  { emoji: "🍕", text: "Somewhere for pizza that's open now" },
+  { emoji: "📚", text: "Where can I study?" },
 ];
+
+/** A short greeting for the time of day. */
+function greeting(hour = new Date().getHours()): string {
+  if (hour < 5) return "Up late?";
+  if (hour < 12) return "Good morning!";
+  if (hour < 18) return "Good afternoon!";
+  return "Good evening!";
+}
 
 /** Short chips describing what the assistant understood. */
 export function constraintChips(c: Constraints): string[] {
@@ -44,9 +53,9 @@ function Avatar() {
   return (
     <span
       aria-hidden="true"
-      className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-brand-700 text-[11px] font-bold text-gold-300 ring-2 ring-brand-100"
+      className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-brand-600 to-brand-800 text-gold-300 shadow-sm ring-2 ring-brand-100"
     >
-      AI
+      <SparkleIcon />
     </span>
   );
 }
@@ -62,8 +71,8 @@ function SendIcon() {
 function Message({ message, selectedId, onSelect }: { message: ChatMessage; selectedId: string | null; onSelect: (id: string) => void }) {
   if (message.role === "user") {
     return (
-      <li className="ml-10 flex justify-end">
-        <p className="rounded-2xl rounded-br-md bg-brand-700 px-3.5 py-2 text-sm leading-relaxed text-white shadow-sm">
+      <li className="pop-in ml-10 flex justify-end">
+        <p className="rounded-2xl rounded-br-md bg-gradient-to-br from-brand-600 to-brand-700 px-3.5 py-2 text-sm leading-relaxed text-white shadow-sm">
           <span className="sr-only">You: </span>
           {message.text}
         </p>
@@ -73,19 +82,19 @@ function Message({ message, selectedId, onSelect }: { message: ChatMessage; sele
   if (message.role === "error") {
     return (
       <li
-        className="mr-6 flex items-start gap-2 rounded-xl border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-700"
+        className="pop-in mr-6 flex items-start gap-2 rounded-2xl border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-700"
         role="alert"
       >
-        <span aria-hidden="true" className="font-bold">!</span>
+        <span aria-hidden="true">😕</span>
         <span>{message.text}</span>
       </li>
     );
   }
   return (
-    <li className="flex gap-2">
+    <li className="pop-in flex gap-2">
       <Avatar />
       <div className="min-w-0 flex-1 space-y-2">
-        <p className="rounded-2xl rounded-tl-md border border-slate-200 bg-white px-3.5 py-2 text-sm leading-relaxed text-slate-800 shadow-sm">
+        <p className="rounded-2xl rounded-tl-md border border-slate-200 bg-slate-50 px-3.5 py-2 text-sm leading-relaxed text-slate-800 shadow-sm">
           <span className="sr-only">Assistant: </span>
           {message.text}
         </p>
@@ -159,7 +168,7 @@ export default function ChatPanel({ chat, location, selectedId, onSelect }: Chat
   };
 
   return (
-    <section aria-labelledby="chat-heading" className="flex min-h-0 flex-col gap-4">
+    <section aria-labelledby="chat-heading" className="flex min-h-0 flex-col gap-4 rounded-2xl bg-white p-4 shadow-sm ring-1 ring-slate-200">
       <div className="flex items-center justify-between">
         <h2 id="chat-heading" className="text-base font-semibold text-brand-900">
           Ask BrockportAI
@@ -179,26 +188,28 @@ export default function ChatPanel({ chat, location, selectedId, onSelect }: Chat
         <div className="space-y-3">
           <div className="flex gap-2">
             <Avatar />
-            <p className="rounded-2xl rounded-tl-md border border-slate-200 bg-white px-3.5 py-2 text-sm leading-relaxed text-slate-700 shadow-sm">
-              Hi! Say what you need. I'll search the campus places I know about.
+            <p className="rounded-2xl rounded-tl-md border border-slate-200 bg-slate-50 px-3.5 py-2 text-sm leading-relaxed text-slate-700 shadow-sm">
+              <span className="font-semibold text-brand-900">{greeting()} 👋</span>{" "}
+              Tell me what you need, and I'll find a good campus spot for you.
             </p>
           </div>
           {!location && (
-            <p className="rounded-lg border border-amber-200 bg-amber-50 px-3 py-2 text-xs text-amber-800">
+            <p className="rounded-xl border border-amber-200 bg-amber-50 px-3 py-2 text-xs text-amber-800">
               Share your location or pick a spot on the map so I can find places near you.
             </p>
           )}
           <div>
             <p className="mb-1.5 text-[11px] font-semibold uppercase tracking-wider text-slate-400">Try asking</p>
             <ul className="flex flex-wrap gap-2">
-              {EXAMPLES.map((example) => (
-                <li key={example}>
+              {EXAMPLES.map(({ emoji, text }) => (
+                <li key={text}>
                   <button
                     type="button"
-                    onClick={() => submit(example)}
-                    className="rounded-full border border-brand-200 bg-brand-50 px-3 py-1.5 text-xs font-medium text-brand-800 transition hover:border-brand-400 hover:bg-brand-100"
+                    onClick={() => submit(text)}
+                    className="inline-flex items-center gap-1.5 rounded-full border border-brand-200 bg-brand-50 px-3 py-1.5 text-xs font-medium text-brand-800 transition hover:-translate-y-0.5 hover:border-brand-400 hover:bg-brand-100 hover:shadow-sm"
                   >
-                    {example}
+                    <span aria-hidden="true">{emoji}</span>
+                    <span>{text}</span>
                   </button>
                 </li>
               ))}
@@ -211,9 +222,9 @@ export default function ChatPanel({ chat, location, selectedId, onSelect }: Chat
             <Message key={m.id} message={m} selectedId={selectedId} onSelect={onSelect} />
           ))}
           {pending && (
-            <li className="flex gap-2">
+            <li className="pop-in flex gap-2">
               <Avatar />
-              <span className="inline-flex items-center gap-1 rounded-2xl rounded-tl-md border border-slate-200 bg-white px-3.5 py-3 shadow-sm">
+              <span className="inline-flex items-center gap-1 rounded-2xl rounded-tl-md border border-slate-200 bg-slate-50 px-3.5 py-3 shadow-sm">
                 <span className="sr-only">Thinking…</span>
                 {[0, 150, 300].map((delay) => (
                   <span
@@ -234,7 +245,7 @@ export default function ChatPanel({ chat, location, selectedId, onSelect }: Chat
         <label htmlFor="chat-input" className="sr-only">
           Message
         </label>
-        <div className="flex items-end gap-2 rounded-2xl border border-slate-300 bg-white p-1.5 shadow-sm transition focus-within:border-brand-500 focus-within:ring-2 focus-within:ring-brand-100">
+        <div className="flex items-end gap-2 rounded-3xl border border-slate-300 bg-white p-1.5 pl-2 shadow-sm transition focus-within:border-brand-500 focus-within:ring-2 focus-within:ring-brand-100">
           <textarea
             id="chat-input"
             rows={2}
@@ -249,7 +260,7 @@ export default function ChatPanel({ chat, location, selectedId, onSelect }: Chat
             type="submit"
             disabled={pending || !draft.trim()}
             aria-label="Send"
-            className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-brand-700 text-white transition hover:bg-brand-800 disabled:cursor-not-allowed disabled:bg-slate-300"
+            className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-brand-700 text-white shadow-sm transition hover:bg-brand-800 active:scale-90 disabled:cursor-not-allowed disabled:bg-slate-300 disabled:shadow-none"
           >
             <SendIcon />
           </button>

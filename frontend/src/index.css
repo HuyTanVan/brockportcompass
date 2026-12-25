@@ -2,6 +2,7 @@
 
 /* School palette. brand-700 is the official Brockport green (#00533E). */
 @theme {
+  --font-sans: "Inter", "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
   --color-brand-50: #eef7f3;
   --color-brand-100: #d6ece3;
   --color-brand-200: #acd8c6;
@@ -12,8 +13,20 @@
   --color-brand-700: #00533e;
   --color-brand-800: #00402f;
   --color-brand-900: #002e22;
+  --color-gold-100: #fef6dc;
   --color-gold-300: #fcd770;
   --color-gold-400: #f6c343;
+}
+
+html {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Clear, friendly keyboard focus everywhere. */
+:focus-visible {
+  outline: 2px solid var(--color-brand-500);
+  outline-offset: 2px;
 }
 
 @keyframes typing-dot {
@@ -25,8 +38,19 @@
   animation: typing-dot 1.2s infinite ease-in-out;
 }
 
+/* New chat messages and cards slide in softly. */
+@keyframes pop-in {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.pop-in {
+  animation: pop-in 0.25s ease-out both;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .typing-dot { animation: none; opacity: 0.6; }
+  .pop-in { animation: none; }
 }
 
 /* Thin, unobtrusive scrollbars for the sidebar. */

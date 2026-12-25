@@ -9,12 +9,6 @@ vi.mock("../../services/api", () => ({
   listMenuLocations: vi.fn(),
 }));
 
-function localDateKey(date: Date): string {
-  const month = String(date.getMonth() + 1).padStart(2, "0");
-  const day = String(date.getDate()).padStart(2, "0");
-  return `${date.getFullYear()}-${month}-${day}`;
-}
-
 describe("MenuCalendar", () => {
   afterEach(cleanup);
 
@@ -27,7 +21,7 @@ describe("MenuCalendar", () => {
       end_date: endDate,
       days: [
         {
-          service_date: localDateKey(new Date()),
+          service_date: "2026-11-02",
           meals: [
             {
               name: "Lunch",
@@ -45,14 +39,17 @@ describe("MenuCalendar", () => {
     const onClose = vi.fn();
     render(<MenuCalendar onClose={onClose} />);
 
+    fireEvent.click(await screen.findByRole("button", { name: "Monday" }));
     expect(await screen.findByText("Crispy Tofu")).toBeTruthy();
     expect(screen.getByText("Daily Feature")).toBeTruthy();
-    fireEvent.click(screen.getByRole("button", { name: "Close menu calendar" }));
+    fireEvent.click(screen.getByRole("button", { name: "Sunday" }));
+    expect(screen.getByText("No menu is listed for this day.")).toBeTruthy();
+    fireEvent.click(screen.getByRole("button", { name: "Close weekly menu" }));
     expect(onClose).toHaveBeenCalledOnce();
     expect(getMenuCalendar).toHaveBeenCalledWith(
       "hall-1",
-      expect.any(String),
-      expect.any(String),
+      "2026-11-02",
+      "2026-11-08",
       expect.any(AbortSignal),
     );
   });

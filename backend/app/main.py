@@ -3,7 +3,7 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
-from app.api.routes import chat, health, locations, menus, recommendations, routes
+from app.api.routes import chat, events, health, locations, menus, recommendations, routes
 from app.core.config import get_settings
 from app.core.logging import configure_logging
 
@@ -31,6 +31,7 @@ def create_app() -> FastAPI:
     app.include_router(menus.router, prefix=API_PREFIX)
     app.include_router(recommendations.router, prefix=API_PREFIX)
     app.include_router(chat.router, prefix=API_PREFIX)
+    app.include_router(events.router, prefix=API_PREFIX)
     app.include_router(routes.router, prefix=API_PREFIX)
     
     return app

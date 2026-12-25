@@ -1,3 +1,4 @@
+import { WalkIcon } from "../icons";
 import type { RouteState } from "../../hooks/useRoute";
 import type { Coordinates } from "../../types/location";
 
@@ -28,11 +29,15 @@ export default function RoutePanel({
   return (
     <section
       aria-label={`Walking route to ${destination.name}`}
-      className="w-full max-w-sm rounded-xl border border-slate-200 bg-white/95 p-3 shadow-lg backdrop-blur"
+      className="pop-in w-full max-w-sm rounded-2xl border border-slate-200 bg-white/95 p-4 shadow-xl backdrop-blur"
       aria-busy={busy}
     >
       <div className="flex items-start justify-between gap-3">
-        <div className="min-w-0">
+        <div className="flex min-w-0 items-start gap-2.5">
+          <span aria-hidden="true" className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-brand-100 text-brand-700">
+            <WalkIcon className="h-5 w-5" />
+          </span>
+          <div className="min-w-0">
           <h2 className="text-sm font-semibold text-brand-900">Route to {destination.name}</h2>
           {route && (
             <>
@@ -42,12 +47,13 @@ export default function RoutePanel({
               <p className="mt-1 text-xs text-slate-500">Automatically updates as your location changes.</p>
             </>
           )}
+          </div>
         </div>
         <button
           type="button"
           onClick={onFindRoute}
           disabled={!origin || busy}
-          className="shrink-0 rounded-lg bg-brand-700 px-3 py-2 text-sm font-medium text-white transition hover:bg-brand-800 disabled:cursor-not-allowed disabled:opacity-50"
+          className="shrink-0 rounded-full bg-brand-700 px-4 py-2 text-sm font-medium text-white shadow-sm transition hover:bg-brand-800 active:scale-95 disabled:cursor-not-allowed disabled:opacity-50"
         >
           {busy ? "Finding route…" : route ? "Recalculate" : "Find route"}
         </button>
@@ -59,7 +65,7 @@ export default function RoutePanel({
         </p>
       )}
       {state.status === "error" && (
-        <p className="mt-2 rounded-md bg-amber-50 p-2 text-sm text-amber-800" role="alert">
+        <p className="mt-2 rounded-xl bg-amber-50 p-2 text-sm text-amber-800" role="alert">
           {state.message}
         </p>
       )}

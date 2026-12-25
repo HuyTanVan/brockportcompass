@@ -49,6 +49,20 @@ PostGIS computes the distances (`ST_DWithin` + `ST_Distance` on geography). They
 - `docker-compose.yml`: `./data` mounted at `/data` in the backend (`DATA_DIR`), and a separate `brockportai_test` database (`TEST_DATABASE_URL`) so integration tests never touch real data.
 - `requirements.txt`: added GeoAlchemy2 0.16.0.
 
+### Weekly menu (2026-12-24)
+
+- The month calendar is replaced by a fixed Monday to Sunday menu.
+- It always shows the imported week of November 2 to 8, 2026. The dates are in `WEEK` in `MenuCalendar.tsx`.
+- The database and the menu API did not change, so real weekly menus are still possible later.
+
+### Campus events (2026-12-24)
+
+- New Events tab and `GET /api/v1/events`. The data comes from the public Engage feed, with a 15 minute cache in memory. There is no database table.
+- The coordinates in the feed are wrong for some events. The code matches the place text to our `locations` table instead (`PLACE_ALIASES` in `services/events/service.py`).
+- Tower Fine Arts Center was missing, so it is now a row in the manual CSV. Its position is from OpenStreetMap. It is not verified by hand.
+- The list shows events for the next 180 days. The chat cannot answer questions about events yet.
+- The Debug filters panel is removed from the frontend. `POST /api/v1/recommendations` stays.
+
 ## Key decisions
 
 - **OSM as the source, with nothing invented.** No prices, ratings, hours or cuisines are guessed. OSM opening hours are stored verbatim (`{"format": "osm", "raw": "..."}`).

@@ -36,6 +36,7 @@ Thus, the LLM cannot invent a place, a price, opening hours or a route.
 - Share your device location. BrockportAI updates it while you move.
 - If you do not want to share your location, pick a spot on the map.
 - You can stop sharing your location at any time.
+- If your device is outside the campus area, a popup tells you, and BCC does not use that location.
 
 ### Campus map
 - A button moves the map back to your position.
@@ -49,9 +50,14 @@ Thus, the LLM cannot invent a place, a price, opening hours or a route.
 - Filter the list by category (food, library, service and so on)
 - View operation hours, price, wheelchair access, services inside, and etc.
 
+### Campus events
+- Open the **Events** tab to see upcoming public events with the date, the time and the place.
+- Click **Show on map** to see the place of an event and get a walking route to it.
+- The events come from Brockport's public Engage site. BCC reads them again every 15 minutes.
+
 ### Dining hall menus
-- Open the menu calendar to see the menus of the Brockway and Harrison dining halls by date.
-- A green dot marks the dates that have menu data.
+- Open the weekly menu to see a typical Monday to Sunday menu for the Brockway and Harrison dining halls.
+- The menu is fixed. It shows the same week each time.
 
 ## Quick start
 
@@ -72,7 +78,7 @@ docker compose exec backend python -m scripts.import_locations   # once: load th
 - The database uses port 5433, so it does not clash with a local PostgreSQL. To change it: `DB_HOST_PORT=5432 docker compose up`.
 - The backend and frontend reload when you change the code.
 - The backend runs `alembic upgrade head` when it starts. Add each schema change as an Alembic migration.
-- To see dining hall menus, import the menu CSV files (see [data/README.md](data/README.md)). Then use the **Menu calendar** button.
+- To see dining hall menus, import the menu CSV files (see [data/README.md](data/README.md)). Then use the **Weekly menu** button.
 
 ### Chat (LLM) setup
 
@@ -144,6 +150,16 @@ data/                  raw data, processed places and the walking graph (see dat
 evaluation/            test cases for the experiments
 docs/                  design plan, phase logs and other notes
 ```
+
+## Future development
+
+These features are ideas. We have not built them yet.
+
+### Chat questions about events
+
+The app has an events list, but the chat cannot answer questions about events yet, for example "What is on tonight?"
+
+More ideas will come later.
 
 ## Documents
 

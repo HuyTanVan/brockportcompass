@@ -2,9 +2,9 @@
 
 import type { ChatRequest, ChatResponse } from "../types/chat";
 import type { Destination } from "../types/destination";
+import type { CampusEvent } from "../types/event";
 import type { Coordinates } from "../types/location";
 import type { MenuCalendarData, MenuLocation } from "../types/menu";
-import type { RecommendationRequest, RecommendationResponse } from "../types/recommendation";
 import type { RouteRequest, WalkingRoute } from "../types/route";
 
 const API_BASE_URL: string =
@@ -45,18 +45,6 @@ async function request<T>(path: string, init?: RequestInit): Promise<T> {
 
 export function sendChat(body: ChatRequest, signal?: AbortSignal): Promise<ChatResponse> {
   return request<ChatResponse>("/chat", {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify(body),
-    signal,
-  });
-}
-
-export function getRecommendations(
-  body: RecommendationRequest,
-  signal?: AbortSignal,
-): Promise<RecommendationResponse> {
-  return request<RecommendationResponse>("/recommendations", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify(body),
@@ -108,6 +96,10 @@ export function getNearbyLocations(
     limit: String(limit),
   });
   return request<NearbyResponse>(`/locations/nearby?${params}`, { signal });
+}
+
+export function listEvents(signal?: AbortSignal): Promise<CampusEvent[]> {
+  return request<CampusEvent[]>("/events", { signal });
 }
 
 export function listMenuLocations(signal?: AbortSignal): Promise<MenuLocation[]> {

@@ -3143,6 +3143,32 @@
     }
   },
   {
+    "name": "Tower Fine Arts Center",
+    "category": "campus_building",
+    "description": null,
+    "latitude": 43.2138,
+    "longitude": -77.948073,
+    "price_level": null,
+    "opening_hours": null,
+    "attributes": {
+      "notes": "Position from OpenStreetMap. Not checked by hand.",
+      "checked_source": "OpenStreetMap way 569122920"
+    },
+    "source_name": "Manual verification",
+    "source_url": null,
+    "source_ref": "manual:tower-fine-arts-center",
+    "verified_at": null,
+    "provenance": {
+      "verified_fields": [],
+      "missing_fields": [],
+      "manual": {
+        "status": "unverified",
+        "source": "OpenStreetMap way 569122920",
+        "date_checked": null
+      }
+    }
+  },
+  {
     "name": "TRAX",
     "category": "food",
     "description": null,

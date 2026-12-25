@@ -33,7 +33,7 @@ Add a new row at the bottom with `source_ref` left empty. Fill in `name`, `categ
 
 Known gaps (in OSM but not under a tag the import uses, or not mapped at all):
 
-- Tower Fine Arts Center, Vanderhoof Hall, Albert W. Brown Building, Student Townhomes
+- Vanderhoof Hall, Albert W. Brown Building, Student Townhomes
 - Food and coffee spots inside Seymour College Union or other buildings (OSM maps only Brockway and Harrison dining halls)
 - Study spaces other than Drake Memorial Library (lounges, labs, union seating)
 

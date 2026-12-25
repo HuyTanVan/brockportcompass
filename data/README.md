@@ -142,7 +142,9 @@ supplied; typos, abbreviations, and suffixes such as `DH` or `V` are not
 guessed or merged.
 Nutrition, allergen, and dietary values are not inferred from those suffixes.
 
-The calendar reads menu locations from `GET /api/v1/menus/locations` and
+The app shows one fixed week (November 2 to 8, 2026) as the Monday to Sunday menu.
+To use a different week, change `WEEK` in `frontend/src/components/MenuCalendar/MenuCalendar.tsx`.
+The weekly menu reads menu locations from `GET /api/v1/menus/locations` and
 date-bounded menus from `GET /api/v1/menus/{location_id}?start_date=YYYY-MM-DD&end_date=YYYY-MM-DD`.
 
 The public Overpass server is often at capacity (HTTP 502/504). The script retries with

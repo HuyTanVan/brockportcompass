@@ -1,21 +1,22 @@
-import { useCallback, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 
 import ChatPanel from "./components/Chat/ChatPanel";
-import DebugFiltersPanel from "./components/DebugFilters/DebugFiltersPanel";
-
+import EventList from "./components/Events/EventList";
 import LocationPanel from "./components/LocationPermission/LocationPanel";
+import OutOfRangeDialog from "./components/LocationPermission/OutOfRangeDialog";
 import CampusMap, { type MapPoint } from "./components/Map/CampusMap";
+import { isInCampusRange } from "./components/Map/mapConfig";
 import MenuCalendar from "./components/MenuCalendar/MenuCalendar";
 import RecenterButton from "./components/NavigationControls/RecenterButton";
 import RoutePanel from "./components/NavigationControls/RoutePanel";
 import DestinationList from "./components/RecommendationCard/DestinationList";
+import { CalendarIcon, SparkleIcon, PinIcon } from "./components/icons";
 import StatusBadge from "./components/StatusBadge";
 import { useChat } from "./hooks/useChat";
 import { useDestinations } from "./hooks/useDestinations";
 import { useGeolocation } from "./hooks/useGeolocation";
 import { useRoute } from "./hooks/useRoute";
 import type { Coordinates, UserPosition } from "./types/location";
-import type { RecommendationResponse } from "./types/recommendation";
 
 export default function App() {
   const gps = useGeolocation();
@@ -24,40 +25,35 @@ export default function App() {
   const [recenterToken, setRecenterToken] = useState(0);
 
   // GPS wins while it's active; otherwise fall back to a manually picked spot.
-  const position = gps.position ?? manualPosition;
+  // A GPS position outside the campus range is never used.
+  const gpsOutOfRange = gps.position !== null && !isInCampusRange(gps.position);
+  const position = gpsOutOfRange ? null : gps.position ?? manualPosition;
+  const [outOfRangeOpen, setOutOfRangeOpen] = useState(false);
   const destinations = useDestinations(position);
   const allDestinations = useDestinations(null, position !== null);
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const route = useRoute(position);
   const chat = useChat();
-  const [tab, setTab] = useState<"chat" | "nearby">("chat");
+  const [tab, setTab] = useState<"chat" | "nearby" | "events">("chat");
   const [menuCalendarOpen, setMenuCalendarOpen] = useState(false);
-  const [debugOpen, setDebugOpen] = useState(false);
-  const [debugResults, setDebugResults] = useState<RecommendationResponse | null>(null);
 
   // Keep the sidebar's nearby query separate from the complete set of map markers.
   const chatPoints = useMemo<MapPoint[]>(
     () => chat.latestRecommendations.map((r) => ({ ...r, id: r.location_id })),
     [chat.latestRecommendations],
   );
-  const debugPoints = useMemo<MapPoint[]>(
-    () => (debugResults?.recommendations ?? []).map((r) => ({ ...r, id: r.location_id })),
-    [debugResults],
-  );
-  const recommendationPoints: MapPoint[] = debugOpen && debugResults
-    ? debugPoints
-    : tab === "chat" && chatPoints.length > 0 ? chatPoints : [];
+  const showChatPoints = tab === "chat";
   const mapPoints = useMemo(() => {
     const points: MapPoint[] = [
       ...(position && allDestinations.status === "loaded" ? allDestinations.items : destinations.items),
     ];
-    for (const point of recommendationPoints) {
+    for (const point of showChatPoints ? chatPoints : []) {
       const index = points.findIndex((destination) => destination.id === point.id);
       if (index === -1) points.push(point);
       else points[index] = point;
     }
     return points;
-  }, [allDestinations.items, allDestinations.status, destinations.items, position, recommendationPoints]);
+  }, [allDestinations.items, allDestinations.status, destinations.items, position, showChatPoints, chatPoints]);
   const selectedDestination = mapPoints.find((point) => point.id === selectedId) ?? null;
 
   const toggleSelected = useCallback(
@@ -74,6 +70,15 @@ export default function App() {
     },
     [route.clear],
   );
+
+  // Stop sharing and tell the user as soon as the device is outside the campus range.
+  useEffect(() => {
+    if (!gpsOutOfRange) return;
+    route.clear();
+    gps.stop();
+    setOutOfRangeOpen(true);
+  }, [gpsOutOfRange, gps.stop, route.clear]);
+  const closeOutOfRange = useCallback(() => setOutOfRangeOpen(false), []);
 
   const useGps = useCallback(() => {
     route.resetOrigin();
@@ -93,12 +98,12 @@ export default function App() {
   );
 
   return (
-    <div className="flex h-dvh flex-col bg-slate-100 text-slate-900">
-      <header className="relative flex items-center justify-between bg-brand-700 px-4 py-3 text-white shadow-md">
+    <div className="flex h-dvh flex-col bg-slate-100 font-sans text-slate-900">
+      <header className="relative z-20 flex items-center justify-between bg-gradient-to-r from-brand-800 via-brand-700 to-brand-600 px-4 py-3 text-white shadow-md">
         <div className="flex items-center gap-3">
           <span
             aria-hidden="true"
-            className="flex h-9 w-9 items-center justify-center rounded-xl bg-white/10 text-lg font-extrabold text-gold-300 ring-1 ring-white/25"
+            className="flex h-10 w-10 items-center justify-center rounded-2xl bg-gold-400 text-lg font-extrabold text-brand-900 shadow-sm ring-2 ring-white/30"
           >
             B
           </span>
@@ -110,24 +115,12 @@ export default function App() {
         <div className="flex items-center gap-2">
           <button
             type="button"
-            className="rounded-lg bg-white/10 px-3 py-1.5 text-sm font-medium text-white ring-1 ring-white/25 transition hover:bg-white/20"
-            onClick={() => {
-              setDebugResults(null);
-              setSelectedId(null);
-              route.clear();
-              setDebugOpen(true);
-            }}
-          >
-            <span className="hidden sm:inline">Debug filters</span>
-            <span className="sm:hidden">Debug</span>
-          </button>
-          <button
-            type="button"
-            className="rounded-lg bg-white/10 px-3 py-1.5 text-sm font-medium text-white ring-1 ring-white/25 transition hover:bg-white/20"
+            className="inline-flex items-center gap-1.5 rounded-full bg-white/10 px-3 py-1.5 text-sm font-medium text-white ring-1 ring-white/25 transition hover:bg-white/20 active:scale-95"
             aria-haspopup="dialog"
             onClick={() => setMenuCalendarOpen(true)}
           >
-            <span className="hidden sm:inline">Menu calendar</span>
+            <CalendarIcon />
+            <span className="hidden sm:inline">Weekly menu</span>
             <span className="sm:hidden">Menus</span>
           </button>
           <StatusBadge />
@@ -136,7 +129,7 @@ export default function App() {
       </header>
 
       <div className="flex min-h-0 flex-1 flex-col md:flex-row">
-        <aside className="scroll-thin order-2 max-h-[45dvh] overflow-y-auto border-t border-slate-200 bg-white p-4 shadow-[4px_0_12px_-6px_rgba(0,0,0,0.12)] md:order-1 md:max-h-none md:w-[26rem] md:border-r md:border-t-0">
+        <aside className="scroll-thin relative z-10 order-2 max-h-[45dvh] space-y-4 overflow-y-auto border-t border-slate-200 bg-gradient-to-b from-brand-50/70 to-white p-4 shadow-[4px_0_16px_-6px_rgba(0,0,0,0.15)] md:order-1 md:max-h-none md:w-[26rem] md:border-r md:border-t-0">
           <LocationPanel
             gpsStatus={gps.status}
             gpsError={gps.error}
@@ -153,9 +146,8 @@ export default function App() {
               setManualPosition(null);
             }}
           />
-          <hr className="my-5 border-slate-200" />
-          <div role="tablist" aria-label="Sidebar" className="mb-4 flex gap-1 rounded-xl bg-brand-50 p-1 text-sm ring-1 ring-brand-100">
-            {(["chat", "nearby"] as const).map((t) => (
+          <div role="tablist" aria-label="Sidebar" className="flex gap-1 rounded-full bg-white p-1 text-sm shadow-sm ring-1 ring-slate-200">
+            {(["chat", "nearby", "events"] as const).map((t) => (
               <button
                 key={t}
                 type="button"
@@ -168,9 +160,10 @@ export default function App() {
                   setSelectedId(null);
                   route.clear();
                 }}
-                className={`flex-1 rounded-lg px-2 py-1.5 font-medium transition ${tab === t ? "bg-brand-700 text-white shadow-sm" : "text-brand-800 hover:bg-brand-100"}`}
+                className={`inline-flex flex-1 items-center justify-center gap-1.5 rounded-full px-2 py-2 font-medium transition ${tab === t ? "bg-brand-700 text-white shadow" : "text-brand-800 hover:bg-brand-50"}`}
               >
-                {t === "chat" ? "Chat" : "Nearby"}
+                {t === "chat" ? <SparkleIcon /> : t === "nearby" ? <PinIcon /> : <CalendarIcon />}
+                <span>{t === "chat" ? "Chat" : t === "nearby" ? "Nearby" : "Events"}</span>
               </button>
             ))}
           </div>
@@ -179,6 +172,9 @@ export default function App() {
           </div>
           <div role="tabpanel" id="panel-nearby" aria-labelledby="tab-nearby" hidden={tab !== "nearby"}>
             <DestinationList state={destinations} selectedId={selectedId} onSelect={toggleSelected} />
+          </div>
+          <div role="tabpanel" id="panel-events" aria-labelledby="tab-events" hidden={tab !== "events"}>
+            {tab === "events" && <EventList onShowOnMap={selectDestination} />}
           </div>
         </aside>
 
@@ -218,16 +214,16 @@ export default function App() {
           </div>
         </main>
       </div>
-      {menuCalendarOpen && <MenuCalendar onClose={() => setMenuCalendarOpen(false)} />}
-      {debugOpen && (
-        <DebugFiltersPanel
-          location={position}
-          selectedId={selectedId}
-          onSelect={toggleSelected}
-          onClose={() => setDebugOpen(false)}
-          onResults={setDebugResults}
+      {outOfRangeOpen && (
+        <OutOfRangeDialog
+          onPickOnMap={() => {
+            closeOutOfRange();
+            setPickingLocation(true);
+          }}
+          onClose={closeOutOfRange}
         />
       )}
+      {menuCalendarOpen && <MenuCalendar onClose={() => setMenuCalendarOpen(false)} />}
     </div>
   );
 }

@@ -22,6 +22,11 @@ denied permission without crashing.
   - `NavigationControls/RecenterButton.tsx`, `StatusBadge.tsx`.
 - Types in `types/location.ts`; test helper `test/fakeGeolocation.ts`.
 
+### Campus range check (2026-12-24)
+
+- The app uses a device location only if it is inside `MAP_BOUNDS`. Outside it, location sharing stops and a popup offers "Pick on map".
+- The "Location details" section (source, coordinates, accuracy) is removed from the location panel.
+
 ## Key decisions
 
 - Location is only requested on user action, never on page load.

@@ -1,5 +1,6 @@
 import { useMemo, useState } from "react";
 
+import { categoryEmoji } from "../icons";
 import type { DestinationsState } from "../../hooks/useDestinations";
 import type { Destination } from "../../types/destination";
 
@@ -32,23 +33,35 @@ function DestinationItem({
   return (
     <li>
       <article
-        className={`rounded-xl border p-3 text-sm shadow-sm transition ${selected ? "border-brand-600 bg-brand-50 ring-2 ring-brand-200" : "border-slate-200 bg-white hover:border-brand-300"}`}
+        className={`pop-in rounded-2xl border p-3 text-sm shadow-sm transition ${selected ? "border-brand-600 bg-brand-50 ring-2 ring-brand-200" : "border-slate-200 bg-white hover:-translate-y-0.5 hover:border-brand-300 hover:shadow-md"}`}
       >
         <button type="button" onClick={onSelect} className="block w-full text-left" aria-pressed={selected}>
-          <div className="flex items-start justify-between gap-2">
-            <h3 className="font-medium">{d.name}</h3>
-            {d.distance_meters != null && (
-              <span className="shrink-0 text-xs text-slate-500">{formatDistance(d.distance_meters)}</span>
-            )}
+          <div className="flex items-start gap-3">
+            <span
+              aria-hidden="true"
+              className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-brand-50 text-lg ring-1 ring-brand-100"
+            >
+              {categoryEmoji(d.attributes.amenity ?? d.category)}
+            </span>
+            <div className="min-w-0 flex-1">
+              <div className="flex items-start justify-between gap-2">
+                <h3 className="font-semibold text-slate-900">{d.name}</h3>
+                {d.distance_meters != null && (
+                  <span className="shrink-0 rounded-full bg-slate-100 px-2 py-0.5 text-xs text-slate-600">
+                    {formatDistance(d.distance_meters)}
+                  </span>
+                )}
+              </div>
+              <p className="mt-0.5 text-xs capitalize text-slate-500">
+                {label(d.attributes.amenity ?? d.category)}
+                {cuisine && cuisine.length > 0 && ` · ${cuisine.map(label).join(", ")}`}
+              </p>
+            </div>
           </div>
-          <p className="mt-0.5 text-xs capitalize text-slate-500">
-            {label(d.attributes.amenity ?? d.category)}
-            {cuisine && cuisine.length > 0 && ` · ${cuisine.map(label).join(", ")}`}
-          </p>
         </button>
 
         {selected && (
-          <dl className="mt-2 grid grid-cols-[auto_1fr] gap-x-3 gap-y-1 text-xs">
+          <dl className="mt-3 grid grid-cols-[auto_1fr] gap-x-3 gap-y-1 rounded-xl bg-white/70 p-2.5 text-xs ring-1 ring-slate-100">
             <dt className="text-slate-500">Hours</dt>
             <dd>{d.opening_hours?.raw ?? <span className="italic text-slate-500">Unknown</span>}</dd>
             <dt className="text-slate-500">Price</dt>
@@ -109,9 +122,9 @@ function DestinationItem({
 
         <p className="mt-2">
           {d.verified ? (
-            <span className="rounded bg-green-100 px-1.5 py-0.5 text-xs text-green-800">Verified</span>
+            <span className="rounded-full bg-green-100 px-2 py-0.5 text-xs text-green-800">Verified</span>
           ) : (
-            <span className="rounded bg-amber-100 px-1.5 py-0.5 text-xs text-amber-800">
+            <span className="rounded-full bg-amber-100 px-2 py-0.5 text-xs text-amber-800">
               Unverified · from {d.source_name}
             </span>
           )}
@@ -147,7 +160,7 @@ function CategoryFilter({
         type="button"
         onClick={() => onChange(key)}
         aria-pressed={on}
-        className={`shrink-0 rounded-full border px-2.5 py-0.5 text-xs capitalize transition ${on ? "border-brand-600 bg-brand-600 text-white" : "border-slate-300 bg-white text-slate-700 hover:border-brand-300"}`}
+        className={`shrink-0 rounded-full border px-3 py-1 text-xs capitalize transition ${on ? "border-brand-600 bg-brand-600 text-white shadow-sm" : "border-slate-200 bg-white text-slate-700 hover:border-brand-300 hover:bg-brand-50"}`}
       >
         {text} <span className={on ? "text-brand-100" : "text-slate-400"}>{count}</span>
       </button>
@@ -170,7 +183,7 @@ export default function DestinationList({ state, selectedId, onSelect }: Destina
   const shown = active === null ? state.items : state.items.filter((d) => d.category === active);
 
   return (
-    <section aria-labelledby="destinations-heading" className="space-y-3">
+    <section aria-labelledby="destinations-heading" className="space-y-3 rounded-2xl bg-white p-4 shadow-sm ring-1 ring-slate-200">
       <div className="flex items-baseline justify-between">
         <h2 id="destinations-heading" className="text-base font-semibold text-brand-900">
           {heading}
@@ -183,15 +196,15 @@ export default function DestinationList({ state, selectedId, onSelect }: Destina
       </div>
 
       {state.status === "loading" && state.items.length === 0 && (
-        <p className="text-sm text-slate-500">Loading places…</p>
+        <p className="animate-pulse text-sm text-slate-500">Loading places…</p>
       )}
       {state.status === "error" && (
-        <p className="rounded-md bg-red-50 p-3 text-sm text-red-700" role="alert">
+        <p className="rounded-xl bg-red-50 p-3 text-sm text-red-700" role="alert">
           Couldn't load places: {state.message}
         </p>
       )}
       {state.status === "loaded" && state.items.length === 0 && (
-        <p className="rounded-md bg-slate-100 p-3 text-sm text-slate-600">
+        <p className="rounded-xl bg-slate-50 p-3 text-sm text-slate-600">
           {state.mode === "nearby"
             ? "No places in the database within 2 km of this location."
             : "No places in the database yet. Import data with the steps in the README."}
