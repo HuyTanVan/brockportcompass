@@ -20,6 +20,7 @@ Results go to evaluation/results/<prompt version>-<model>-<time>.json and a .md 
 """
 
 import argparse
+import csv
 import json
 import os
 import sys
@@ -190,13 +191,14 @@ def summarize(rows: list[dict[str, Any]], meta: dict[str, Any]) -> str:
         oks = per_field[field]
         lines.append(f"| {field} | {_pct(sum(oks), len(oks))} |")
 
-    lines += ["", "| Tag | Passed |", "| --- | --- |"]
-    per_tag: dict[str, list[bool]] = defaultdict(list)
+    # Category is the case id without its number: "food-05" -> "food".
+    lines += ["", "| Category | Passed |", "| --- | --- |"]
+    per_category: dict[str, list[bool]] = defaultdict(list)
     for r in rows:
-        for tag in r["tags"]:
-            per_tag[tag].append(r["passed"])
-    for tag in sorted(per_tag):
-        lines.append(f"| {tag} | {_pct(sum(per_tag[tag]), len(per_tag[tag]))} |")
+        per_category[r["id"].rsplit("-", 1)[0]].append(r["passed"])
+    for category in sorted(per_category):
+        oks = per_category[category]
+        lines.append(f"| {category} | {_pct(sum(oks), len(oks))} |")
 
     failures = [r for r in rows if not r["passed"]]
     if failures:
@@ -209,6 +211,23 @@ def summarize(rows: list[dict[str, Any]], meta: dict[str, Any]) -> str:
             label = ", ".join(wrong) + (f" (unsupported: {', '.join(r['unsupported'])})" if r["unsupported"] else "")
             lines.append(f"| {r['id']} | {r['message']} | {label} | `{got}` |")
     return "\n".join(lines) + "\n"
+
+
+def _extracted(predicted: dict[str, Any]) -> dict[str, Any]:
+    """Only the entities the model filled: drop null, "unknown", false and empty lists."""
+    return {k: v for k, v in predicted.items() if v not in (None, "unknown", False, [])}
+
+
+def write_csv(rows: list[dict[str, Any]], path: Path) -> None:
+    """One line per run: input, model output, expected output, PASS/FAIL. Last line is the total."""
+    with path.open("w", newline="", encoding="utf-8-sig") as f:  # -sig so Excel reads UTF-8
+        writer = csv.writer(f)
+        writer.writerow(["input", "model_output", "expected_output", "result"])
+        for r in rows:
+            output = r["error"] or json.dumps(_extracted(r["predicted"]))
+            writer.writerow([r["message"], output, json.dumps(r["expected"]), "PASS" if r["passed"] else "FAIL"])
+        passed = sum(r["passed"] for r in rows)
+        writer.writerow(["TOTAL", "", "", f"{passed}/{len(rows)}"])
 
 
 def main() -> int:
@@ -259,7 +278,8 @@ def main() -> int:
         stem = f"{meta['prompt_version']}-{meta['model']}-{now:%Y%m%d-%H%M%S}".replace(":", "-")
         (out_dir / f"{stem}.json").write_text(json.dumps({"meta": meta, "rows": rows}, indent=2), encoding="utf-8")
         (out_dir / f"{stem}.md").write_text(summary, encoding="utf-8")
-        print(f"\nSaved {out_dir / stem}.json and .md")
+        write_csv(rows, out_dir / f"{stem}.csv")
+        print(f"\nSaved {out_dir / stem}.json, .md and .csv")
     return 0
 
 
