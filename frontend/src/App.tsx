@@ -8,7 +8,6 @@ import CampusMap, { type MapPoint } from "./components/Map/CampusMap";
 import { isInCampusRange } from "./components/Map/mapConfig";
 import MenuCalendar from "./components/MenuCalendar/MenuCalendar";
 import RecenterButton from "./components/NavigationControls/RecenterButton";
-import RoutePanel from "./components/NavigationControls/RoutePanel";
 import DestinationList from "./components/RecommendationCard/DestinationList";
 import { CalendarIcon, SparkleIcon, PinIcon } from "./components/icons";
 import StatusBadge from "./components/StatusBadge";
@@ -23,6 +22,7 @@ export default function App() {
   const [manualPosition, setManualPosition] = useState<UserPosition | null>(null);
   const [pickingLocation, setPickingLocation] = useState(false);
   const [recenterToken, setRecenterToken] = useState(0);
+  const [menuListRefreshToken, setMenuListRefreshToken] = useState(0);
 
   // GPS wins while it's active; otherwise fall back to a manually picked spot.
   // A GPS position outside the campus range is never used.
@@ -35,7 +35,7 @@ export default function App() {
   const route = useRoute(position);
   const chat = useChat();
   const [tab, setTab] = useState<"chat" | "nearby" | "events">("chat");
-  const [menuCalendarOpen, setMenuCalendarOpen] = useState(false);
+  const [menuCalendarLocationId, setMenuCalendarLocationId] = useState<string | null>(null);
 
   // Keep the sidebar's nearby query separate from the complete set of map markers.
   const chatPoints = useMemo<MapPoint[]>(
@@ -54,8 +54,6 @@ export default function App() {
     }
     return points;
   }, [allDestinations.items, allDestinations.status, destinations.items, position, showChatPoints, chatPoints]);
-  const selectedDestination = mapPoints.find((point) => point.id === selectedId) ?? null;
-
   const toggleSelected = useCallback(
     (id: string) => {
       route.clear();
@@ -117,7 +115,7 @@ export default function App() {
             type="button"
             className="inline-flex items-center gap-1.5 rounded-full bg-white/10 px-3 py-1.5 text-sm font-medium text-white ring-1 ring-white/25 transition hover:bg-white/20 active:scale-95"
             aria-haspopup="dialog"
-            onClick={() => setMenuCalendarOpen(true)}
+            onClick={() => setMenuCalendarLocationId("")}
           >
             <CalendarIcon />
             <span className="hidden sm:inline">Weekly menu</span>
@@ -184,36 +182,40 @@ export default function App() {
             pickingLocation={pickingLocation}
             onPickLocation={pickLocation}
             recenterToken={recenterToken}
+            menuListRefreshToken={menuListRefreshToken}
             destinations={mapPoints}
             destinationLoadError={
               position && allDestinations.status === "error" ? allDestinations.message : null
             }
             selectedId={selectedId}
             onSelectDestination={selectDestination}
+            onOpenMenu={setMenuCalendarLocationId}
+            origin={position}
+            routeState={route.state}
+            onFindRoute={(destinationId) => {
+              if (position) route.findRoute(destinationId, position);
+            }}
+            onClearRoute={route.clear}
             route={route.state.status === "loaded" ? route.state.route : null}
             onClearSelection={() => {
               route.clear();
               setSelectedId(null);
             }}
           />
-          {selectedDestination && (
-            <div className="absolute bottom-8 left-3 right-16 z-10">
-              <RoutePanel
-                destination={selectedDestination}
-                origin={position}
-                state={route.state}
-                onFindRoute={() => {
-                  if (position) route.findRoute(selectedDestination.id, position);
-                }}
-                onClearRoute={route.clear}
-              />
-            </div>
-          )}
           <div className="absolute bottom-8 right-3">
             <RecenterButton hasPosition={position !== null} onRecenter={() => setRecenterToken((t) => t + 1)} />
           </div>
         </main>
       </div>
+      {menuCalendarLocationId !== null && (
+        <MenuCalendar
+          initialLocationId={menuCalendarLocationId || undefined}
+          onClose={() => {
+            setMenuCalendarLocationId(null);
+            setMenuListRefreshToken((token) => token + 1);
+          }}
+        />
+      )}
       {outOfRangeOpen && (
         <OutOfRangeDialog
           onPickOnMap={() => {
@@ -223,7 +225,6 @@ export default function App() {
           onClose={closeOutOfRange}
         />
       )}
-      {menuCalendarOpen && <MenuCalendar onClose={() => setMenuCalendarOpen(false)} />}
     </div>
   );
 }

@@ -53,7 +53,8 @@ PostGIS computes the distances (`ST_DWithin` + `ST_Distance` on geography). They
 
 - The month calendar is replaced by a fixed Monday to Sunday menu.
 - It always shows the imported week of November 2 to 8, 2026. The dates are in `WEEK` in `MenuCalendar.tsx`.
-- The database and the menu API did not change, so real weekly menus are still possible later.
+- The public menu editor (from `menu-editor`) stays. It now edits the days of the fixed week.
+- The database and the menu API still store menus by date, so real weekly menus are possible later.
 
 ### Campus events (2026-12-24)
 

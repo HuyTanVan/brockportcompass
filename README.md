@@ -40,9 +40,10 @@ Thus, the LLM cannot invent a place, a price, opening hours or a route.
 
 ### Campus map
 - A button moves the map back to your position.
+- Click a location to open its details. The popup includes a **Menu** button when menu data is available for that location.
 
 ### Walking routes
-- Get a walking route on campus paths to any place.
+- Find a walking route from your current or picked location to the selected place. The route controls are inside the location popup.
 - The route updates when your location changes.
 
 ### Nearby places
@@ -56,8 +57,11 @@ Thus, the LLM cannot invent a place, a price, opening hours or a route.
 - The events come from Brockport's public Engage site. BCC reads them again every 15 minutes.
 
 ### Dining hall menus
-- Open the weekly menu to see a typical Monday to Sunday menu for the Brockway and Harrison dining halls.
-- The menu is fixed. It shows the same week each time.
+- Open **Weekly menu** to see a typical Monday to Sunday menu for the Brockway and Harrison dining halls. The menu is fixed. It shows the same week each time.
+- You can also open the menu of a place from its map popup, if that place has menu data.
+- Select **Edit menus** to change the fixed week for any active location. You can add or edit mealtimes, food, stations and prices, or remove them.
+- You can create or edit food items with descriptions, categories, nutrition, dietary flags, ingredients and allergens. You can search the food items.
+- Menu editing is public and does not need a sign-in. Anyone with access to the app can change menu data.
 
 ## Quick start
 
@@ -78,7 +82,7 @@ docker compose exec backend python -m scripts.import_locations   # once: load th
 - The database uses port 5433, so it does not clash with a local PostgreSQL. To change it: `DB_HOST_PORT=5432 docker compose up`.
 - The backend and frontend reload when you change the code.
 - The backend runs `alembic upgrade head` when it starts. Add each schema change as an Alembic migration.
-- To see dining hall menus, import the menu CSV files (see [data/README.md](data/README.md)). Then use the **Weekly menu** button.
+- To preload dining hall menus, import the menu CSV files (see [data/README.md](data/README.md)). You can also add menus with **Edit menus** in the **Weekly menu** window.
 
 ### Chat (LLM) setup
 
